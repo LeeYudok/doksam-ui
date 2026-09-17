@@ -81,7 +81,11 @@ function PersonalityCard({ preset }: Readonly<{ preset: PersonalityPreset }>) {
             </dt>
             <dd className="flex flex-wrap gap-1">
               {preset.suitedFor.map((item, i) => (
-                <Badge key={item} variant="outline" className="text-[11px] font-normal">
+                <Badge
+                  key={item}
+                  variant="outline"
+                  className="h-auto max-w-full py-1 text-left text-[11px] font-normal whitespace-normal break-keep"
+                >
                   <TranslatedText k={`personality.${preset.name}.suited.${i}`} ko={item} />
                 </Badge>
               ))}
