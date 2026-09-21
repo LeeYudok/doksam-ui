@@ -1,18 +1,8 @@
 "use client"
 
 import { useMemo, useState, type FormEvent } from "react"
-import { MagnifyingGlassIcon } from "@phosphor-icons/react/dist/ssr"
 
-import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import {
-  Pagination,
-  PaginationContent,
-  PaginationItem,
-  PaginationNext,
-  PaginationPrevious,
-} from "@/components/ui/pagination"
+import { ListControls } from "@/components/patterns/list-controls/list-controls"
 
 interface ListItem {
   id: string
@@ -65,7 +55,7 @@ function buildQuery(params: ListParams): string {
   return qs ? `?${qs}` : ""
 }
 
-/** URL 기반 탭 + 검색 필터 + 페이지네이션 종합 데모. */
+/** URL 기반 탭 + 검색 필터 + 페이지네이션 종합 데모 — 필터링·페이지 분할은 여기서 하고, 렌더는 실물 ListControls 에 맡긴다. */
 export function ListControlsDemo() {
   const [params, setParams] = useState<ListParams>(INITIAL_PARAMS)
   const [qInput, setQInput] = useState("")
@@ -78,8 +68,8 @@ export function ListControlsDemo() {
     })
   }, [params.type, params.q])
 
-  const lastPage = Math.max(0, Math.ceil(filtered.length / PAGE_SIZE) - 1)
-  const page = Math.min(params.page, lastPage)
+  const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE))
+  const page = Math.min(params.page, pageCount - 1)
   const pageItems = filtered.slice(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE)
 
   function goTab(type: string) {
@@ -98,100 +88,37 @@ export function ListControlsDemo() {
   }
 
   function goPage(next: number) {
-    setParams((prev) => ({ ...prev, page: Math.max(0, Math.min(lastPage, next)) }))
+    setParams((prev) => ({ ...prev, page: Math.max(0, Math.min(pageCount - 1, next)) }))
   }
 
   return (
-    <div className="flex w-full flex-col gap-3">
-      <div className="flex flex-wrap gap-1">
-        {TYPE_TABS.map((tab) => (
-          <button
-            key={tab.key || "all"}
-            type="button"
-            aria-pressed={params.type === tab.key}
-            onClick={() => goTab(tab.key)}
-            className={cn(
-              "rounded-full px-3 py-1 text-xs font-medium transition-colors",
-              params.type === tab.key
-                ? "bg-primary text-primary-foreground"
-                : "bg-muted text-muted-foreground hover:bg-muted/70 hover:text-foreground",
-            )}
-          >
-            {tab.label}
-          </button>
-        ))}
-      </div>
-
-      <form role="search" onSubmit={submitSearch} className="flex flex-wrap items-center gap-2">
-        <div className="relative min-w-[160px] flex-1">
-          <MagnifyingGlassIcon
-            size={14}
-            weight="regular"
-            className="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-muted-foreground"
-          />
-          <Input
-            value={qInput}
-            onChange={(e) => setQInput(e.target.value)}
-            placeholder="제목으로 검색"
-            className="h-8 pl-8 text-xs"
-          />
+    <ListControls
+      items={pageItems}
+      getItemKey={(item) => item.id}
+      renderItem={(item) => (
+        <div className="flex items-center justify-between gap-2 p-3 text-xs">
+          <span className="font-medium text-foreground">{item.title}</span>
+          <span className="text-muted-foreground">{item.updatedAt}</span>
         </div>
-        <Button type="submit" size="sm">
-          검색
-        </Button>
-        <Button type="button" size="sm" variant="outline" onClick={resetSearch}>
-          초기화
-        </Button>
-      </form>
-
-      <ul className="divide-y divide-border overflow-hidden rounded-lg border border-border bg-card">
-        {pageItems.length === 0 ? (
-          <li className="p-4 text-center text-xs text-muted-foreground">조건에 맞는 항목이 없습니다.</li>
-        ) : (
-          pageItems.map((item) => (
-            <li key={item.id} className="flex items-center justify-between gap-2 p-3 text-xs">
-              <span className="font-medium text-foreground">{item.title}</span>
-              <span className="text-muted-foreground">{item.updatedAt}</span>
-            </li>
-          ))
-        )}
-      </ul>
-
-      <Pagination>
-        <PaginationContent>
-          <PaginationItem>
-            <PaginationPrevious
-              href={buildQuery({ ...params, page: Math.max(0, page - 1) }) || "?"}
-              onClick={(e) => {
-                e.preventDefault()
-                goPage(page - 1)
-              }}
-              aria-disabled={page === 0}
-              className={page === 0 ? "pointer-events-none opacity-40" : undefined}
-            />
-          </PaginationItem>
-          <PaginationItem>
-            <span className="px-2 text-xs text-muted-foreground">
-              {page + 1} / {lastPage + 1}
-            </span>
-          </PaginationItem>
-          <PaginationItem>
-            <PaginationNext
-              href={buildQuery({ ...params, page: Math.min(lastPage, page + 1) }) || "?"}
-              onClick={(e) => {
-                e.preventDefault()
-                goPage(page + 1)
-              }}
-              aria-disabled={page === lastPage}
-              className={page === lastPage ? "pointer-events-none opacity-40" : undefined}
-            />
-          </PaginationItem>
-        </PaginationContent>
-      </Pagination>
-
-      <p className="font-mono text-[11px] text-muted-foreground">
-        결과 URL: <code>{buildQuery(params) || "/"}</code>
-      </p>
-    </div>
+      )}
+      tabs={TYPE_TABS.map((tab) => ({ key: tab.key, label: tab.label }))}
+      activeTab={params.type}
+      onTabChange={goTab}
+      searchValue={qInput}
+      onSearchChange={setQInput}
+      onSearchSubmit={submitSearch}
+      onSearchReset={resetSearch}
+      searchPlaceholder="제목으로 검색"
+      page={page}
+      pageCount={pageCount}
+      onPrevPage={() => goPage(page - 1)}
+      onNextPage={() => goPage(page + 1)}
+      buildPageHref={(p) => buildQuery({ ...params, page: p }) || "?"}
+      footer={
+        <p className="font-mono text-[11px] text-muted-foreground">
+          결과 URL: <code>{buildQuery(params) || "/"}</code>
+        </p>
+      }
+    />
   )
 }
