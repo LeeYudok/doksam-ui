@@ -2,7 +2,7 @@ import type { ThemePreset } from "./types";
 
 /**
  * Ocean — 블루 (#2563eb 계열, hue ~262).
- * 라이트 배경은 slate 톤의 아주 옅은 틴트, 다크는 저채도 딥 네이비.
+ * 라이트 배경은 순백(카드는 보더로 분리), 다크는 저채도 딥 네이비.
  * OKLCH 값은 이 파일이 단일 진실원천 — app/globals.css 의
  * [data-theme="ocean"] 블록은 이 값을 손으로 미러링한다.
  */
@@ -11,7 +11,7 @@ export const ocean: ThemePreset = {
   label: "Ocean",
   swatch: "oklch(0.53 0.21 262)",
   light: {
-    background: "oklch(0.948 0.016 262)",
+    background: "oklch(1 0 0)",
     foreground: "oklch(0.21 0.02 262)",
     card: "oklch(0.998 0.003 262)",
     "card-foreground": "oklch(0.21 0.02 262)",

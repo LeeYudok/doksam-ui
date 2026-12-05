@@ -103,7 +103,7 @@
    * 리뷰에서 이 블록이 실제로는 themes/ocean.ts 가 아니라 예전에 어긋나 있던
    * profile-service 레지스트리 값을 옮겨 적은 상태였던 것으로 드러나 바로잡았다.
    */
-  --background: oklch(0.948 0.016 262);
+  --background: oklch(1 0 0);
   --foreground: oklch(0.21 0.02 262);
   --card: oklch(0.998 0.003 262);
   --card-foreground: oklch(0.21 0.02 262);
@@ -214,7 +214,7 @@
 }
 
 [data-theme="ocean"] {
-  --background: oklch(0.948 0.016 262);
+  --background: oklch(1 0 0);
   --foreground: oklch(0.21 0.02 262);
   --card: oklch(0.998 0.003 262);
   --card-foreground: oklch(0.21 0.02 262);

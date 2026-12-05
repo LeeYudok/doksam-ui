@@ -1367,7 +1367,7 @@
           "radius": "12px"
         },
         "light": {
-          "background": "oklch(0.948 0.016 262)",
+          "background": "oklch(1 0 0)",
           "foreground": "oklch(0.21 0.02 262)",
           "card": "oklch(0.998 0.003 262)",
           "card-foreground": "oklch(0.21 0.02 262)",
