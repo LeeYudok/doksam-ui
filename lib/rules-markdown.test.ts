@@ -166,3 +166,28 @@ describe("RULES_MARKDOWN", () => {
     expect(Math.min(...positions)).toBe(positions[0]);
   });
 });
+
+describe("간격 위계 절 (#125)", () => {
+  const section = RULES_SECTIONS.find((s) => s.title.startsWith("간격 위계"));
+
+  it("불변 층으로 존재한다", () => {
+    expect(section, "간격 위계 절이 없다").toBeDefined();
+    expect(section!.kind).toBe("invariant");
+  });
+
+  it("세 단계와 2배 비례, 균일 간격 금지를 적는다", () => {
+    const text = section!.items.join("\n");
+    for (const phrase of ["짝 안", "머리↔본문", "섹션 사이", "2배 이상", "같은 간격"]) {
+      expect(text, `"${phrase}" 가 문장에 없다`).toContain(phrase);
+    }
+  });
+
+  it("값을 density 가 소유한 --stack-gap 에서 파생한다", () => {
+    expect(section!.items.join("\n")).toContain("--stack-gap");
+  });
+
+  it("체크리스트에 점검 항목이 있다", () => {
+    const checklist = RULES_SECTIONS.find((s) => s.title === "표준 준수 체크리스트")!;
+    expect(checklist.items.some((item) => item.includes("간격 3단계"))).toBe(true);
+  });
+});
