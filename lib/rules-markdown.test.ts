@@ -186,6 +186,12 @@ describe("간격 위계 절 (#125)", () => {
     expect(section!.items.join("\n")).toContain("--stack-gap");
   });
 
+  it("섹션 사이 예시가 루트에서 굳는 --spacing-stack 배수가 아니라 --stack-gap 을 직접 참조한다 (#129)", () => {
+    const text = section!.items.join("\n");
+    expect(text).toContain("calc(var(--stack-gap,1.5rem)*2)");
+    expect(text).not.toContain("calc(var(--spacing-stack)*2)");
+  });
+
   it("체크리스트에 점검 항목이 있다", () => {
     const checklist = RULES_SECTIONS.find((s) => s.title === "표준 준수 체크리스트")!;
     expect(checklist.items.some((item) => item.includes("간격 3단계"))).toBe(true);
