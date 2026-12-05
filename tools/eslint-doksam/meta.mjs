@@ -79,6 +79,10 @@ export const COVERAGE = {
     status: "delegated",
     note: "eslint-plugin-jsx-a11y 가 이미 막는다(eslint-config-next 의 core-web-vitals 에 포함). 명도대비·'색만으로 전달하지 않는다' 는 렌더 결과를 봐야 하므로 정적 린트의 대상이 아니다.",
   },
+  "간격 위계 (근접성)": {
+    status: "judgment",
+    note: "어느 간격이 짝 안·머리↔본문·섹션 사이 중 어느 단계인지는 렌더된 묶음 구조로 정해진다. 클래스 문자열만으로는 같은 gap-6 이 블록 사이인지 섹션 사이인지 구분할 수 없어 정적 규칙이 오탐을 낸다.",
+  },
   "폐쇄망 대응": { status: "rules", rules: ["no-external-url"] },
   TypeScript: {
     status: "delegated",

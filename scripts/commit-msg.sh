@@ -1,12 +1,12 @@
 #!/bin/sh
 # commit-msg hook: enforce the agent commit rules from ~/.claude/ref-git-agents.md.
 #
-# - AI author (*-ai@doksam.com): subject must be "[<model>] <type>: <desc> (#N)".
+# - AI author (<agent>-ai@<domain>): subject must be "[<model>] <type>: <desc> (#N)".
 # - Model tag present but author is not an AI account: rejected (forgot -c user.*).
 # - Any author: no "Co-Authored-By: Claude" / "Generated with Claude Code" lines.
 # Human commits without a tag are not checked.
 #
-# Installed by yd-git-ship/scripts/install-hook.sh as <repo>/scripts/commit-msg.sh.
+# Installed by dok3-git-ship/scripts/install-hook.sh as <repo>/scripts/commit-msg.sh.
 # Trivial typo commit without (#N): YD_TRIVIAL=1 git commit ...
 
 msg_file="$1"
@@ -16,7 +16,7 @@ author=$(git var GIT_AUTHOR_IDENT | sed -n 's/.*<\([^>]*\)>.*/\1/p')
 fail() {
   echo "commit-msg: $1" >&2
   echo "  subject: $subject" >&2
-  echo "  rules:   ~/.claude/ref-git-agents.md (yd-git-ship)" >&2
+  echo "  rules:   ~/.claude/ref-git-agents.md (dok3-git-ship)" >&2
   exit 1
 }
 
@@ -33,12 +33,12 @@ tagged=0
 echo "$subject" | grep -qE '^\[[^]]+\] ' && tagged=1
 
 case "$author" in
-  *-ai@doksam.com) ai=1 ;;
+  *-ai@*) ai=1 ;;
   *) ai=0 ;;
 esac
 
 if [ "$tagged" -eq 1 ] && [ "$ai" -eq 0 ]; then
-  fail "model tag present but author is $author; commit with -c user.name=<agent>-ai -c user.email=<agent>-ai@doksam.com"
+  fail "model tag present but author is $author; commit with -c user.name=<agent>-ai -c user.email=<agent>-ai@<domain>"
 fi
 [ "$ai" -eq 1 ] || exit 0
 

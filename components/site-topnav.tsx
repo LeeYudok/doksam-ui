@@ -179,7 +179,7 @@ export function SiteTopNav() {
           {/* md~lg 구간은 스위처 3종이 추가돼 폭이 빠듯 — 트리거를 좁혀 가로 오버플로우 방지(#48). */}
           <CommandTrigger onClick={() => setCmdOpen(true)} className="hidden w-40 sm:flex md:w-28 lg:w-40" />
           <Button variant="ghost" size="icon" asChild className="hidden lg:inline-flex">
-            <a href="https://github.com/leeyudok" target="_blank" rel="noreferrer" aria-label="GitHub">
+            <a href="https://github.com/LeeYudok/doksam-ui" target="_blank" rel="noreferrer" aria-label="GitHub">
               <GithubLogoIcon size={18} />
             </a>
           </Button>
@@ -236,7 +236,7 @@ export function SiteTopNav() {
               </nav>
               <div className="mt-auto flex flex-col gap-2 border-t border-border px-2 pt-4">
                 <a
-                  href="https://github.com/leeyudok"
+                  href="https://github.com/LeeYudok/doksam-ui"
                   target="_blank"
                   rel="noreferrer"
                   className="flex items-center gap-2.5 rounded-md px-2 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
