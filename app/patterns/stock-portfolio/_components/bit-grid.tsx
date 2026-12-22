@@ -90,7 +90,7 @@ export function BitGrid({
       if (g) grouped[g].push(id)
     }
     return (
-      <TooltipProvider delayDuration={150}>
+      <TooltipProvider delay={150}>
         <div className={cn("flex flex-col gap-3", className)}>
           {GROUP_ORDER.map((g) =>
             grouped[g].length === 0 ? null : (
@@ -111,54 +111,50 @@ export function BitGrid({
                     const isOn = activeSet.has(id)
                     return (
                       <Tooltip key={id}>
-                        <TooltipTrigger asChild>
-                          <div
-                            className={cn(
+                        <TooltipTrigger render={<div className={cn(
                               "grid cursor-help grid-cols-[12px_minmax(0,160px)_minmax(0,1fr)] items-center gap-x-2 rounded border px-2 py-1.5 text-xs transition-colors",
                               isOn
                                 ? "border-border bg-muted/40"
                                 : "border-border/40 bg-transparent opacity-60",
+                            )} />}>
+                          <span
+                            className={cn(
+                              "h-3 w-3 rounded-sm border",
+                              isOn
+                                ? cn(GROUP_ON[g], "border-transparent")
+                                : "border-muted-foreground/30 bg-transparent",
                             )}
-                          >
+                          />
+                          <div className="flex min-w-0 flex-col">
                             <span
                               className={cn(
-                                "h-3 w-3 rounded-sm border",
+                                "truncate font-semibold",
                                 isOn
-                                  ? cn(GROUP_ON[g], "border-transparent")
-                                  : "border-muted-foreground/30 bg-transparent",
-                              )}
-                            />
-                            <div className="flex min-w-0 flex-col">
-                              <span
-                                className={cn(
-                                  "truncate font-semibold",
-                                  isOn
-                                    ? "text-foreground"
-                                    : "text-muted-foreground/70",
-                                )}
-                              >
-                                {lbl?.short ?? id}
-                              </span>
-                              <span
-                                className={cn(
-                                  "truncate font-mono text-[9px]",
-                                  isOn
-                                    ? GROUP_TEXT[g]
-                                    : "text-muted-foreground/60",
-                                )}
-                              >
-                                {id}
-                              </span>
-                            </div>
-                            <span
-                              className={cn(
-                                "hidden truncate text-[10px] text-muted-foreground md:inline",
-                                !isOn && "opacity-60",
+                                  ? "text-foreground"
+                                  : "text-muted-foreground/70",
                               )}
                             >
-                              {lbl?.description ?? ""}
+                              {lbl?.short ?? id}
+                            </span>
+                            <span
+                              className={cn(
+                                "truncate font-mono text-[9px]",
+                                isOn
+                                  ? GROUP_TEXT[g]
+                                  : "text-muted-foreground/60",
+                              )}
+                            >
+                              {id}
                             </span>
                           </div>
+                          <span
+                            className={cn(
+                              "hidden truncate text-[10px] text-muted-foreground md:inline",
+                              !isOn && "opacity-60",
+                            )}
+                          >
+                            {lbl?.description ?? ""}
+                          </span>
                         </TooltipTrigger>
                         <TooltipContent side="left" className="max-w-xs">
                           <div className="font-mono text-xs font-semibold">
@@ -185,7 +181,7 @@ export function BitGrid({
   }
 
   return (
-    <TooltipProvider delayDuration={150}>
+    <TooltipProvider delay={150}>
       <div className={cn("inline-flex flex-row", className)}>
         {moduleIds.map((id, i) => {
           const lbl = labels[id]
@@ -201,9 +197,7 @@ export function BitGrid({
           const offColor = lbl ? GROUP_OFF[lbl.group] : "bg-muted"
           return (
             <Tooltip key={`${id}-${i}`}>
-              <TooltipTrigger asChild>
-                <div
-                  className={cn(
+              <TooltipTrigger render={<div className={cn(
                     "flex cursor-help items-center justify-center border-y font-mono select-none",
                     "transition-transform hover:z-10 hover:scale-110",
                     isOn
@@ -215,12 +209,8 @@ export function BitGrid({
                     isGroupStart && "ml-3 rounded-l border-l first:ml-0",
                     isGroupEnd && "rounded-r border-r",
                     size === "lg" ? "text-[10px]" : "text-[9px]",
-                  )}
-                  style={{ width: cellW, height: cellH }}
-                  aria-label={`${id} ${isOn ? "ON" : "OFF"}`}
-                >
-                  {showLabels && lbl ? lbl.short : ""}
-                </div>
+                  )} style={{ width: cellW, height: cellH }} aria-label={`${id} ${isOn ? "ON" : "OFF"}`} />}>
+                {showLabels && lbl ? lbl.short : ""}
               </TooltipTrigger>
               <TooltipContent side="top" className="max-w-xs">
                 <div className="font-mono text-xs font-semibold">{id}</div>

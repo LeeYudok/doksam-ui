@@ -68,7 +68,7 @@ export function OptimRecommendationCard({ rec }: Readonly<{ rec: OptimRecommenda
         </div>
       </div>
 
-      <Progress value={rec.conviction} className="h-1.5" />
+      <Progress value={rec.conviction} className="w-full **:data-[slot=progress-track]:h-1.5" />
 
       <div className="text-xs text-muted-foreground">
         비중 {Math.round(rec.positionRatio * 100)}% · {rec.reason}

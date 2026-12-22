@@ -84,7 +84,7 @@ describe("BankHomePage", () => {
       expect(screen.getByText(link.label)).toBeInTheDocument()
     }
 
-    fireEvent.click(screen.getByRole("radio", { name: QUICK_LINK_GROUPS.card.label }))
+    fireEvent.click(screen.getByRole("button", { name: QUICK_LINK_GROUPS.card.label }))
 
     for (const link of QUICK_LINK_GROUPS.card.links) {
       expect(screen.getByText(link.label)).toBeInTheDocument()

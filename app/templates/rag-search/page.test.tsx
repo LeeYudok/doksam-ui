@@ -3,7 +3,7 @@ import { beforeAll, describe, expect, it } from "vitest"
 
 import RagSearchPage from "@/app/templates/rag-search/page"
 
-// Radix Select(질의 선택)가 쓰는 포인터 캡처 API 는 jsdom 에 없어 폴리필한다
+// Base UI Select(질의 선택)가 쓰는 포인터 캡처 API 는 jsdom 에 없어 폴리필한다
 // (app/templates/chat/page.test.tsx 의 기존 관례와 동일).
 beforeAll(() => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -61,7 +61,10 @@ describe("RagSearchPage", () => {
 
     // 질의 선택 콤보박스를 열고 두 번째 질의(q-2, 신용평가)로 바꾼다.
     fireEvent.click(screen.getByRole("combobox", { name: "질의 선택" }))
-    fireEvent.click(screen.getByRole("option", { name: "신용평가 모형이 쓰는 변수는?" }))
+    // Base UI SelectItem 은 항목 위에서 시작된 포인터 클릭만 선택으로 받는다.
+    const option = screen.getByRole("option", { name: "신용평가 모형이 쓰는 변수는?" })
+    fireEvent.pointerDown(option, { pointerType: "mouse" })
+    fireEvent.click(option)
 
     // DSL 이 q-2 것(신용평가 변수 매치)으로 바뀐다 — q-1 DSL 은 "연체 산출 기준" 을 매치한다.
     expect(screen.getByText(/신용평가 변수/)).toBeInTheDocument()
@@ -90,15 +93,13 @@ describe("RagSearchPage", () => {
     fireEvent.click(target)
 
     // 답변 탭으로 전환하면 그 청크의 원문이 인용 패널에 보인다.
-    // Radix TabsTrigger 는 pointerdown/mousedown 으로 활성화된다(#65 ontology 사례와 동일) —
-    // jsdom 에서 fireEvent.click 만으로는 탭이 전환되지 않는다.
-    fireEvent.mouseDown(screen.getByRole("tab", { name: "답변" }))
+    fireEvent.click(screen.getByRole("tab", { name: "답변" }))
     expect(screen.getByLabelText("인용 원문")).toHaveTextContent("연체일수가 90일을 초과하면")
   })
 
   it("답변 탭의 인용 배지를 누르면 인용 패널이 그 청크로 바뀐다", () => {
     render(<RagSearchPage />)
-    fireEvent.mouseDown(screen.getByRole("tab", { name: "답변" }))
+    fireEvent.click(screen.getByRole("tab", { name: "답변" }))
 
     fireEvent.click(screen.getByRole("button", { name: "근거 doc-002#c1" }))
     expect(screen.getByLabelText("인용 원문")).toHaveTextContent("5영업일 이내에 1차 안내")
@@ -111,7 +112,7 @@ describe("RagSearchPage", () => {
 
   it("색인 탭에 파이프라인 단계·인덱스 통계·실패 로그가 있다", () => {
     render(<RagSearchPage />)
-    fireEvent.mouseDown(screen.getByRole("tab", { name: "색인" }))
+    fireEvent.click(screen.getByRole("tab", { name: "색인" }))
 
     expect(screen.getByText("청킹")).toBeInTheDocument()
     expect(screen.getByText("임베딩")).toBeInTheDocument()

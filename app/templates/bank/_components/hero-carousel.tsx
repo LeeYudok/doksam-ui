@@ -5,7 +5,7 @@ import Link from "next/link"
 import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr"
 
 import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import {
   Carousel,
   CarouselContent,
@@ -57,12 +57,10 @@ export function HeroCarousel() {
                     </div>
                     <h1 className="text-2xl font-bold tracking-tight text-balance sm:text-3xl">{slide.title}</h1>
                     <p className="text-sm text-pretty text-muted-foreground sm:text-base">{slide.subtitle}</p>
-                    <Button asChild>
-                      <Link href={slide.ctaHref}>
-                        {slide.ctaLabel}
-                        <ArrowRightIcon size={16} weight="bold" />
-                      </Link>
-                    </Button>
+                    <Link href={slide.ctaHref} className={buttonVariants()}>
+                      {slide.ctaLabel}
+                      <ArrowRightIcon size={16} weight="bold" />
+                    </Link>
                   </div>
                 </div>
               </CarouselItem>

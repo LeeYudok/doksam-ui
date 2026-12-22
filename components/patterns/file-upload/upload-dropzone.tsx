@@ -127,7 +127,7 @@ export function UploadFileList({ files, onRemove, className }: Readonly<UploadFi
                 <span className="truncate text-xs font-medium">{file.name}</span>
                 <span className="shrink-0 text-[10px] text-muted-foreground">{file.sizeLabel}</span>
               </div>
-              <Progress value={file.progress} className="h-1.5" />
+              <Progress value={file.progress} className="w-full **:data-[slot=progress-track]:h-1.5" />
             </div>
             <Badge variant={statusBadgeVariant(file.status)} className="shrink-0 px-1.5 py-0 text-[9px]">
               {file.status}

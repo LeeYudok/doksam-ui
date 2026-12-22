@@ -42,7 +42,7 @@ UI 코드를 쓰기 전에 그 파일을 읽는다. 이 스킬은 규칙을 복�
 절대 어기지 않는 것 4가지만 여기 요약해 둔다(나머지는 위 파일 참조):
 
 - 하드코딩 색 0건 — 시맨틱 토큰만(`bg-background`, `text-destructive`, `text-chart-1`, `--gain`/`--loss`).
-- `components/ui/` 는 `components.json` 의 style(`radix-nova`)로 설치한 상류 원본이다 — 손으로 고치지 않고, 다른 스타일의 프리미티브로 갈아끼우지도 않는다(밀도·모서리 축이 그 값을 전제한다). 대조 절차는 `scripts/shadcn-upstream.mjs`, 기록은 `components/ui/upstream.manifest.json`. 커스텀 조합은 `components/` 또는 `components/patterns/` 에.
+- `components/ui/` 는 `components.json` 의 style(`base-nova`)로 설치한 상류 원본이다 — 손으로 고치지 않고, 다른 스타일의 프리미티브로 갈아끼우지도 않는다(밀도·모서리 축이 그 값을 전제한다). 대조 절차는 `scripts/shadcn-upstream.mjs`, 기록은 `components/ui/upstream.manifest.json`. 커스텀 조합은 `components/` 또는 `components/patterns/` 에.
 - 아이콘은 Phosphor 기본(서버 컴포넌트는 `@phosphor-icons/react/dist/ssr`), 이모지 아이콘 금지.
 - 폐쇄망 전제 — 외부 CDN·외부 URL fetch 0건, 폰트는 `next/font/local` + `assets/fonts/` 벤더링.
 

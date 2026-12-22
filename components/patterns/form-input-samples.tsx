@@ -52,7 +52,7 @@ export const FORM_INPUT_SAMPLES: PatternSampleData[] = [
           </div>
           <div className="space-y-1">
             <Label className="text-[10px]">부서</Label>
-            <Select>
+            <Select items={{ dev: "개발팀", design: "디자인팀", plan: "기획팀" }}>
               <SelectTrigger className="h-8 text-xs">
                 <SelectValue placeholder="선택" />
               </SelectTrigger>
@@ -65,7 +65,7 @@ export const FORM_INPUT_SAMPLES: PatternSampleData[] = [
           </div>
           <div className="space-y-1">
             <Label className="text-[10px]">직위</Label>
-            <Select>
+            <Select items={{ staff: "사원", senior: "대리", manager: "과장" }}>
               <SelectTrigger className="h-8 text-xs">
                 <SelectValue placeholder="선택" />
               </SelectTrigger>
@@ -124,8 +124,8 @@ function SearchFilterDemo({ value, onChange, onReset }: {
   return (
     <div className="flex flex-wrap items-center gap-2">
       <Input value={value.search} onChange={(e) => onChange({ ...value, search: e.target.value })} className="h-8 pl-8 text-xs" />
-      <Select value={value.status} onValueChange={(status) => onChange({ ...value, status })}>{/* 상태 필터 */}</Select>
-      <Select value={value.sort} onValueChange={(sort) => onChange({ ...value, sort })}>{/* 정렬 필터 */}</Select>
+      <Select items={STATUS_ITEMS} value={value.status} onValueChange={(status) => onChange({ ...value, status })}>{/* 상태 필터 */}</Select>
+      <Select items={SORT_ITEMS} value={value.sort} onValueChange={(sort) => onChange({ ...value, sort })}>{/* 정렬 필터 */}</Select>
       <Button size="sm" variant="outline" onClick={() => (onReset ? onReset() : onChange(SEARCH_FILTER_DEFAULT))}>초기화</Button>
       <Button size="sm">검색</Button>
     </div>
@@ -145,9 +145,7 @@ function SearchFilterDemo({ value, onChange, onReset }: {
     demo: (
       <div className="flex gap-2">
         <Dialog>
-          <DialogTrigger asChild>
-            <Button size="sm">등록 다이얼로그</Button>
-          </DialogTrigger>
+          <DialogTrigger render={<Button size="sm" />}>등록 다이얼로그</DialogTrigger>
           <DialogContent className="sm:max-w-[425px]">
             <DialogHeader>
               <DialogTitle>새 항목 등록</DialogTitle>
@@ -162,7 +160,7 @@ function SearchFilterDemo({ value, onChange, onReset }: {
               </div>
               <div className="space-y-1">
                 <Label className="text-[10px]">카테고리</Label>
-                <Select>
+                <Select items={{ a: "카테고리 A", b: "카테고리 B" }}>
                   <SelectTrigger className="h-8 text-xs">
                     <SelectValue placeholder="선택" />
                   </SelectTrigger>
@@ -183,10 +181,8 @@ function SearchFilterDemo({ value, onChange, onReset }: {
         </Dialog>
 
         <Dialog>
-          <DialogTrigger asChild>
-            <Button size="sm" variant="destructive">
-              삭제 확인
-            </Button>
+          <DialogTrigger render={<Button size="sm" variant="destructive" />}>
+            삭제 확인
           </DialogTrigger>
           <DialogContent className="sm:max-w-[400px]">
             <DialogHeader>
@@ -206,9 +202,7 @@ function SearchFilterDemo({ value, onChange, onReset }: {
       </div>
     ),
     code: `<Dialog>
-  <DialogTrigger asChild>
-    <Button size="sm">등록 다이얼로그</Button>
-  </DialogTrigger>
+  <DialogTrigger render={<Button size="sm" />}>등록 다이얼로그</DialogTrigger>
   <DialogContent className="sm:max-w-[425px]">
     <DialogHeader>
       <DialogTitle>새 항목 등록</DialogTitle>
@@ -248,7 +242,7 @@ function SearchFilterDemo({ value, onChange, onReset }: {
                   {file.status}
                 </Badge>
               </div>
-              <Progress value={file.pct} className="h-1.5" />
+              <Progress value={file.pct} className="w-full **:data-[slot=progress-track]:h-1.5" />
             </div>
           ))}
         </div>
@@ -265,7 +259,7 @@ function SearchFilterDemo({ value, onChange, onReset }: {
     <span className="text-xs font-medium">{file.name}</span>
     <Badge variant={statusVariant}>{file.status}</Badge>
   </div>
-  <Progress value={file.pct} className="h-1.5" />
+  <Progress value={file.pct} className="w-full **:data-[slot=progress-track]:h-1.5" />
 </div>`,
     notes: [
       "드래그 영역은 border-2 border-dashed, 호버 시 border-primary/50 로 시각 피드백을 준다.",

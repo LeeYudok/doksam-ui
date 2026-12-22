@@ -11,11 +11,9 @@ import { Button } from "@/components/ui/button"
 export const demo = (
   <TooltipProvider>
     <Tooltip>
-      <TooltipTrigger asChild>
-        <Button variant="ghost" size="icon">
-          <GearIcon size={16} weight="regular" />
-          <span className="sr-only">설정</span>
-        </Button>
+      <TooltipTrigger render={<Button variant="ghost" size="icon" />}>
+        <GearIcon size={16} weight="regular" />
+        <span className="sr-only">설정</span>
       </TooltipTrigger>
       <TooltipContent>설정</TooltipContent>
     </Tooltip>
@@ -24,11 +22,9 @@ export const demo = (
 
 export const code = `<TooltipProvider>
   <Tooltip>
-    <TooltipTrigger asChild>
-      <Button variant="ghost" size="icon">
-        <GearIcon size={16} weight="regular" />
-        <span className="sr-only">설정</span>
-      </Button>
+    <TooltipTrigger render={<Button variant="ghost" size="icon" />}>
+      <GearIcon size={16} weight="regular" />
+      <span className="sr-only">설정</span>
     </TooltipTrigger>
     <TooltipContent>설정</TooltipContent>
   </Tooltip>

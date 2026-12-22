@@ -15,7 +15,7 @@ const TABS = [
 
 /**
  * 도움말 센터 4탭 내비게이션(#100) — 라우트 전환이라 딥링크가 가능하다.
- * Radix Tabs(클라이언트 상태) 대신 app/templates/saas/_components/template-nav.tsx 와
+ * Base UI Tabs(클라이언트 상태) 대신 app/templates/saas/_components/template-nav.tsx 와
  * 같은 Link 탭 패턴을 쓴다 — 이슈 설계("탭 전환이 라우트가 되도록")가 요구하는 지점.
  */
 export function HelpCenterNav() {

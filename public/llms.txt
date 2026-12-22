@@ -2,7 +2,7 @@
 
 > doksam 프로젝트 공통 UI 표준 사이트. shadcn/ui 기반 디자인 토큰 + 전 컴포넌트 쇼케이스를 한곳에 모은 레퍼런스이며, 이 카탈로그의 항목은 self-host shadcn 커스텀 레지스트리로 직접 설치할 수 있습니다.
 
-AI 에이전트/사람 모두를 위한 발견용 문서입니다. 아래 각 항목은 `npx shadcn add https://ui.doksam.com/r/<name>.json` 명령으로 즉시 설치됩니다 — components.json이 없는 새 프로젝트라면 `npx shadcn@latest init`을 먼저 실행하세요.
+AI 에이전트/사람 모두를 위한 발견용 문서입니다. 아래 각 항목은 `npx shadcn add https://ui.doksam.com/r/<name>.json` 명령으로 즉시 설치됩니다 — components.json이 없는 새 프로젝트라면 `npx shadcn@latest init -b base -p nova`를 먼저 실행하세요. 이 카탈로그는 Base UI 기반(base-nova)이므로 같은 프리셋으로 맞춥니다.
 
 전체 사용 규칙(코딩 컨벤션·시맨틱 토큰·접근성 규칙)은 [https://ui.doksam.com/rules](https://ui.doksam.com/rules) 를 참고하세요 — AI 프롬프트에 그대로 붙여넣을 수 있는 markdown 원문을 [https://ui.doksam.com/rules.md](https://ui.doksam.com/rules.md) 에서 바로 받을 수 있습니다.
 
@@ -82,9 +82,11 @@ AI 에이전트/사람 모두를 위한 발견용 문서입니다. 아래 각 �
 
 ## 컴포넌트 구현 규칙
 
-- UI 프리미티브는 shadcn/ui를 쓴다 — components/ui/ 는 components.json 의 style(radix-nova)로 설치한 상류 원본이며, 그 스타일 자체가 컨트롤 높이·--radius 파생 토큰·has-data-[icon=...] 슬롯 규약을 담고 있다. 빈 프로젝트에 같은 프리셋으로 설치해 대조하면 60개 중 6개만 다르고, 그 6개는 상류가 더 앞선 것이다(#57 실측). 파일 단위 기록은 components/ui/upstream.manifest.json 에 있으며, 그 파일의 customized 는 CLI 가 설치 시 치환하는 자리까지 포함한 값이라 그대로 "하우스 포크" 로 읽지 않는다.
-- components/ui/ 를 손으로 고치지 않는다 — 프로필의 모서리·밀도 축은 radix-nova 가 쓰는 --radius 파생 토큰과 컨트롤 스케일을 전제로 계산되므로, 파일을 임의로 고치거나 다른 스타일의 프리미티브로 갈아끼우면 축이 어긋난다. 상류를 재설치·업그레이드할 때는 node scripts/shadcn-upstream.mjs 로 components.json 의 style 기준 상류와 대조하고, 차이가 나면 upstream.manifest.json 에 기록한다.
-- 프리미티브도 상류가 아니라 이 카탈로그에서 설치한다 — npx shadcn add https://ui.doksam.com/r/badge.json 을 쓴다. bare 이름(npx shadcn add badge)으로 받으면 무엇이 깔릴지가 소비 프로젝트의 init 프리셋(style·base·아이콘 라이브러리)과 상류의 현재 버전에 달리게 되어, 카탈로그가 렌더한 것과 같다고 보장할 수 없다. 실제로 상류 radix-nova 는 이미 6개 파일(checkbox·radio-group·switch·field·command·message-scroller)에서 카탈로그보다 앞서 있다.
+- UI 프리미티브는 shadcn/ui를 쓴다 — components/ui/ 는 components.json 의 style(base-nova, Base UI 기반)로 설치한 상류 원본이며, 그 스타일 자체가 컨트롤 높이·--radius 파생 토큰·has-data-[icon=...] 슬롯 규약을 담고 있다. 파일 단위 기록은 components/ui/upstream.manifest.json 에 있으며, 그 파일의 customized 는 CLI 가 설치 시 치환하는 자리까지 포함한 값이라 그대로 "하우스 포크" 로 읽지 않는다.
+- components/ui/ 를 손으로 고치지 않는다 — 프로필의 모서리·밀도 축은 base-nova 가 쓰는 --radius 파생 토큰과 컨트롤 스케일을 전제로 계산되므로, 파일을 임의로 고치거나 다른 스타일의 프리미티브로 갈아끼우면 축이 어긋난다. 상류를 재설치·업그레이드할 때는 node scripts/shadcn-upstream.mjs 로 components.json 의 style 기준 상류와 대조하고, 차이가 나면 upstream.manifest.json 에 기록한다.
+- 다른 요소로 그릴 때는 render 를 쓴다(asChild 는 없다): 트리거는 <DialogTrigger render={<Button />}>열기</DialogTrigger> 로 쓴다. 이동하는 버튼은 Button 의 render 로 링크를 넣지 않고 링크에 buttonVariants() 를 입힌다 — Button 으로 감싸면 링크의 role 이 button 으로 바뀐다.
+- 타입 검사로 드러나지 않는 Base UI 규약을 지킨다: Select 에는 items 를 넘긴다(없으면 SelectValue 가 라벨 대신 value 를 보인다). 메뉴 항목의 실행은 onSelect 가 아니라 onClick 이다. 메뉴의 Label 은 Group 안에 둔다. AlertDialogAction 은 스스로 닫히지 않는다. Button 의 기본 type 은 button 이므로 폼 제출 버튼에는 type=submit 을 적는다. Progress 의 막대 두께는 className 이 아니라 progress-track 슬롯에 주고, flex 행 안에서는 w-full 이나 flex-1 로 너비를 준다. CommandDialog 의 내용은 Command 로 감싼다.
+- 프리미티브도 상류가 아니라 이 카탈로그에서 설치한다 — npx shadcn add https://ui.doksam.com/r/badge.json 을 쓴다. bare 이름(npx shadcn add badge)으로 받으면 무엇이 깔릴지가 소비 프로젝트의 init 프리셋(style·base·아이콘 라이브러리)과 상류의 현재 버전에 달리게 되어, 카탈로그가 렌더한 것과 같다고 보장할 수 없다.
 - 커스텀 동작이 필요하면 components/ui/ 밖에 별도 컴포넌트를 만들어 shadcn 프리미티브를 조합한다 — components/ui/customs 같은 하위 폴더를 만들어 components/ui/ 안에 끼워 넣지 않는다. shadcn 유래 프리미티브와 커스텀 조합은 디렉터리 레벨에서 분리한다(예: components/<feature>/ 또는 components/patterns/).
 - UI 표현과 업무 로직의 책임을 분리한다 — 화면 구성·타이포·스타일·접근성을 바꾸는 작업이 업무 계산·검증·권한 판정·API 계약의 변경을 요구하지 않도록 경계를 둔다. 화면 전체의 JSX·데이터 조회·저장·업무 규칙을 하나의 React 파일에 몰아넣지 않는다.
 - UI 컴포넌트는 표시할 데이터와 사용자 행동 콜백을 받아 렌더링한다. 조회·저장·로딩·오류·상태 전이의 연결은 기능별 훅이나 서버 컴포넌트 등 조정 계층에 두고, API·외부 시스템 접근은 별도 모듈에 둔다. 서버 전용 코드와 비밀값이 UI나 클라이언트 훅으로 넘어가지 않게 한다.
@@ -177,7 +179,7 @@ npx shadcn add https://ui.doksam.com/r/coach-mark-tour.json
 
 registryDependencies: https://ui.doksam.com/r/button.json
 
-npm dependencies: radix-ui@^1.6.7, @phosphor-icons/react@^2.1.10
+npm dependencies: @base-ui/react@^1.6.0, @phosphor-icons/react@^2.1.10
 
 ### Code Block (`code-block`)
 
@@ -599,7 +601,7 @@ npm dependencies: @phosphor-icons/react@^2.1.10
 
 ### Screen Help Dialog (`screen-help-dialog`)
 
-화면 제목 옆 (?) 버튼을 누르면 뜨는 화면 매뉴얼 다이얼로그. shadcn Dialog + Button(asChild) 조합 커스텀 패턴.
+화면 제목 옆 (?) 버튼을 누르면 뜨는 화면 매뉴얼 다이얼로그. shadcn Dialog + Button(render) 조합 커스텀 패턴.
 
 ```
 npx shadcn add https://ui.doksam.com/r/screen-help-dialog.json
@@ -1159,7 +1161,7 @@ npx shadcn add https://ui.doksam.com/r/template-passkey-auth.json
 
 registryDependencies: https://ui.doksam.com/r/alert-dialog.json, https://ui.doksam.com/r/alert.json, https://ui.doksam.com/r/badge.json, https://ui.doksam.com/r/button.json, https://ui.doksam.com/r/input-otp.json, https://ui.doksam.com/r/profile-scope.json, https://ui.doksam.com/r/route-error.json, https://ui.doksam.com/r/route-loading.json, https://ui.doksam.com/r/separator.json, https://ui.doksam.com/r/spinner.json
 
-npm dependencies: @phosphor-icons/react@^2.1.10
+npm dependencies: @base-ui/react@^1.6.0, @phosphor-icons/react@^2.1.10
 
 ### Portal Login 템플릿 (`template-portal-login`)
 
@@ -1253,7 +1255,7 @@ Accordion 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 
 npx shadcn add https://ui.doksam.com/r/accordion.json
 ```
 
-npm dependencies: lucide-react@^1.24.0, radix-ui@^1.6.7
+npm dependencies: @base-ui/react@^1.6.0, lucide-react@^1.24.0
 
 ### Alert (`alert`)
 
@@ -1275,7 +1277,7 @@ npx shadcn add https://ui.doksam.com/r/alert-dialog.json
 
 registryDependencies: https://ui.doksam.com/r/button.json
 
-npm dependencies: radix-ui@^1.6.7
+npm dependencies: @base-ui/react@^1.6.0
 
 ### Aspect Ratio (`aspect-ratio`)
 
@@ -1284,8 +1286,6 @@ Aspect Ratio 프리미티브. 카탈로그가 렌더하는 것과 같은 파일�
 ```
 npx shadcn add https://ui.doksam.com/r/aspect-ratio.json
 ```
-
-npm dependencies: radix-ui@^1.6.7
 
 ### Attachment (`attachment`)
 
@@ -1297,7 +1297,7 @@ npx shadcn add https://ui.doksam.com/r/attachment.json
 
 registryDependencies: https://ui.doksam.com/r/button.json
 
-npm dependencies: class-variance-authority@^0.7.1, radix-ui@^1.6.7
+npm dependencies: @base-ui/react@^1.6.0, class-variance-authority@^0.7.1
 
 ### Avatar (`avatar`)
 
@@ -1307,7 +1307,7 @@ Avatar 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배
 npx shadcn add https://ui.doksam.com/r/avatar.json
 ```
 
-npm dependencies: radix-ui@^1.6.7
+npm dependencies: @base-ui/react@^1.6.0
 
 ### Badge (`badge`)
 
@@ -1317,7 +1317,7 @@ Badge 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배�
 npx shadcn add https://ui.doksam.com/r/badge.json
 ```
 
-npm dependencies: class-variance-authority@^0.7.1, radix-ui@^1.6.7
+npm dependencies: @base-ui/react@^1.6.0, class-variance-authority@^0.7.1
 
 ### Breadcrumb (`breadcrumb`)
 
@@ -1327,7 +1327,7 @@ Breadcrumb 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을
 npx shadcn add https://ui.doksam.com/r/breadcrumb.json
 ```
 
-npm dependencies: lucide-react@^1.24.0, radix-ui@^1.6.7
+npm dependencies: @base-ui/react@^1.6.0, lucide-react@^1.24.0
 
 ### Bubble (`bubble`)
 
@@ -1337,7 +1337,7 @@ Bubble 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배
 npx shadcn add https://ui.doksam.com/r/bubble.json
 ```
 
-npm dependencies: class-variance-authority@^0.7.1, radix-ui@^1.6.7
+npm dependencies: @base-ui/react@^1.6.0, class-variance-authority@^0.7.1
 
 ### Button (`button`)
 
@@ -1347,7 +1347,7 @@ Button 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배
 npx shadcn add https://ui.doksam.com/r/button.json
 ```
 
-npm dependencies: class-variance-authority@^0.7.1, radix-ui@^1.6.7
+npm dependencies: @base-ui/react@^1.6.0, class-variance-authority@^0.7.1
 
 ### Button Group (`button-group`)
 
@@ -1359,7 +1359,7 @@ npx shadcn add https://ui.doksam.com/r/button-group.json
 
 registryDependencies: https://ui.doksam.com/r/separator.json
 
-npm dependencies: class-variance-authority@^0.7.1, radix-ui@^1.6.7
+npm dependencies: @base-ui/react@^1.6.0, class-variance-authority@^0.7.1
 
 ### Calendar (`calendar`)
 
@@ -1411,7 +1411,7 @@ Checkbox 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 �
 npx shadcn add https://ui.doksam.com/r/checkbox.json
 ```
 
-npm dependencies: lucide-react@^1.24.0, radix-ui@^1.6.7
+npm dependencies: @base-ui/react@^1.6.0, lucide-react@^1.24.0
 
 ### Collapsible (`collapsible`)
 
@@ -1421,7 +1421,7 @@ Collapsible 프리미티브. 카탈로그가 렌더하는 것과 같은 파일�
 npx shadcn add https://ui.doksam.com/r/collapsible.json
 ```
 
-npm dependencies: radix-ui@^1.6.7
+npm dependencies: @base-ui/react@^1.6.0
 
 ### Combobox (`combobox`)
 
@@ -1437,7 +1437,7 @@ npm dependencies: @base-ui/react@^1.6.0, lucide-react@^1.24.0
 
 ### Command (`command`)
 
-Command 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배포한다. 이 파일은 상류 shadcn 이 앞서 있다 — 상류가 CommandDialog 내부의 <Command> 래퍼 자체를 제거했다(크기 클래스뿐 아니라 cmdk 컨텍스트 프로바이더까지). 실제로 반영해 브라우저에서 확인한 결과 CommandInput/CommandList 가 cmdk Command 컨텍스트를 잃어 'Cannot read properties of undefined (reading subscribe)' 런타임 에러로 커맨드 팔레트가 완전히 깨진다(site-command-menu.tsx 등 모든 소비처가 CommandInput/CommandList 를 <Command> 래퍼 없이 직접 CommandDialog 자식으로 전달하는 구조라서). 상류의 이 변경은 우리 소비 패턴과 호환되지 않는 회귀로 판단해 반영을 보류했다 — 하우스 쪽의 <Command className='...'> 래퍼(크기 클래스 포함)를 그대로 유지한다. (#61 에서 갱신한다).
+Command 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배포한다 — bare 이름으로 상류에서 받으면 소비 프로젝트의 프리셋·상류 버전에 따라 내용이 갈린다.
 
 ```
 npx shadcn add https://ui.doksam.com/r/command.json
@@ -1455,7 +1455,7 @@ Context Menu 프리미티브. 카탈로그가 렌더하는 것과 같은 파일�
 npx shadcn add https://ui.doksam.com/r/context-menu.json
 ```
 
-npm dependencies: lucide-react@^1.24.0, radix-ui@^1.6.7
+npm dependencies: @base-ui/react@^1.6.0, lucide-react@^1.24.0
 
 ### Dialog (`dialog`)
 
@@ -1467,7 +1467,7 @@ npx shadcn add https://ui.doksam.com/r/dialog.json
 
 registryDependencies: https://ui.doksam.com/r/button.json
 
-npm dependencies: lucide-react@^1.24.0, radix-ui@^1.6.7
+npm dependencies: @base-ui/react@^1.6.0, lucide-react@^1.24.0
 
 ### Direction (`direction`)
 
@@ -1477,7 +1477,7 @@ Direction 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 
 npx shadcn add https://ui.doksam.com/r/direction.json
 ```
 
-npm dependencies: radix-ui@^1.6.7
+npm dependencies: @base-ui/react@^1.6.0
 
 ### Drawer (`drawer`)
 
@@ -1487,7 +1487,7 @@ Drawer 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배
 npx shadcn add https://ui.doksam.com/r/drawer.json
 ```
 
-npm dependencies: vaul@^1.1.2
+npm dependencies: @base-ui/react@^1.6.0
 
 ### Dropdown Menu (`dropdown-menu`)
 
@@ -1497,7 +1497,7 @@ Dropdown Menu 프리미티브. 카탈로그가 렌더하는 것과 같은 파일
 npx shadcn add https://ui.doksam.com/r/dropdown-menu.json
 ```
 
-npm dependencies: lucide-react@^1.24.0, radix-ui@^1.6.7
+npm dependencies: @base-ui/react@^1.6.0, lucide-react@^1.24.0
 
 ### Empty (`empty`)
 
@@ -1529,7 +1529,7 @@ Hover Card 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을
 npx shadcn add https://ui.doksam.com/r/hover-card.json
 ```
 
-npm dependencies: radix-ui@^1.6.7
+npm dependencies: @base-ui/react@^1.6.0
 
 ### Input (`input`)
 
@@ -1538,6 +1538,8 @@ Input 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배�
 ```
 npx shadcn add https://ui.doksam.com/r/input.json
 ```
+
+npm dependencies: @base-ui/react@^1.6.0
 
 ### Input Group (`input-group`)
 
@@ -1571,7 +1573,7 @@ npx shadcn add https://ui.doksam.com/r/item.json
 
 registryDependencies: https://ui.doksam.com/r/separator.json
 
-npm dependencies: class-variance-authority@^0.7.1, radix-ui@^1.6.7
+npm dependencies: @base-ui/react@^1.6.0, class-variance-authority@^0.7.1
 
 ### Kbd (`kbd`)
 
@@ -1589,8 +1591,6 @@ Label 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배�
 npx shadcn add https://ui.doksam.com/r/label.json
 ```
 
-npm dependencies: radix-ui@^1.6.7
-
 ### Marker (`marker`)
 
 Marker 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배포한다 — bare 이름으로 상류에서 받으면 소비 프로젝트의 프리셋·상류 버전에 따라 내용이 갈린다.
@@ -1599,7 +1599,7 @@ Marker 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배
 npx shadcn add https://ui.doksam.com/r/marker.json
 ```
 
-npm dependencies: class-variance-authority@^0.7.1, radix-ui@^1.6.7
+npm dependencies: @base-ui/react@^1.6.0, class-variance-authority@^0.7.1
 
 ### Menubar (`menubar`)
 
@@ -1609,7 +1609,9 @@ Menubar 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 �
 npx shadcn add https://ui.doksam.com/r/menubar.json
 ```
 
-npm dependencies: lucide-react@^1.24.0, radix-ui@^1.6.7
+registryDependencies: https://ui.doksam.com/r/dropdown-menu.json
+
+npm dependencies: @base-ui/react@^1.6.0, lucide-react@^1.24.0
 
 ### Message (`message`)
 
@@ -1649,7 +1651,7 @@ Navigation Menu 프리미티브. 카탈로그가 렌더하는 것과 같은 파�
 npx shadcn add https://ui.doksam.com/r/navigation-menu.json
 ```
 
-npm dependencies: class-variance-authority@^0.7.1, lucide-react@^1.24.0, radix-ui@^1.6.7
+npm dependencies: @base-ui/react@^1.6.0, class-variance-authority@^0.7.1, lucide-react@^1.24.0
 
 ### Pagination (`pagination`)
 
@@ -1671,7 +1673,7 @@ Popover 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 �
 npx shadcn add https://ui.doksam.com/r/popover.json
 ```
 
-npm dependencies: radix-ui@^1.6.7
+npm dependencies: @base-ui/react@^1.6.0
 
 ### Progress (`progress`)
 
@@ -1681,7 +1683,7 @@ Progress 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 �
 npx shadcn add https://ui.doksam.com/r/progress.json
 ```
 
-npm dependencies: radix-ui@^1.6.7
+npm dependencies: @base-ui/react@^1.6.0
 
 ### Radio Group (`radio-group`)
 
@@ -1691,7 +1693,7 @@ Radio Group 프리미티브. 카탈로그가 렌더하는 것과 같은 파일�
 npx shadcn add https://ui.doksam.com/r/radio-group.json
 ```
 
-npm dependencies: radix-ui@^1.6.7
+npm dependencies: @base-ui/react@^1.6.0
 
 ### Resizable (`resizable`)
 
@@ -1711,7 +1713,7 @@ Scroll Area 프리미티브. 카탈로그가 렌더하는 것과 같은 파일�
 npx shadcn add https://ui.doksam.com/r/scroll-area.json
 ```
 
-npm dependencies: radix-ui@^1.6.7
+npm dependencies: @base-ui/react@^1.6.0
 
 ### Select (`select`)
 
@@ -1721,7 +1723,7 @@ Select 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배
 npx shadcn add https://ui.doksam.com/r/select.json
 ```
 
-npm dependencies: lucide-react@^1.24.0, radix-ui@^1.6.7
+npm dependencies: @base-ui/react@^1.6.0, lucide-react@^1.24.0
 
 ### Separator (`separator`)
 
@@ -1731,7 +1733,7 @@ Separator 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 
 npx shadcn add https://ui.doksam.com/r/separator.json
 ```
 
-npm dependencies: radix-ui@^1.6.7
+npm dependencies: @base-ui/react@^1.6.0
 
 ### Sheet (`sheet`)
 
@@ -1743,7 +1745,7 @@ npx shadcn add https://ui.doksam.com/r/sheet.json
 
 registryDependencies: https://ui.doksam.com/r/button.json
 
-npm dependencies: lucide-react@^1.24.0, radix-ui@^1.6.7
+npm dependencies: @base-ui/react@^1.6.0, lucide-react@^1.24.0
 
 ### Sidebar (`sidebar`)
 
@@ -1755,7 +1757,7 @@ npx shadcn add https://ui.doksam.com/r/sidebar.json
 
 registryDependencies: https://ui.doksam.com/r/button.json, https://ui.doksam.com/r/input.json, https://ui.doksam.com/r/separator.json, https://ui.doksam.com/r/sheet.json, https://ui.doksam.com/r/skeleton.json, https://ui.doksam.com/r/tooltip.json
 
-npm dependencies: class-variance-authority@^0.7.1, lucide-react@^1.24.0, radix-ui@^1.6.7
+npm dependencies: @base-ui/react@^1.6.0, class-variance-authority@^0.7.1, lucide-react@^1.24.0
 
 ### Skeleton (`skeleton`)
 
@@ -1773,7 +1775,7 @@ Slider 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배
 npx shadcn add https://ui.doksam.com/r/slider.json
 ```
 
-npm dependencies: radix-ui@^1.6.7
+npm dependencies: @base-ui/react@^1.6.0
 
 ### Sonner (`sonner`)
 
@@ -1803,7 +1805,7 @@ Switch 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배
 npx shadcn add https://ui.doksam.com/r/switch.json
 ```
 
-npm dependencies: radix-ui@^1.6.7
+npm dependencies: @base-ui/react@^1.6.0
 
 ### Table (`table`)
 
@@ -1821,7 +1823,7 @@ Tabs 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배�
 npx shadcn add https://ui.doksam.com/r/tabs.json
 ```
 
-npm dependencies: class-variance-authority@^0.7.1, radix-ui@^1.6.7
+npm dependencies: @base-ui/react@^1.6.0, class-variance-authority@^0.7.1
 
 ### Textarea (`textarea`)
 
@@ -1839,7 +1841,7 @@ Toggle 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배
 npx shadcn add https://ui.doksam.com/r/toggle.json
 ```
 
-npm dependencies: class-variance-authority@^0.7.1, radix-ui@^1.6.7
+npm dependencies: @base-ui/react@^1.6.0, class-variance-authority@^0.7.1
 
 ### Toggle Group (`toggle-group`)
 
@@ -1851,7 +1853,7 @@ npx shadcn add https://ui.doksam.com/r/toggle-group.json
 
 registryDependencies: https://ui.doksam.com/r/toggle.json
 
-npm dependencies: class-variance-authority@^0.7.1, radix-ui@^1.6.7
+npm dependencies: @base-ui/react@^1.6.0, class-variance-authority@^0.7.1
 
 ### Tooltip (`tooltip`)
 
@@ -1861,7 +1863,7 @@ Tooltip 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 �
 npx shadcn add https://ui.doksam.com/r/tooltip.json
 ```
 
-npm dependencies: radix-ui@^1.6.7
+npm dependencies: @base-ui/react@^1.6.0
 
 ## 링크
 

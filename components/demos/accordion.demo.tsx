@@ -6,7 +6,7 @@ import {
 } from "@/components/ui/accordion"
 
 export const demo = (
-  <Accordion type="single" collapsible defaultValue="shipping" className="w-full max-w-sm">
+  <Accordion defaultValue={["shipping"]} className="w-full max-w-sm">
     <AccordionItem value="shipping">
       <AccordionTrigger>배송은 얼마나 걸리나요?</AccordionTrigger>
       <AccordionContent>
@@ -30,7 +30,7 @@ export const demo = (
   </Accordion>
 )
 
-export const code = `<Accordion type="single" collapsible defaultValue="shipping">
+export const code = `<Accordion defaultValue={["shipping"]}>
   <AccordionItem value="shipping">
     <AccordionTrigger>배송은 얼마나 걸리나요?</AccordionTrigger>
     <AccordionContent>
@@ -47,7 +47,7 @@ export const code = `<Accordion type="single" collapsible defaultValue="shipping
 
 export const dos = [
   "FAQ처럼 여러 섹션 중 일부만 훑어보는 콘텐츠에 사용한다.",
-  "type='single'은 한 번에 하나만, type='multiple'은 동시에 여러 섹션을 펼칠 때 사용한다.",
+  "기본은 한 번에 하나만 펼친다. 동시에 여러 섹션을 펼치려면 multiple을 준다. defaultValue는 항상 배열이다.",
 ]
 
 export const donts = [

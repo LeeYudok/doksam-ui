@@ -5,7 +5,7 @@ import { beforeAll, describe, expect, it, vi } from "vitest"
 import { CoachMarkTour, type CoachMarkStep } from "@/components/coach-mark-tour"
 
 // jsdom은 Pointer Events capture API·scrollIntoView·ResizeObserver를 구현하지
-// 않는다 — Radix Popover(modal)와 이 컴포넌트의 스크롤 로직이 이를 호출하므로
+// 않는다 — Base UI Popover(modal)와 이 컴포넌트의 스크롤 로직이 이를 호출하므로
 // 테스트 환경에서만 no-op으로 채운다(kebab-menu.test.tsx와 동일한 패턴).
 beforeAll(() => {
   Element.prototype.hasPointerCapture ??= () => false

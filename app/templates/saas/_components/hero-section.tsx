@@ -2,7 +2,7 @@ import Link from "next/link"
 import { ArrowRightIcon, PlayCircleIcon, SparkleIcon } from "@phosphor-icons/react/dist/ssr"
 
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import { PRODUCT_NAME } from "@/app/templates/saas/_lib/data"
 
 /**
@@ -37,18 +37,14 @@ export function HeroSection() {
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-3">
-          <Button asChild size="lg">
-            <Link href="/templates/saas/dashboard">
-              무료로 시작하기
-              <ArrowRightIcon size={16} weight="bold" />
-            </Link>
-          </Button>
-          <Button asChild size="lg" variant="outline">
-            <Link href="/templates/saas/feed">
-              <PlayCircleIcon size={16} weight="regular" />
-              제품 소개 보기
-            </Link>
-          </Button>
+          <Link href="/templates/saas/dashboard" className={buttonVariants({ size: "lg" })}>
+            무료로 시작하기
+            <ArrowRightIcon size={16} weight="bold" />
+          </Link>
+          <Link href="/templates/saas/feed" className={buttonVariants({ variant: "outline", size: "lg" })}>
+            <PlayCircleIcon size={16} weight="regular" />
+            제품 소개 보기
+          </Link>
         </div>
 
         <p className="text-xs text-muted-foreground">신용카드 등록 없이 시작 · 언제든 해지 가능</p>

@@ -101,7 +101,7 @@ export function OrderFormDemo() {
           <Label htmlFor="stock-order-type" className="text-[10px]">
             주문유형
           </Label>
-          <Select value={orderType} onValueChange={(v) => setOrderType(v as OrderType)}>
+          <Select items={ORDER_TYPE_LABEL} value={orderType} onValueChange={(v) => v && setOrderType(v as OrderType)}>
             <SelectTrigger id="stock-order-type" className="h-8 w-full text-xs">
               <SelectValue />
             </SelectTrigger>

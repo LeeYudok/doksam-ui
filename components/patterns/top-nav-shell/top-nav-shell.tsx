@@ -298,18 +298,13 @@ export function TopNavShell({
                     const ItemIcon = item.icon
                     const active = item.key === activeItem
                     return (
-                      <DropdownMenuItem key={item.key} asChild={Boolean(item.href)} onSelect={item.onSelect}>
-                        {item.href ? (
-                          <Link href={item.href} aria-current={active ? "page" : undefined}>
-                            {ItemIcon ? <ItemIcon size={16} weight={active ? "duotone" : "regular"} /> : null}
-                            {item.label}
-                          </Link>
-                        ) : (
-                          <>
-                            {ItemIcon ? <ItemIcon size={16} weight={active ? "duotone" : "regular"} /> : null}
-                            {item.label}
-                          </>
-                        )}
+                      <DropdownMenuItem
+                        key={item.key}
+                        render={item.href ? <Link href={item.href} aria-current={active ? "page" : undefined} /> : undefined}
+                        onClick={() => item.onSelect?.()}
+                      >
+                        {ItemIcon ? <ItemIcon size={16} weight={active ? "duotone" : "regular"} /> : null}
+                        {item.label}
                       </DropdownMenuItem>
                     )
                   })}
@@ -322,10 +317,8 @@ export function TopNavShell({
             {tools}
             {/* lg 미만 — 글로벌 nav 전체를 시트로 접는다 */}
             <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
-              <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" aria-label={labels.openMenu} className="lg:hidden">
-                  <ListIcon size={20} />
-                </Button>
+              <SheetTrigger render={<Button variant="ghost" size="icon" aria-label={labels.openMenu} className="lg:hidden" />}>
+                <ListIcon size={20} />
               </SheetTrigger>
               <SheetContent side="right" className="flex w-72 flex-col gap-3 overflow-y-auto px-3 py-4">
                 <SheetTitle className="px-2 text-sm font-semibold tracking-tight">{labels.menuTitle}</SheetTitle>

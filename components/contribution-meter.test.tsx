@@ -13,11 +13,11 @@ describe("ContributionMeter", () => {
   it("0%와 100% 경계값을 그대로 표기한다(clamp가 지우지 않는다)", () => {
     const { container: zero } = render(<ContributionMeter percent={0} data-testid="zero" />)
     expect(screen.getByText("0%")).toBeInTheDocument()
-    expect(zero.querySelector('[data-slot="progress-indicator"]')).toHaveStyle({ transform: "translateX(-100%)" })
+    expect(zero.querySelector('[data-slot="progress-indicator"]')).toHaveStyle({ width: "0%" })
 
     const { container: full } = render(<ContributionMeter percent={100} />)
     expect(screen.getByText("100%")).toBeInTheDocument()
-    expect(full.querySelector('[data-slot="progress-indicator"]')).toHaveStyle({ transform: "translateX(-0%)" })
+    expect(full.querySelector('[data-slot="progress-indicator"]')).toHaveStyle({ width: "100%" })
   })
 
   it("범위를 벗어난 값을 0~100으로 clamp한다", () => {

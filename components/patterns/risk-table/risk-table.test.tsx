@@ -130,7 +130,7 @@ describe("RiskTableRowAction", () => {
   it("pins every row action to the outline/sm button", () => {
     const { container } = render(<RiskTableRowAction>근거 보기</RiskTableRowAction>)
     const button = container.querySelector("button") as HTMLButtonElement
-    expect(button.getAttribute("data-size")).toBe("sm")
+    expect(button.className.split(" ")).toContain("h-7")
     expect(button.type).toBe("button")
   })
 })

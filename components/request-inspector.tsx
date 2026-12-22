@@ -98,7 +98,7 @@ export function RequestInspector({
           <CopyButton value={toCurl(selected, baseUrl)} label="cURL 복사" />
         </div>
 
-        <Accordion type="multiple" defaultValue={["headers"]}>
+        <Accordion multiple defaultValue={["headers"]}>
           <AccordionItem value="headers">
             <AccordionTrigger>Headers</AccordionTrigger>
             <AccordionContent>

@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { Popover as PopoverPrimitive } from "radix-ui"
+import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
 import { ArrowLeftIcon, ArrowRightIcon, XIcon } from "@phosphor-icons/react/dist/ssr"
 
 import { Button } from "@/components/ui/button"
@@ -132,15 +132,8 @@ export function CoachMarkTour({
     }
   }, [open, target, clampedStep])
 
-  // virtualAnchorRef 는 최초 1회만 만들고 이후 렌더에서 다시 쓰지 않는다(렌더 중
-  // ref 변형 금지) — 대신 rectRef 를 별도 effect 에서 갱신하고 클로저가 그걸 읽는다.
-  const rectRef = React.useRef<DOMRect | null>(rect)
-  React.useLayoutEffect(() => {
-    rectRef.current = rect
-  }, [rect])
-  const virtualAnchorRef = React.useRef({
-    getBoundingClientRect: () => rectRef.current ?? new DOMRect(),
-  })
+  // rect 가 바뀔 때마다 새 앵커를 만들어 Positioner 가 위치를 다시 계산하게 한다.
+  const anchor = React.useMemo(() => ({ getBoundingClientRect: () => rect ?? new DOMRect() }), [rect])
 
   const goPrev = React.useCallback(() => {
     setActiveStep((value) => Math.max(0, value - 1))
@@ -173,7 +166,6 @@ export function CoachMarkTour({
 
   return (
     <PopoverPrimitive.Root open={open} onOpenChange={onOpenChange} modal>
-      <PopoverPrimitive.Anchor virtualRef={virtualAnchorRef} />
       <PopoverPrimitive.Portal>
         {rect ? (
           <>
@@ -194,45 +186,48 @@ export function CoachMarkTour({
                 boxShadow: "0 0 0 9999px color-mix(in oklch, var(--foreground) 45%, transparent)",
               }}
             />
-            <PopoverPrimitive.Content
-              data-slot="coach-mark-content"
+            <PopoverPrimitive.Positioner
+              anchor={anchor}
               side={current.side ?? "bottom"}
               sideOffset={12}
-              onKeyDown={handleKeyDown}
-              onCloseAutoFocus={(event) => event.preventDefault()}
-              aria-labelledby={titleId}
-              className={cn(
-                "z-50 flex w-80 flex-col gap-3 rounded-lg bg-popover p-4 text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-hidden duration-200",
-                "data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0"
-              )}
+              className="isolate z-50"
             >
-              <div className="flex items-start justify-between gap-2">
-                <p id={titleId} className="font-medium leading-none">
-                  {current.title}
-                </p>
-                <PopoverPrimitive.Close asChild>
-                  <Button type="button" variant="ghost" size="icon-sm" aria-label={closeLabel} className="-mt-1 -mr-1">
+              <PopoverPrimitive.Popup
+                data-slot="coach-mark-content"
+                onKeyDown={handleKeyDown}
+                finalFocus={false}
+                aria-labelledby={titleId}
+                className={cn(
+                  "flex w-80 flex-col gap-3 rounded-lg bg-popover p-4 text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-hidden duration-200",
+                  "data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0"
+                )}
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <p id={titleId} className="font-medium leading-none">
+                    {current.title}
+                  </p>
+                  <PopoverPrimitive.Close render={<Button type="button" variant="ghost" size="icon-sm" aria-label={closeLabel} className="-mt-1 -mr-1" />}>
                     <XIcon />
-                  </Button>
-                </PopoverPrimitive.Close>
-              </div>
-              <div className="text-muted-foreground">{current.description}</div>
-              <div className="flex items-center justify-between gap-2 pt-1">
-                <span className="text-xs text-muted-foreground" aria-live="polite">
-                  {stepLabel(clampedStep + 1, total)}
-                </span>
-                <div className="flex items-center gap-2">
-                  <Button type="button" variant="outline" size="sm" onClick={goPrev} disabled={isFirst}>
-                    <ArrowLeftIcon />
-                    {prevLabel}
-                  </Button>
-                  <Button type="button" variant="default" size="sm" onClick={goNext}>
-                    {isLast ? doneLabel : nextLabel}
-                    {isLast ? null : <ArrowRightIcon />}
-                  </Button>
+                  </PopoverPrimitive.Close>
                 </div>
-              </div>
-            </PopoverPrimitive.Content>
+                <div className="text-muted-foreground">{current.description}</div>
+                <div className="flex items-center justify-between gap-2 pt-1">
+                  <span className="text-xs text-muted-foreground" aria-live="polite">
+                    {stepLabel(clampedStep + 1, total)}
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <Button type="button" variant="outline" size="sm" onClick={goPrev} disabled={isFirst}>
+                      <ArrowLeftIcon />
+                      {prevLabel}
+                    </Button>
+                    <Button type="button" variant="default" size="sm" onClick={goNext}>
+                      {isLast ? doneLabel : nextLabel}
+                      {isLast ? null : <ArrowRightIcon />}
+                    </Button>
+                  </div>
+                </div>
+              </PopoverPrimitive.Popup>
+            </PopoverPrimitive.Positioner>
           </>
         ) : null}
       </PopoverPrimitive.Portal>

@@ -20,7 +20,7 @@
  * 남는 정규화는 두 가지뿐이고, 둘 다 "CLI 가 무엇을 하는가" 가 아니라 "설치 후 우리가
  * 무엇을 하는가" 에 대한 것이다.
  *
- *   1. `from "cn"` → `aliases.utils` — 현재 CLI 는 radix-nova 설치본 60개 중 56개에
+ *   1. `from "cn"` → `aliases.utils` — 현재 CLI 는 설치본 60개 중 56개에
  *      이 플레이스홀더를 그대로 남긴다(그 상태로는 빌드되지 않는다). 우리 쪽은 설치 후
  *      실제 별칭으로 고쳐 쓴다.
  *   2. import 문 정렬·빈 줄 묶음 — 이 레포의 포매터가 다시 배치한다.
@@ -62,6 +62,8 @@ const isRefresh = process.argv.includes("--refresh");
 
 const components = JSON.parse(readFileSync(join(ROOT, "components.json"), "utf8"));
 const STYLE = process.env.SHADCN_STYLE || components.style;
+/** style 은 "<base>-<preset>" 이다(예: base-nova) — 프로브 init 인자를 여기서 끌어내 둘이 어긋나지 않게 한다. */
+const [STYLE_BASE, STYLE_PRESET] = STYLE.split("-");
 const UTILS_ALIAS = components.aliases?.utils ?? "@/lib/utils";
 
 if (isCached && isUpdate) {
@@ -204,7 +206,7 @@ function ensureProbe() {
       console.error(created.output.trim().split("\n").slice(-20).join("\n"));
       process.exit(1);
     }
-    const inited = run("pnpm", ["dlx", "shadcn@latest", "init", "-t", "next", "-b", "radix", "-p", "nova", "-y"], PROBE_APP);
+    const inited = run("pnpm", ["dlx", "shadcn@latest", "init", "-t", "next", "-b", STYLE_BASE, "-p", STYLE_PRESET, "-y"], PROBE_APP);
     if (!inited.ok) {
       console.error(`프로브 init 실패 — ${diagnose(inited.output)}`);
       console.error(inited.output.trim().split("\n").slice(-20).join("\n"));

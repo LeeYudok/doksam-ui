@@ -13,6 +13,15 @@ import { Switch } from "@/components/ui/switch"
 import type { SettingsFormState } from "../_data/settings-data"
 import { SETTINGS_DEFAULT } from "../_data/settings-data"
 
+const LOCALE_LABEL: Record<SettingsFormState["locale"], string> = { ko: "한국어", en: "English" }
+
+const SESSION_TIMEOUT_OPTIONS: { value: SettingsFormState["sessionTimeout"]; label: string }[] = [
+  { value: "15", label: "15분" },
+  { value: "30", label: "30분" },
+  { value: "60", label: "1시간" },
+  { value: "240", label: "4시간" },
+]
+
 /** 설정 페이지 — 일반/알림/보안/API 4개 폼 섹션을 로컬 controlled state로 관리한다. */
 export function SettingsForm() {
   const [form, setForm] = useState<SettingsFormState>(SETTINGS_DEFAULT)
@@ -49,13 +58,20 @@ export function SettingsForm() {
           </div>
           <div className="flex flex-col gap-1.5">
             <Label htmlFor="locale">기본 언어</Label>
-            <Select value={form.locale} onValueChange={(value: SettingsFormState["locale"]) => update("locale", value)}>
+            <Select
+              items={LOCALE_LABEL}
+              value={form.locale}
+              onValueChange={(value) => value && update("locale", value)}
+            >
               <SelectTrigger id="locale" className="w-40">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="ko">한국어</SelectItem>
-                <SelectItem value="en">English</SelectItem>
+                {Object.entries(LOCALE_LABEL).map(([value, label]) => (
+                  <SelectItem key={value} value={value}>
+                    {label}
+                  </SelectItem>
+                ))}
               </SelectContent>
             </Select>
           </div>
@@ -107,17 +123,19 @@ export function SettingsForm() {
           <div className="flex flex-col gap-1.5">
             <Label htmlFor="session-timeout">세션 타임아웃</Label>
             <Select
+              items={SESSION_TIMEOUT_OPTIONS}
               value={form.sessionTimeout}
-              onValueChange={(value: SettingsFormState["sessionTimeout"]) => update("sessionTimeout", value)}
+              onValueChange={(value) => value && update("sessionTimeout", value)}
             >
               <SelectTrigger id="session-timeout" className="w-40">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="15">15분</SelectItem>
-                <SelectItem value="30">30분</SelectItem>
-                <SelectItem value="60">1시간</SelectItem>
-                <SelectItem value="240">4시간</SelectItem>
+                {SESSION_TIMEOUT_OPTIONS.map((option) => (
+                  <SelectItem key={option.value} value={option.value}>
+                    {option.label}
+                  </SelectItem>
+                ))}
               </SelectContent>
             </Select>
           </div>

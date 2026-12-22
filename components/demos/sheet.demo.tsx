@@ -14,9 +14,7 @@ import { Field, FieldGroup, FieldLabel } from "@/components/ui/field"
 
 export const demo = (
   <Sheet>
-    <SheetTrigger asChild>
-      <Button variant="outline">필터</Button>
-    </SheetTrigger>
+    <SheetTrigger render={<Button variant="outline" />}>필터</SheetTrigger>
     <SheetContent>
       <SheetHeader>
         <SheetTitle>상품 필터</SheetTitle>
@@ -37,18 +35,14 @@ export const demo = (
         </Field>
       </FieldGroup>
       <SheetFooter>
-        <SheetClose asChild>
-          <Button>적용</Button>
-        </SheetClose>
+        <SheetClose render={<Button />}>적용</SheetClose>
       </SheetFooter>
     </SheetContent>
   </Sheet>
 )
 
 export const code = `<Sheet>
-  <SheetTrigger asChild>
-    <Button variant="outline">필터</Button>
-  </SheetTrigger>
+  <SheetTrigger render={<Button variant="outline" />}>필터</SheetTrigger>
   <SheetContent>
     <SheetHeader>
       <SheetTitle>상품 필터</SheetTitle>
@@ -63,9 +57,7 @@ export const code = `<Sheet>
       </Field>
     </FieldGroup>
     <SheetFooter>
-      <SheetClose asChild>
-        <Button>적용</Button>
-      </SheetClose>
+      <SheetClose render={<Button />}>적용</SheetClose>
     </SheetFooter>
   </SheetContent>
 </Sheet>`

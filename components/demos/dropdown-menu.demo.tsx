@@ -14,14 +14,14 @@ import { Button } from "@/components/ui/button"
 
 export const demo = (
   <DropdownMenu>
-    <DropdownMenuTrigger asChild>
-      <Button variant="outline">
-        내 계정
-        <CaretDownIcon size={14} weight="regular" />
-      </Button>
+    <DropdownMenuTrigger render={<Button variant="outline" />}>
+      내 계정
+      <CaretDownIcon size={14} weight="regular" />
     </DropdownMenuTrigger>
     <DropdownMenuContent>
-      <DropdownMenuLabel>doksam@doksam.com</DropdownMenuLabel>
+      <DropdownMenuGroup>
+        <DropdownMenuLabel>doksam@doksam.com</DropdownMenuLabel>
+      </DropdownMenuGroup>
       <DropdownMenuSeparator />
       <DropdownMenuGroup>
         <DropdownMenuItem>
@@ -37,14 +37,14 @@ export const demo = (
 )
 
 export const code = `<DropdownMenu>
-  <DropdownMenuTrigger asChild>
-    <Button variant="outline">
-      내 계정
-      <CaretDownIcon size={14} weight="regular" />
-    </Button>
+  <DropdownMenuTrigger render={<Button variant="outline" />}>
+    내 계정
+    <CaretDownIcon size={14} weight="regular" />
   </DropdownMenuTrigger>
   <DropdownMenuContent>
-    <DropdownMenuLabel>doksam@doksam.com</DropdownMenuLabel>
+    <DropdownMenuGroup>
+      <DropdownMenuLabel>doksam@doksam.com</DropdownMenuLabel>
+    </DropdownMenuGroup>
     <DropdownMenuSeparator />
     <DropdownMenuGroup>
       <DropdownMenuItem>
@@ -60,7 +60,7 @@ export const code = `<DropdownMenu>
 
 export const dos = [
   "관련 액션은 DropdownMenuGroup으로 묶고 성격이 다른 액션은 Separator로 구분한다.",
-  "트리거는 asChild로 실제 Button과 결합해 스타일·포커스 링을 일관되게 유지한다.",
+  "트리거는 render로 실제 Button과 결합해 스타일·포커스 링을 일관되게 유지한다.",
   "로그아웃처럼 맥락이 다른 액션은 별도 그룹 + destructive variant로 시각적으로 분리한다.",
 ]
 

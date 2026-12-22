@@ -35,7 +35,7 @@ const eslintConfig = defineConfig([
     "build/**",
     "coverage/**",
     "next-env.d.ts",
-    // shadcn 프리미티브 — components.json 의 style(radix-nova)로 설치한 상류
+    // shadcn 프리미티브 — components.json 의 style(base-nova)로 설치한 상류
     // 원본이며 우리가 고치지 않는다(AGENTS.md). 상류 포맷을 그대로 두므로 lint
     // 대상에서 제외한다. 설치본과의 대조는 pnpm check:shadcn (#62).
     "components/ui/**",

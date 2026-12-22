@@ -29,10 +29,8 @@ const SIGNAL_TONE: Record<"danger" | "warning" | "success", string> = {
 function StockActionsMenu({ isTracking }: Readonly<{ isTracking: boolean }>) {
   return (
     <Popover>
-      <PopoverTrigger asChild>
-        <Button variant="ghost" size="icon-xs" className="text-muted-foreground" aria-label="종목 액션 메뉴">
-          <DotsThreeIcon weight="bold" aria-hidden />
-        </Button>
+      <PopoverTrigger render={<Button variant="ghost" size="icon-xs" className="text-muted-foreground" aria-label="종목 액션 메뉴" />}>
+        <DotsThreeIcon weight="bold" aria-hidden />
       </PopoverTrigger>
       <PopoverContent align="end" className="w-auto p-1">
         <Button size="default" variant="ghost" className="w-full justify-start gap-2 px-3 text-xs">

@@ -2,7 +2,7 @@ import Link from "next/link"
 import { ArrowRightIcon, SparkleIcon, TagIcon } from "@phosphor-icons/react/dist/ssr"
 
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import { STORE_NAME } from "@/app/templates/shop/_lib/data"
 
 /**
@@ -38,18 +38,14 @@ export function HeroPromo() {
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-3">
-          <Button asChild size="lg">
-            <Link href="#product-grid">
-              전체 상품 보기
-              <ArrowRightIcon size={16} weight="bold" />
-            </Link>
-          </Button>
-          <Button asChild size="lg" variant="outline">
-            <Link href="/templates/shop/cart">
-              <TagIcon size={16} weight="regular" />
-              장바구니 확인
-            </Link>
-          </Button>
+          <Link href="#product-grid" className={buttonVariants({ size: "lg" })}>
+            전체 상품 보기
+            <ArrowRightIcon size={16} weight="bold" />
+          </Link>
+          <Link href="/templates/shop/cart" className={buttonVariants({ variant: "outline", size: "lg" })}>
+            <TagIcon size={16} weight="regular" />
+            장바구니 확인
+          </Link>
         </div>
 
         <p className="text-xs text-muted-foreground">전 상품 무료 교환 · 30일 이내 반품 가능</p>

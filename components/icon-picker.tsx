@@ -77,21 +77,12 @@ export function IconPicker({ value, onSelect, placeholder = "아이콘 선택…
         if (!v) setSearch("")
       }}
     >
-      <PopoverTrigger asChild>
-        <Button
-          variant="outline"
-          role="combobox"
-          aria-expanded={open}
-          aria-label="아이콘 선택"
-          disabled={disabled}
-          className={cn("w-full justify-between px-2", className)}
-        >
-          <span className="flex min-w-0 items-center gap-1.5">
-            {SelectedIcon ? <SelectedIcon className="size-3.5 shrink-0 text-primary" aria-hidden /> : <span className="size-3.5 shrink-0" />}
-            <span className="truncate text-xs">{value || placeholder}</span>
-          </span>
-          <CaretDoubleDownIcon className="ml-1 size-3.5 shrink-0 opacity-50" aria-hidden />
-        </Button>
+      <PopoverTrigger render={<Button variant="outline" role="combobox" aria-expanded={open} aria-label="아이콘 선택" disabled={disabled} className={cn("w-full justify-between px-2", className)} />}>
+        <span className="flex min-w-0 items-center gap-1.5">
+          {SelectedIcon ? <SelectedIcon className="size-3.5 shrink-0 text-primary" aria-hidden /> : <span className="size-3.5 shrink-0" />}
+          <span className="truncate text-xs">{value || placeholder}</span>
+        </span>
+        <CaretDoubleDownIcon className="ml-1 size-3.5 shrink-0 opacity-50" aria-hidden />
       </PopoverTrigger>
 
       <PopoverContent className="w-80 p-0" align="start" sideOffset={4}>

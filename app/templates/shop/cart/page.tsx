@@ -1,7 +1,8 @@
 import Link from "next/link"
 import { ArrowRightIcon, ShoppingCartSimpleIcon, StorefrontIcon } from "@phosphor-icons/react/dist/ssr"
 
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
 import { Card, CardContent } from "@/components/ui/card"
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
 import {
@@ -30,12 +31,10 @@ export default function ShopCartPage() {
           <EmptyDescription>마음에 드는 상품을 담아보세요.</EmptyDescription>
         </EmptyHeader>
         <EmptyContent>
-          <Button asChild>
-            <Link href="/templates/shop">
-              <StorefrontIcon size={16} />
-              쇼핑 계속하기
-            </Link>
-          </Button>
+          <Link href="/templates/shop" className={buttonVariants()}>
+            <StorefrontIcon size={16} />
+            쇼핑 계속하기
+          </Link>
         </EmptyContent>
       </Empty>
     )
@@ -124,12 +123,10 @@ export default function ShopCartPage() {
               결제하기
               <ArrowRightIcon size={16} weight="bold" />
             </Button>
-            <Button asChild variant="outline" size="sm" className="w-full">
-              <Link href="/templates/shop">
-                <StorefrontIcon size={14} />
-                쇼핑 계속하기
-              </Link>
-            </Button>
+            <Link href="/templates/shop" className={cn(buttonVariants({ variant: "outline", size: "sm" }), "w-full")}>
+              <StorefrontIcon size={14} />
+              쇼핑 계속하기
+            </Link>
           </CardContent>
         </Card>
       </div>

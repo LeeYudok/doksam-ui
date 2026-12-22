@@ -146,7 +146,7 @@ export default function MarketingSitePage() {
         {/* FAQ */}
         <section id="faq" className="flex scroll-mt-20 flex-col gap-5">
           <h3 className="text-xl font-semibold tracking-tight">자주 묻는 질문</h3>
-          <Accordion type="single" collapsible className="w-full">
+          <Accordion className="w-full">
             {FAQ_ITEMS.map((item) => (
               <AccordionItem key={item.id} value={item.id}>
                 <AccordionTrigger className="text-left text-sm">{item.question}</AccordionTrigger>

@@ -3,7 +3,7 @@ import { beforeAll, describe, expect, it, vi } from "vitest"
 
 import { TableToggle, type TableToggleColumn } from "@/components/table-toggle"
 
-// jsdom은 Pointer Events의 capture API를 구현하지 않는다 — Radix Switch가 내부적으로
+// jsdom은 Pointer Events의 capture API를 구현하지 않는다 — Base UI Switch가 내부적으로
 // hasPointerCapture 등을 호출하므로 테스트 환경에서만 no-op으로 채운다.
 beforeAll(() => {
   Element.prototype.hasPointerCapture ??= () => false
@@ -126,11 +126,11 @@ describe("TableToggle", () => {
     const toggleB = screen.getByRole("switch", { name: "Google RSS 사용 여부" })
 
     fireEvent.click(toggleA)
-    expect(toggleA).toBeDisabled()
-    expect(toggleB).not.toBeDisabled()
+    expect(toggleA).toHaveAttribute("aria-disabled", "true")
+    expect(toggleB).not.toHaveAttribute("aria-disabled", "true")
 
     resolve()
-    await waitFor(() => expect(toggleA).not.toBeDisabled())
+    await waitFor(() => expect(toggleA).not.toHaveAttribute("aria-disabled", "true"))
   })
 
   it("reconciles idle rows with incoming data while leaving in-flight rows untouched", async () => {
@@ -174,7 +174,7 @@ describe("TableToggle", () => {
     expect(screen.getByRole("switch", { name: "Google RSS 사용 여부" })).toBeChecked()
     // in-flight인 a는 낙관적 상태(켜짐)를 유지한다 — data상 여전히 false지만 덮이지 않는다.
     expect(screen.getByRole("switch", { name: "Naver News 사용 여부" })).toBeChecked()
-    expect(screen.getByRole("switch", { name: "Naver News 사용 여부" })).toBeDisabled()
+    expect(screen.getByRole("switch", { name: "Naver News 사용 여부" })).toHaveAttribute("aria-disabled", "true")
   })
 
   it("renders an empty state when there is no data", () => {

@@ -40,9 +40,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## Radix UI
+## Base UI
 
-- Project: https://github.com/radix-ui/primitives
+- Project: https://github.com/mui/base-ui
 - License: MIT
 
 Used as a dependency for accessible, unstyled UI primitives underlying several

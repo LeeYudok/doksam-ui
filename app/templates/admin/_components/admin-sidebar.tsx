@@ -89,10 +89,8 @@ export function AdminSidebar() {
       <div className="flex items-center justify-between border-b border-border bg-card px-3 py-2.5 md:hidden">
         <span />
         <Sheet open={open} onOpenChange={setOpen}>
-          <SheetTrigger asChild>
-            <Button variant="outline" size="icon-sm" aria-label="Admin 메뉴 열기">
-              <ListIcon size={16} weight="bold" />
-            </Button>
+          <SheetTrigger render={<Button variant="outline" size="icon-sm" aria-label="Admin 메뉴 열기" />}>
+            <ListIcon size={16} weight="bold" />
           </SheetTrigger>
           <SheetContent side="left" className="w-64 gap-1 px-3 py-4">
             <SheetHeader className="p-0">

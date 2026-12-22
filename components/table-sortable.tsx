@@ -173,11 +173,9 @@ export function TableSortable<TData>({
     <div className={cn("space-y-2", className)}>
       <div className="flex items-center justify-end">
         <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button type="button" variant="outline" size="sm" className="px-2 text-xs">
-              <ColumnsIcon size={14} />
-              컬럼
-            </Button>
+          <DropdownMenuTrigger render={<Button type="button" variant="outline" size="sm" className="px-2 text-xs" />}>
+            <ColumnsIcon size={14} />
+            컬럼
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
             {table
@@ -188,7 +186,6 @@ export function TableSortable<TData>({
                   key={column.id}
                   checked={column.getIsVisible()}
                   onCheckedChange={(value) => column.toggleVisibility(!!value)}
-                  onSelect={(event) => event.preventDefault()}
                 >
                   {typeof column.columnDef.header === "string" ? column.columnDef.header : column.id}
                 </DropdownMenuCheckboxItem>

@@ -50,7 +50,7 @@ export function SettingsForm() {
         <CardContent className="flex flex-col gap-4">
           <div className="flex flex-col gap-1.5">
             <Label htmlFor="chat-model">모델</Label>
-            <Select value={form.model} onValueChange={(value) => update("model", value)}>
+            <Select items={MODEL_OPTIONS} value={form.model} onValueChange={(value) => value && update("model", value)}>
               <SelectTrigger id="chat-model" className="w-full sm:w-72">
                 <SelectValue />
               </SelectTrigger>
@@ -114,14 +114,18 @@ export function SettingsForm() {
             <Slider
               id="chat-temperature"
               value={[form.temperature]}
-              onValueChange={([value]) => update("temperature", value ?? form.temperature)}
+              onValueChange={(value) => update("temperature", (Array.isArray(value) ? value[0] : value) ?? form.temperature)}
               max={100}
               step={5}
             />
           </div>
           <div className="flex flex-col gap-1.5">
             <Label htmlFor="chat-max-tokens">최대 응답 길이</Label>
-            <Select value={form.maxTokens} onValueChange={(value) => update("maxTokens", value as MaxTokens)}>
+            <Select
+              items={MAX_TOKENS_OPTIONS}
+              value={form.maxTokens}
+              onValueChange={(value) => value && update("maxTokens", value as MaxTokens)}
+            >
               <SelectTrigger id="chat-max-tokens" className="w-full sm:w-72">
                 <SelectValue />
               </SelectTrigger>

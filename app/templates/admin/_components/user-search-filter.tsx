@@ -45,7 +45,11 @@ export function UserSearchFilter({ value, onChange }: Readonly<UserSearchFilterP
           className="h-8 pl-8 text-xs"
         />
       </div>
-      <Select value={value.role} onValueChange={(role: UserRole | "all") => onChange({ ...value, role })}>
+      <Select
+        items={{ all: "모든 역할", ...ROLE_LABEL }}
+        value={value.role}
+        onValueChange={(role) => role && onChange({ ...value, role })}
+      >
         <SelectTrigger className="h-8 w-28 text-xs">
           <SelectValue placeholder="역할" />
         </SelectTrigger>
@@ -58,7 +62,11 @@ export function UserSearchFilter({ value, onChange }: Readonly<UserSearchFilterP
           ))}
         </SelectContent>
       </Select>
-      <Select value={value.status} onValueChange={(status: UserStatus | "all") => onChange({ ...value, status })}>
+      <Select
+        items={{ all: "모든 상태", ...STATUS_LABEL }}
+        value={value.status}
+        onValueChange={(status) => status && onChange({ ...value, status })}
+      >
         <SelectTrigger className="h-8 w-28 text-xs">
           <SelectValue placeholder="상태" />
         </SelectTrigger>

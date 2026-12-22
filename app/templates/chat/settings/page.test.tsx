@@ -4,7 +4,7 @@ import { beforeAll, describe, expect, it } from "vitest"
 import ChatSettingsPage from "@/app/templates/chat/settings/page"
 import { CHAT_SETTINGS_DEFAULT, MODEL_OPTIONS, TONE_OPTIONS } from "@/app/templates/chat/_lib/data"
 
-// jsdom 은 ResizeObserver 를 구현하지 않는다 — Slider(radix-ui)가 트랙 크기
+// jsdom 은 ResizeObserver 를 구현하지 않는다 — Slider(Base UI)가 트랙 크기
 // 측정에 사용하므로 최소 스텁을 준다 (app/templates/trading/page.test.tsx 와 동일 패턴).
 beforeAll(() => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any

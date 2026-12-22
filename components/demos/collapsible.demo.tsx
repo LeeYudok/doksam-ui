@@ -11,11 +11,9 @@ export const demo = (
   <Collapsible className="w-full max-w-sm">
     <div className="flex items-center justify-between">
       <p className="text-sm font-medium">최근 활동 3건</p>
-      <CollapsibleTrigger asChild>
-        <Button variant="ghost" size="sm">
-          더 보기
-          <CaretDownIcon size={14} weight="regular" />
-        </Button>
+      <CollapsibleTrigger render={<Button variant="ghost" size="sm" />}>
+        더 보기
+        <CaretDownIcon size={14} weight="regular" />
       </CollapsibleTrigger>
     </div>
     <p className="mt-2 text-sm text-muted-foreground">이재현 님이 문서를 수정했습니다.</p>
@@ -29,9 +27,7 @@ export const demo = (
 export const code = `<Collapsible>
   <div className="flex items-center justify-between">
     <p>최근 활동 3건</p>
-    <CollapsibleTrigger asChild>
-      <Button variant="ghost" size="sm">더 보기</Button>
-    </CollapsibleTrigger>
+    <CollapsibleTrigger render={<Button variant="ghost" size="sm" />}>더 보기</CollapsibleTrigger>
   </div>
   <p>이재현 님이 문서를 수정했습니다.</p>
   <CollapsibleContent>
@@ -42,7 +38,7 @@ export const code = `<Collapsible>
 
 export const dos = [
   "콘텐츠 블록 하나를 펼치고 접는 단일 토글에 사용한다 — 여러 섹션이면 Accordion을 쓴다.",
-  "CollapsibleTrigger는 asChild로 Button 등 실제 인터랙티브 요소와 결합한다.",
+  "CollapsibleTrigger는 render로 Button 등 실제 인터랙티브 요소와 결합한다.",
 ]
 
 export const donts = [

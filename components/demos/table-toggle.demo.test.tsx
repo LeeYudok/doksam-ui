@@ -3,7 +3,7 @@ import { beforeAll, describe, expect, it } from "vitest"
 
 import { code, demo, donts, dos } from "@/components/demos/table-toggle.demo"
 
-// jsdom은 Pointer Events의 capture API를 구현하지 않는다 — Radix Switch가 내부적으로
+// jsdom은 Pointer Events의 capture API를 구현하지 않는다 — Base UI Switch가 내부적으로
 // hasPointerCapture 등을 호출하므로 테스트 환경에서만 no-op으로 채운다.
 beforeAll(() => {
   Element.prototype.hasPointerCapture ??= () => false

@@ -82,87 +82,89 @@ function MultiSelect({
        * 자손을 평탄화해 제거 컨트롤을 별도 컨트롤로 노출하지 않는다.
        * 트리거 자체를 non-button 컨테이너(role="combobox")로 바꾸고, 칩
        * 제거·여닫기는 그 안의 실제 <button> 으로 둔다. PopoverTrigger 가
-       * asChild 로 클론하는 onClick(context.onOpenToggle)은 컨테이너에
+       * render 로 병합하는 여닫기 onClick 은 컨테이너에
        * 그대로 얹히므로 배경 클릭으로 여닫는 기존 동작은 유지되고, 여닫기
        * 전용 버튼을 누르면 그 네이티브 click 이 버블링해 같은 핸들러를
        * 태운다. disabled 는 button 전용 속성이라 컨테이너에는 못 쓰므로
-       * onClick 에서 preventDefault 로 토글 자체를 막는다(radix 의
-       * composeEventHandlers 가 defaultPrevented 면 자기 핸들러를 건너뜀).
+       * PopoverTrigger 의 disabled 로 토글 자체를 막는다.
        */}
-      <PopoverTrigger asChild>
-        <div
-          role="combobox"
-          aria-haspopup="listbox"
-          aria-expanded={open}
-          aria-controls={listboxId}
-          aria-disabled={disabled || undefined}
-          data-disabled={disabled || undefined}
-          onClick={(event) => {
-            if (disabled) event.preventDefault()
-          }}
-          className={cn(
-            buttonVariants({ variant: "outline" }),
-            "h-auto! min-h-8 w-72 cursor-pointer justify-between py-1 font-normal",
-            disabled && "pointer-events-none cursor-not-allowed opacity-50",
-            className
-          )}
-        >
-          <span className="flex flex-1 flex-wrap items-center gap-1">
-            {selectedOptions.length === 0 ? (
-              <span className="text-muted-foreground">{placeholder}</span>
-            ) : (
-              selectedOptions.map((option) => (
-                <Badge
-                  key={option.value}
-                  variant="secondary"
-                  className="gap-1"
-                  onClick={(event) => event.stopPropagation()}
-                >
-                  {option.label}
-                  <button
-                    type="button"
-                    aria-label={`${option.label} 제거`}
-                    disabled={disabled}
-                    className="rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none"
-                    onClick={(event) => {
-                      event.stopPropagation()
-                      remove(option.value)
-                    }}
-                    onKeyDown={(event) => {
-                      // 네이티브 버튼도 Enter/Space 로 click 을 발생시키지만,
-                      // 여기서 명시적으로 처리해 preventDefault 로 그 네이티브
-                      // click 합성을 막고 한 번만 remove 가 실행되게 한다 —
-                      // 팝오버 트리거 컨테이너로 이벤트가 새는 것도 이걸로 막는다.
-                      if (event.key !== "Enter" && event.key !== " ") return
-                      event.preventDefault()
-                      event.stopPropagation()
-                      remove(option.value)
-                    }}
-                  >
-                    <XIcon className="pointer-events-none size-3" />
-                  </button>
-                </Badge>
-              ))
+      <PopoverTrigger
+        nativeButton={false}
+        disabled={disabled}
+        render={
+          <div
+            role="combobox"
+            // 키보드 진입점은 안쪽 여닫기 버튼 하나다 — Base UI 가 붙이는 tabIndex=0 을 막는다.
+            tabIndex={-1}
+            aria-haspopup="listbox"
+            aria-expanded={open}
+            aria-controls={listboxId}
+            aria-disabled={disabled || undefined}
+            data-disabled={disabled || undefined}
+            className={cn(
+              buttonVariants({ variant: "outline" }),
+              "h-auto! min-h-8 w-72 cursor-pointer justify-between py-1 font-normal",
+              disabled && "pointer-events-none cursor-not-allowed opacity-50",
+              className
             )}
-          </span>
-          {/*
-           * 클릭이 부모 combobox 컨테이너까지 그대로 버블링하도록 별도
-           * onClick 을 달지 않는다 — PopoverTrigger 가 컨테이너에 얹은
-           * onOpenToggle 이 이 네이티브 click 을 받아 여닫는다. 실제
-           * <button> 이므로 Enter/Space 로도 같은 click 이 발생해 키보드
-           * 로도 여닫을 수 있다.
-           */}
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon-xs"
-            aria-label={open ? "옵션 목록 닫기" : "옵션 목록 열기"}
-            disabled={disabled}
-            className="shrink-0"
-          >
-            <CaretDownIcon className="pointer-events-none text-muted-foreground" />
-          </Button>
-        </div>
+          />
+        }
+      >
+        <span className="flex flex-1 flex-wrap items-center gap-1">
+          {selectedOptions.length === 0 ? (
+            <span className="text-muted-foreground">{placeholder}</span>
+          ) : (
+            selectedOptions.map((option) => (
+              <Badge
+                key={option.value}
+                variant="secondary"
+                className="gap-1"
+                onClick={(event) => event.stopPropagation()}
+              >
+                {option.label}
+                <button
+                  type="button"
+                  aria-label={`${option.label} 제거`}
+                  disabled={disabled}
+                  className="rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none"
+                  onClick={(event) => {
+                    event.stopPropagation()
+                    remove(option.value)
+                  }}
+                  onKeyDown={(event) => {
+                    // 네이티브 버튼도 Enter/Space 로 click 을 발생시키지만,
+                    // 여기서 명시적으로 처리해 preventDefault 로 그 네이티브
+                    // click 합성을 막고 한 번만 remove 가 실행되게 한다 —
+                    // 팝오버 트리거 컨테이너로 이벤트가 새는 것도 이걸로 막는다.
+                    if (event.key !== "Enter" && event.key !== " ") return
+                    event.preventDefault()
+                    event.stopPropagation()
+                    remove(option.value)
+                  }}
+                >
+                  <XIcon className="pointer-events-none size-3" />
+                </button>
+              </Badge>
+            ))
+          )}
+        </span>
+        {/*
+         * 클릭이 부모 combobox 컨테이너까지 그대로 버블링하도록 별도
+         * onClick 을 달지 않는다 — PopoverTrigger 가 컨테이너에 얹은
+         * 핸들러가 이 네이티브 click 을 받아 여닫는다. 실제
+         * <button> 이므로 Enter/Space 로도 같은 click 이 발생해 키보드
+         * 로도 여닫을 수 있다.
+         */}
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon-xs"
+          aria-label={open ? "옵션 목록 닫기" : "옵션 목록 열기"}
+          disabled={disabled}
+          className="shrink-0"
+        >
+          <CaretDownIcon className="pointer-events-none text-muted-foreground" />
+        </Button>
       </PopoverTrigger>
       <PopoverContent id={listboxId} className="w-72 p-0" align="start">
         <Command>

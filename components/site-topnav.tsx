@@ -24,7 +24,7 @@ import { useI18n } from "@/components/i18n-provider";
 import { LocaleSwitcher } from "@/components/locale-switcher";
 import { CommandTrigger, SiteCommandMenu } from "@/components/site-command-menu";
 import { ThemeSwitcher } from "@/components/theme-switcher";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -115,7 +115,7 @@ export function SiteTopNav() {
             {t(`chrome.nav.item.${HOME.key}.label`, HOME.label)}
           </Link>
 
-          <NavigationMenu viewport={false}>
+          <NavigationMenu>
             <NavigationMenuList>
               {GROUPS.map((group) => {
                 const groupActive = group.items.some((it) => isActive(pathname, it.href));
@@ -133,21 +133,15 @@ export function SiteTopNav() {
                           const active = isActive(pathname, item.href);
                           return (
                             <li key={item.href}>
-                              <NavigationMenuLink asChild>
-                                <Link
-                                  href={item.href}
-                                  aria-current={active ? "page" : undefined}
-                                  className={cn(
+                              <NavigationMenuLink render={<Link href={item.href} aria-current={active ? "page" : undefined} className={cn(
                                     "flex items-start gap-2.5 rounded-md p-2.5 transition-colors",
                                     active ? "bg-accent" : "hover:bg-muted",
-                                  )}
-                                >
-                                  <Icon size={18} weight={active ? "duotone" : "regular"} className="mt-0.5 text-primary" />
-                                  <span className="flex flex-col gap-0.5">
-                                    <span className="text-sm font-medium text-foreground">{t(`chrome.nav.item.${item.key}.label`, item.label)}</span>
-                                    <span className="text-xs text-muted-foreground">{t(`chrome.nav.item.${item.key}.description`, item.description ?? "")}</span>
-                                  </span>
-                                </Link>
+                                  )} />}>
+                                <Icon size={18} weight={active ? "duotone" : "regular"} className="mt-0.5 text-primary" />
+                                <span className="flex flex-col gap-0.5">
+                                  <span className="text-sm font-medium text-foreground">{t(`chrome.nav.item.${item.key}.label`, item.label)}</span>
+                                  <span className="text-xs text-muted-foreground">{t(`chrome.nav.item.${item.key}.description`, item.description ?? "")}</span>
+                                </span>
                               </NavigationMenuLink>
                             </li>
                           );
@@ -178,11 +172,9 @@ export function SiteTopNav() {
         <div className="ml-auto flex items-center gap-2">
           {/* md~lg 구간은 스위처 3종이 추가돼 폭이 빠듯 — 트리거를 좁혀 가로 오버플로우 방지(#48). */}
           <CommandTrigger onClick={() => setCmdOpen(true)} className="hidden w-40 sm:flex md:w-28 lg:w-40" />
-          <Button variant="ghost" size="icon" asChild className="hidden lg:inline-flex">
-            <a href="https://github.com/LeeYudok/doksam-ui" target="_blank" rel="noreferrer" aria-label="GitHub">
-              <GithubLogoIcon size={18} />
-            </a>
-          </Button>
+          <a href="https://github.com/LeeYudok/doksam-ui" target="_blank" rel="noreferrer" aria-label="GitHub" className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "hidden lg:inline-flex")}>
+            <GithubLogoIcon size={18} />
+          </a>
           {/* 헤더 실측(#49): md=768 에선 칩 8개+셀렉트가 물리적으로 안 들어감 —
               칩은 xl+, GitHub 은 lg+, 셀렉트는 w-28 캡. 그 아래 구간은 모바일 시트가 커버. */}
           <div className="hidden items-center gap-1.5 md:flex">
@@ -193,10 +185,8 @@ export function SiteTopNav() {
 
           {/* 모바일 햄버거 */}
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-            <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" aria-label={t("chrome.nav.menu-open", "메뉴 열기")} className="md:hidden">
-                <ListIcon size={20} />
-              </Button>
+            <SheetTrigger render={<Button variant="ghost" size="icon" aria-label={t("chrome.nav.menu-open", "메뉴 열기")} className="md:hidden" />}>
+              <ListIcon size={20} />
             </SheetTrigger>
             <SheetContent side="right" className="flex w-72 flex-col gap-4 overflow-y-auto px-3 py-4">
               <SheetTitle className="flex items-center gap-2 px-2 text-sm font-semibold tracking-tight">

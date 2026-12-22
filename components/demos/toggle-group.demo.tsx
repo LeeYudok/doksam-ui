@@ -7,7 +7,7 @@ import {
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 
 export const demo = (
-  <ToggleGroup type="single" defaultValue="left" variant="outline">
+  <ToggleGroup defaultValue={["left"]} variant="outline">
     <ToggleGroupItem value="left" aria-label="왼쪽 정렬">
       <TextAlignLeftIcon size={16} weight="regular" />
     </ToggleGroupItem>
@@ -20,7 +20,7 @@ export const demo = (
   </ToggleGroup>
 )
 
-export const code = `<ToggleGroup type="single" defaultValue="left" variant="outline">
+export const code = `<ToggleGroup defaultValue={["left"]} variant="outline">
   <ToggleGroupItem value="left" aria-label="왼쪽 정렬">
     <TextAlignLeftIcon size={16} weight="regular" />
   </ToggleGroupItem>

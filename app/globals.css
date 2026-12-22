@@ -1058,28 +1058,32 @@
   padding-block: var(--cell-py);
 }
 
+/* 버튼은 data-size/data-variant 가 아니라 buttonVariants 가 찍는 클래스로 잡는다 —
+   Base UI 판 button.tsx 는 그 속성을 내보내지 않는다. group/button 은 buttonVariants 의
+   고정 클래스라 Button 을 거치지 않은 링크 버튼·트리거에도 같은 축이 걸린다.
+   클래스와 크기의 대응은 lib/profile-css.test.ts 가 잠근다. */
 /* 텍스트 버튼 — 높이·좌우 패딩·간격을 밀도 토큰에 연결한다. */
-[data-density] [data-slot="button"][data-size="default"] {
+[data-density] .group\/button.h-8 {
   height: var(--control-h);
   padding-inline: var(--control-px);
   gap: var(--control-gap);
   font-size: var(--control-fs);
 }
 
-[data-density] [data-slot="button"][data-size="lg"] {
+[data-density] .group\/button.h-9 {
   height: var(--control-h-lg);
   padding-inline: var(--control-px);
   gap: var(--control-gap);
   font-size: var(--control-fs);
 }
 
-[data-density] [data-slot="button"][data-size="sm"] {
+[data-density] .group\/button.h-7 {
   height: var(--control-h-sm);
   padding-inline: var(--control-px);
   gap: var(--control-gap-sm);
 }
 
-[data-density] [data-slot="button"][data-size="xs"] {
+[data-density] .group\/button.h-6 {
   height: var(--control-h-xs);
   padding-inline: var(--control-px-xs);
   gap: var(--control-gap-sm);
@@ -1090,54 +1094,54 @@
    레이어 밖이라 그 유틸리티를 덮어버리므로, 같은 비율(default·lg 은 0.5/0.625=0.8,
    xs·sm 은 0.375/0.5=0.75)을 밀도 토큰 위에서 다시 만들어 준다. */
 [data-density]
-  [data-slot="button"]:is([data-size="default"], [data-size="lg"]):has(
+  .group\/button:is(.h-8, .h-9):has(
     [data-icon="inline-start"]
   ) {
   padding-inline-start: calc(var(--control-px) * 0.8);
 }
 
 [data-density]
-  [data-slot="button"]:is([data-size="default"], [data-size="lg"]):has(
+  .group\/button:is(.h-8, .h-9):has(
     [data-icon="inline-end"]
   ) {
   padding-inline-end: calc(var(--control-px) * 0.8);
 }
 
 [data-density]
-  [data-slot="button"][data-size="sm"]:has([data-icon="inline-start"]) {
+  .group\/button.h-7:has([data-icon="inline-start"]) {
   padding-inline-start: calc(var(--control-px) * 0.75);
 }
 
-[data-density] [data-slot="button"][data-size="sm"]:has([data-icon="inline-end"]) {
+[data-density] .group\/button.h-7:has([data-icon="inline-end"]) {
   padding-inline-end: calc(var(--control-px) * 0.75);
 }
 
 [data-density]
-  [data-slot="button"][data-size="xs"]:has([data-icon="inline-start"]) {
+  .group\/button.h-6:has([data-icon="inline-start"]) {
   padding-inline-start: calc(var(--control-px-xs) * 0.75);
 }
 
-[data-density] [data-slot="button"][data-size="xs"]:has([data-icon="inline-end"]) {
+[data-density] .group\/button.h-6:has([data-icon="inline-end"]) {
   padding-inline-end: calc(var(--control-px-xs) * 0.75);
 }
 
 /* 아이콘 전용 버튼 — 정사각이라 패딩 축이 없고 높이 토큰만 받는다. */
-[data-density] [data-slot="button"][data-size="icon"] {
+[data-density] .group\/button.size-8 {
   width: var(--control-h);
   height: var(--control-h);
 }
 
-[data-density] [data-slot="button"][data-size="icon-xs"] {
+[data-density] .group\/button.size-6 {
   width: var(--control-h-xs);
   height: var(--control-h-xs);
 }
 
-[data-density] [data-slot="button"][data-size="icon-sm"] {
+[data-density] .group\/button.size-7 {
   width: var(--control-h-sm);
   height: var(--control-h-sm);
 }
 
-[data-density] [data-slot="button"][data-size="icon-lg"] {
+[data-density] .group\/button.size-9 {
   width: var(--control-h-lg);
   height: var(--control-h-lg);
 }
@@ -1189,14 +1193,14 @@
 }
 
 /* :not([data-day]) 로 캘린더 날짜 셀을 제외한다 — CalendarDayButton 은 Button 이라
-   data-slot="button" 을 달고 들어오는데, 셀 반경은 --cell-radius 와 range 연결
+   group/button 클래스를 달고 들어오는데, 셀 반경은 --cell-radius 와 range 연결
    유틸리티(rounded-l-/rounded-r-/rounded-none)가 소유한다. 여기서 --radius-control
    (pill 은 9999px)을 흘리면 셀이 전부 원형이 되고 범위 선택의 좌우 연결이 끊어져
    보인다(#47 M1). 결합 선택자이므로 :is(...) 와 :not(...) 사이에 공백·주석을 넣지
    않는다 — 공백이 들어가면 자손 결합자가 되어 규칙이 통째로 빗나간다. */
 [data-corner="pill"]
   :is(
-    [data-slot="button"],
+    .group\/button,
     [data-slot="input"],
     [data-slot="select-trigger"],
     [data-slot="textarea"],
@@ -1209,11 +1213,9 @@
 }
 
 /*
- * 캘린더 내비 버튼 보정 — components/ui/calendar.tsx 의 이전/다음 버튼은 Button
- * 컴포넌트가 아니라 buttonVariants() 를 className 으로만 소비해서
- * data-slot="button" / data-size 가 찍히지 않는다. 그래서 위의 모서리 규칙이
- * 걸리지 않고 캘린더 안에서만 다른 계열로 남는다. components/ui/ 는 수정 금지이므로
- * 여기서 react-day-picker 가 붙이는 내비 버튼 클래스를 직접 잡아 준다.
+ * 캘린더 내비 버튼 보정 — components/ui/calendar.tsx 의 이전/다음 버튼은 pill 계열에서
+ * 다른 컨트롤과 같은 반경을 받아야 한다. react-day-picker 가 붙이는 내비 버튼 클래스를
+ * 직접 잡아 의도를 고정한다.
  *
  * 선택자를 `[data-slot="calendar"] button` 으로 두면 안 된다 — 날짜 셀도 button 이라
  * 셀 전체가 원형이 되고 범위 선택의 좌우 연결 표시가 끊어진다(#47 M1). 내비 두 개만
@@ -1362,10 +1364,10 @@ html[data-personality] {
 }
 
 [data-personality-surface="shadow"]
-  [data-slot="button"]:is(
-    [data-variant="default"],
-    [data-variant="secondary"],
-    [data-variant="destructive"]
+  .group\/button:is(
+    .bg-primary,
+    .bg-secondary,
+    .bg-destructive\/10
   ) {
   box-shadow: 0 1px 2px color-mix(in oklch, var(--foreground) 12%, transparent);
 }
@@ -1386,7 +1388,7 @@ html[data-personality] {
     [data-slot="combobox-content"],
     [data-slot="sheet-content"],
     [data-slot="dialog-content"],
-    [data-slot="button"],
+    .group\/button,
     [data-slot="input"],
     [data-slot="textarea"]
   ) {

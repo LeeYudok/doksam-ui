@@ -14,9 +14,7 @@ import { Button } from "@/components/ui/button"
 
 export const demo = (
   <Drawer>
-    <DrawerTrigger asChild>
-      <Button variant="outline">배송지 선택</Button>
-    </DrawerTrigger>
+    <DrawerTrigger render={<Button variant="outline" />}>배송지 선택</DrawerTrigger>
     <DrawerContent>
       <DrawerHeader>
         <DrawerTitle>배송지 선택</DrawerTitle>
@@ -33,30 +31,22 @@ export const demo = (
         </div>
       </div>
       <DrawerFooter>
-        <DrawerClose asChild>
-          <Button>이 주소로 배송</Button>
-        </DrawerClose>
-        <DrawerClose asChild>
-          <Button variant="outline">취소</Button>
-        </DrawerClose>
+        <DrawerClose render={<Button />}>이 주소로 배송</DrawerClose>
+        <DrawerClose render={<Button variant="outline" />}>취소</DrawerClose>
       </DrawerFooter>
     </DrawerContent>
   </Drawer>
 )
 
 export const code = `<Drawer>
-  <DrawerTrigger asChild>
-    <Button variant="outline">배송지 선택</Button>
-  </DrawerTrigger>
+  <DrawerTrigger render={<Button variant="outline" />}>배송지 선택</DrawerTrigger>
   <DrawerContent>
     <DrawerHeader>
       <DrawerTitle>배송지 선택</DrawerTitle>
       <DrawerDescription>주문을 받을 주소를 선택해주세요.</DrawerDescription>
     </DrawerHeader>
     <DrawerFooter>
-      <DrawerClose asChild>
-        <Button>이 주소로 배송</Button>
-      </DrawerClose>
+      <DrawerClose render={<Button />}>이 주소로 배송</DrawerClose>
     </DrawerFooter>
   </DrawerContent>
 </Drawer>`

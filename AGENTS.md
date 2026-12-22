@@ -40,7 +40,7 @@ doksam-ui 에서 AI 에이전트가 작업할 때 먼저 읽는 문서입니다.
 
 - **하드코딩 색 0건** — 시맨틱 토큰만 사용합니다(`bg-background`, `text-destructive`,
   `text-chart-1`). 시세 등락은 `--gain`/`--loss` (`lib/finance/rate.ts`).
-- **`components/ui/` 는 손대지 않습니다** — `components.json` 의 style(`radix-nova`)로
+- **`components/ui/` 는 손대지 않습니다** — `components.json` 의 style(`base-nova`)로
   설치한 상류 원본이며, 프로필의 밀도·모서리 축이 그 스타일의 값을 전제합니다. 파일을
   고치거나 다른 스타일의 프리미티브로 갈아끼우면 축이 어긋납니다. 커스텀은
   `components/` 또는 `components/patterns/` 에서 조합합니다. 근거·대조 절차는

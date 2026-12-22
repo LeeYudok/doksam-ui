@@ -32,14 +32,14 @@ describe("KnowledgeBaseConsolePage", () => {
 
   it("switches to the board tab and renders category columns with cards", () => {
     render(<KnowledgeBaseConsolePage />)
-    fireEvent.mouseDown(screen.getByRole("tab", { name: "보드" }))
+    fireEvent.click(screen.getByRole("tab", { name: "보드" }))
     expect(screen.getByRole("heading", { level: 4, name: "문서 검색 개선 조사" })).toBeInTheDocument()
     expect(screen.getByText("아이디어")).toBeInTheDocument()
   })
 
   it("switches to the logs tab and renders a dated session timeline", () => {
     render(<KnowledgeBaseConsolePage />)
-    fireEvent.mouseDown(screen.getByRole("tab", { name: "로그" }))
+    fireEvent.click(screen.getByRole("tab", { name: "로그" }))
     expect(screen.getByRole("heading", { level: 4, name: "문서 작성 규칙 개정" })).toBeInTheDocument()
     expect(screen.getByText("2026-07-14")).toBeInTheDocument()
   })

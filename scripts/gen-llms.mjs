@@ -129,7 +129,8 @@ function main() {
   lines.push(
     `AI 에이전트/사람 모두를 위한 발견용 문서입니다. 아래 각 항목은 ` +
       `\`npx shadcn add ${HOMEPAGE}/r/<name>.json\` 명령으로 즉시 설치됩니다 — ` +
-      `components.json이 없는 새 프로젝트라면 \`npx shadcn@latest init\`을 먼저 실행하세요.`,
+      `components.json이 없는 새 프로젝트라면 \`npx shadcn@latest init -b base -p nova\`를 먼저 실행하세요. ` +
+      `이 카탈로그는 Base UI 기반(base-nova)이므로 같은 프리셋으로 맞춥니다.`,
   );
   lines.push("");
   lines.push(`전체 사용 규칙(코딩 컨벤션·시맨틱 토큰·접근성 규칙)은 [${HOMEPAGE}/rules](${HOMEPAGE}/rules) 를 참고하세요 — AI 프롬프트에 그대로 붙여넣을 수 있는 markdown 원문을 [${HOMEPAGE}/rules.md](${HOMEPAGE}/rules.md) 에서 바로 받을 수 있습니다.`);

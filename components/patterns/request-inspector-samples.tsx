@@ -22,7 +22,7 @@ export const REQUEST_INSPECTOR_SAMPLES: PatternSampleData[] = [
 
 <CopyButton value={toCurl(selected)} label="cURL 복사" />
 
-<Accordion type="multiple" defaultValue={["headers"]}>
+<Accordion multiple defaultValue={["headers"]}>
   <AccordionItem value="headers">
     <AccordionTrigger>Headers</AccordionTrigger>
     <AccordionContent><KeyValueTable data={selected.headers} /></AccordionContent>

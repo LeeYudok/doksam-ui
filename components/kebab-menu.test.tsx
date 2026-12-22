@@ -3,7 +3,7 @@ import { beforeAll, describe, expect, it, vi } from "vitest";
 
 import { KebabMenu } from "@/components/kebab-menu";
 
-// jsdom은 Pointer Events의 capture API를 구현하지 않는다 — Radix DropdownMenu가
+// jsdom은 Pointer Events의 capture API를 구현하지 않는다 — Base UI DropdownMenu가
 // 내부적으로 hasPointerCapture 등을 호출하므로 테스트 환경에서만 no-op으로 채운다.
 beforeAll(() => {
   Element.prototype.hasPointerCapture ??= () => false;
@@ -14,7 +14,6 @@ beforeAll(() => {
 
 function openMenu(name: string) {
   const trigger = screen.getByRole("button", { name });
-  fireEvent.pointerDown(trigger, { pointerType: "mouse", button: 0 });
   fireEvent.click(trigger);
 }
 

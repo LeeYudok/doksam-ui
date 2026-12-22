@@ -27,9 +27,7 @@ describe("StockOrderPatternsPage", () => {
   it("switches between buy and sell tabs", () => {
     render(<StockOrderPatternsPage />)
     expect(screen.getByRole("button", { name: "매수 주문" })).toBeInTheDocument()
-    // radix TabsTrigger는 선택 전환을 onMouseDown/onFocus에서 처리한다 — 순수 click 이벤트만으로는
-    // 반영되지 않으므로 mouseDown을 명시적으로 발생시킨다.
-    fireEvent.mouseDown(screen.getByRole("tab", { name: "매도" }))
+    fireEvent.click(screen.getByRole("tab", { name: "매도" }))
     expect(screen.getByRole("button", { name: "매도 주문" })).toBeInTheDocument()
   })
 })

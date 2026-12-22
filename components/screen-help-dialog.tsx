@@ -26,16 +26,14 @@ interface ScreenHelpDialogProps {
 
 /**
  * 화면 제목 옆 (?) 버튼 → 화면 매뉴얼 다이얼로그.
- * shadcn Dialog + Button(asChild)을 조합한 커스텀 패턴 — components/ui/ 원본은 건드리지 않는다.
+ * shadcn Dialog + Button(render)을 조합한 커스텀 패턴 — components/ui/ 원본은 건드리지 않는다.
  * bizinfo `screen-help-dialog.tsx` 이식(#8).
  */
 export function ScreenHelpDialog({ title, description, items }: Readonly<ScreenHelpDialogProps>) {
   return (
     <Dialog>
-      <DialogTrigger asChild>
-        <Button type="button" variant="ghost" size="icon-sm" aria-label="화면 매뉴얼">
-          <QuestionIcon className="size-5" />
-        </Button>
+      <DialogTrigger render={<Button type="button" variant="ghost" size="icon-sm" aria-label="화면 매뉴얼" />}>
+        <QuestionIcon className="size-5" />
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>

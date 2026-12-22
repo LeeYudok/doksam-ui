@@ -5,7 +5,7 @@ import ChatPage from "@/app/templates/chat/page"
 import { CONVERSATIONS, DEFAULT_CONVERSATION_ID, getMessagesForConversation } from "@/app/templates/chat/_lib/data"
 
 // jsdom 은 ResizeObserver 를 구현하지 않는다 — message-scroller(@shadcn/react)가
-// 스크롤 위치 계산에 접근할 수 있도록 최소 스텁을 준다. Radix Dialog(Sheet)가
+// 스크롤 위치 계산에 접근할 수 있도록 최소 스텁을 준다. Base UI Dialog(Sheet)가
 // 쓰는 포인터 캡처 API 도 jsdom 에는 없어 함께 폴리필한다.
 beforeAll(() => {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any

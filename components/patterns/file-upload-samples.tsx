@@ -65,7 +65,7 @@ export const FILE_UPLOAD_SAMPLES: PatternSampleData[] = [
               <Icon size={18} weight="regular" className="shrink-0 text-muted-foreground" />
               <div className="min-w-0 flex-1 space-y-1">
                 <span className="block truncate text-xs font-medium">{file.name}</span>
-                <Progress value={file.pct} className="h-1.5" />
+                <Progress value={file.pct} className="w-full **:data-[slot=progress-track]:h-1.5" />
               </div>
               <Badge variant={statusBadgeVariant(file.status)} className="shrink-0 px-1.5 py-0 text-[9px]">
                 {file.status}
@@ -79,7 +79,7 @@ export const FILE_UPLOAD_SAMPLES: PatternSampleData[] = [
   <FileImageIcon className="text-muted-foreground" />
   <div className="min-w-0 flex-1 space-y-1">
     <span className="truncate text-xs font-medium">{file.name}</span>
-    <Progress value={file.pct} className="h-1.5" />
+    <Progress value={file.pct} className="w-full **:data-[slot=progress-track]:h-1.5" />
   </div>
   <Badge variant={statusVariant}>{file.status}</Badge>
 </li>`,

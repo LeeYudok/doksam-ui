@@ -3,7 +3,8 @@
 import Link from "next/link"
 import { InfoIcon } from "@phosphor-icons/react/dist/ssr"
 
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 
 interface InlineHelpLinkBaseProps {
@@ -42,9 +43,7 @@ function InlineHelpLink({ label, className, ...props }: Readonly<InlineHelpLinkP
   const icon = <InfoIcon className="size-3.5" weight="bold" aria-hidden />
 
   const trigger = props.href ? (
-    <Button asChild variant="ghost" size="icon-xs" className={className} aria-label={label} title={label}>
-      <Link href={props.href}>{icon}</Link>
-    </Button>
+    <Link href={props.href} aria-label={label} title={label} className={cn(buttonVariants({ variant: "ghost", size: "icon-xs" }), className)}>{icon}</Link>
   ) : (
     <Button
       type="button"
@@ -61,7 +60,7 @@ function InlineHelpLink({ label, className, ...props }: Readonly<InlineHelpLinkP
 
   return (
     <Tooltip>
-      <TooltipTrigger asChild>{trigger}</TooltipTrigger>
+      <TooltipTrigger render={trigger} />
       <TooltipContent>{label}</TooltipContent>
     </Tooltip>
   )

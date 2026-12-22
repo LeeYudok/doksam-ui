@@ -56,10 +56,10 @@ describe("SearchView", () => {
     expect(within(screen.getByRole("list", { name: "검색 히트" })).getAllByRole("listitem").length).toBe(5)
 
     // 팝오버를 열고 count: 0 인 "감사" 버킷을 선택한다. (질의 선택 Select 도
-    // role="combobox" 라 aria-haspopup="listbox" 로 패싯 MultiSelect 트리거만 특정한다.)
+    // role="combobox" 라, button 이 아닌 컨테이너로 패싯 MultiSelect 트리거만 특정한다.)
     const facetTrigger = screen
       .getAllByRole("combobox")
-      .find((el) => el.getAttribute("aria-haspopup") === "listbox")
+      .find((el) => el.tagName === "DIV")
     if (!facetTrigger) throw new Error("패싯 MultiSelect 트리거를 찾을 수 없습니다")
     fireEvent.click(facetTrigger)
     fireEvent.click(screen.getByText("감사 (0)"))

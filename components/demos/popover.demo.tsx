@@ -13,11 +13,9 @@ import { Input } from "@/components/ui/input"
 
 export const demo = (
   <Popover>
-    <PopoverTrigger asChild>
-      <Button variant="outline">
-        <ShareIcon size={16} weight="regular" />
-        공유
-      </Button>
+    <PopoverTrigger render={<Button variant="outline" />}>
+      <ShareIcon size={16} weight="regular" />
+      공유
     </PopoverTrigger>
     <PopoverContent>
       <PopoverHeader>
@@ -31,11 +29,9 @@ export const demo = (
 )
 
 export const code = `<Popover>
-  <PopoverTrigger asChild>
-    <Button variant="outline">
-      <ShareIcon size={16} weight="regular" />
-      공유
-    </Button>
+  <PopoverTrigger render={<Button variant="outline" />}>
+    <ShareIcon size={16} weight="regular" />
+    공유
   </PopoverTrigger>
   <PopoverContent>
     <PopoverHeader>

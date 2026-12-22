@@ -1,6 +1,7 @@
 import {
   ContextMenu,
   ContextMenuContent,
+  ContextMenuGroup,
   ContextMenuItem,
   ContextMenuLabel,
   ContextMenuSeparator,
@@ -14,7 +15,9 @@ export const demo = (
       여기를 우클릭하세요
     </ContextMenuTrigger>
     <ContextMenuContent>
-      <ContextMenuLabel>파일 작업</ContextMenuLabel>
+      <ContextMenuGroup>
+        <ContextMenuLabel>파일 작업</ContextMenuLabel>
+      </ContextMenuGroup>
       <ContextMenuItem>
         이름 바꾸기
         <ContextMenuShortcut>F2</ContextMenuShortcut>
@@ -37,7 +40,9 @@ export const code = `<ContextMenu>
     여기를 우클릭하세요
   </ContextMenuTrigger>
   <ContextMenuContent>
-    <ContextMenuLabel>파일 작업</ContextMenuLabel>
+    <ContextMenuGroup>
+      <ContextMenuLabel>파일 작업</ContextMenuLabel>
+    </ContextMenuGroup>
     <ContextMenuItem>
       이름 바꾸기
       <ContextMenuShortcut>F2</ContextMenuShortcut>

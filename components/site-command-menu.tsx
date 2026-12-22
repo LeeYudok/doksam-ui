@@ -21,6 +21,7 @@ import {
 
 import { useI18n } from "@/components/i18n-provider";
 import {
+  Command,
   CommandDialog,
   CommandEmpty,
   CommandGroup,
@@ -83,57 +84,59 @@ export function SiteCommandMenu({
       title={t("chrome.cmd.title", "검색")}
       description={t("chrome.cmd.description", "페이지·컴포넌트·패턴·템플릿을 검색해 바로 이동합니다.")}
     >
-      <CommandInput placeholder={t("chrome.cmd.placeholder", "페이지·컴포넌트·패턴 검색...")} />
-      <CommandList>
-        <CommandEmpty>{t("chrome.cmd.empty", "결과가 없습니다.")}</CommandEmpty>
-        <CommandGroup heading={t("chrome.cmd.group.pages", "페이지")}>
-          {PAGES.map((p) => {
-            const Icon = p.icon;
-            return (
-              <CommandItem key={p.href} value={`page ${p.label}`} onSelect={() => go(p.href)}>
-                <Icon size={16} />
-                {p.href === "/" ? t("chrome.nav.item.home.label", p.label) : p.label}
+      <Command>
+        <CommandInput placeholder={t("chrome.cmd.placeholder", "페이지·컴포넌트·패턴 검색...")} />
+        <CommandList>
+          <CommandEmpty>{t("chrome.cmd.empty", "결과가 없습니다.")}</CommandEmpty>
+          <CommandGroup heading={t("chrome.cmd.group.pages", "페이지")}>
+            {PAGES.map((p) => {
+              const Icon = p.icon;
+              return (
+                <CommandItem key={p.href} value={`page ${p.label}`} onSelect={() => go(p.href)}>
+                  <Icon size={16} />
+                  {p.href === "/" ? t("chrome.nav.item.home.label", p.label) : p.label}
+                </CommandItem>
+              );
+            })}
+          </CommandGroup>
+          <CommandGroup heading={t("chrome.cmd.group.templates", "템플릿")}>
+            {TEMPLATE_REGISTRY.map((t) => (
+              <CommandItem
+                key={t.href}
+                value={`template ${t.title}`}
+                onSelect={() => go(t.href)}
+              >
+                <StackIcon size={16} />
+                {t.title}
               </CommandItem>
-            );
-          })}
-        </CommandGroup>
-        <CommandGroup heading={t("chrome.cmd.group.templates", "템플릿")}>
-          {TEMPLATE_REGISTRY.map((t) => (
-            <CommandItem
-              key={t.href}
-              value={`template ${t.title}`}
-              onSelect={() => go(t.href)}
-            >
-              <StackIcon size={16} />
-              {t.title}
-            </CommandItem>
-          ))}
-        </CommandGroup>
-        <CommandGroup heading={t("chrome.cmd.group.components", "컴포넌트")}>
-          {COMPONENT_REGISTRY.map((c) => (
-            <CommandItem
-              key={c.slug}
-              value={`component ${c.title} ${c.slug}`}
-              onSelect={() => go(`/components/${c.slug}`)}
-            >
-              <CubeIcon size={16} />
-              {c.title}
-            </CommandItem>
-          ))}
-        </CommandGroup>
-        <CommandGroup heading={t("chrome.cmd.group.patterns", "패턴")}>
-          {PATTERN_REGISTRY.map((p) => (
-            <CommandItem
-              key={p.slug}
-              value={`pattern ${p.title} ${p.slug}`}
-              onSelect={() => go(`/patterns/${p.slug}`)}
-            >
-              <SquaresFourIcon size={16} />
-              {p.title}
-            </CommandItem>
-          ))}
-        </CommandGroup>
-      </CommandList>
+            ))}
+          </CommandGroup>
+          <CommandGroup heading={t("chrome.cmd.group.components", "컴포넌트")}>
+            {COMPONENT_REGISTRY.map((c) => (
+              <CommandItem
+                key={c.slug}
+                value={`component ${c.title} ${c.slug}`}
+                onSelect={() => go(`/components/${c.slug}`)}
+              >
+                <CubeIcon size={16} />
+                {c.title}
+              </CommandItem>
+            ))}
+          </CommandGroup>
+          <CommandGroup heading={t("chrome.cmd.group.patterns", "패턴")}>
+            {PATTERN_REGISTRY.map((p) => (
+              <CommandItem
+                key={p.slug}
+                value={`pattern ${p.title} ${p.slug}`}
+                onSelect={() => go(`/patterns/${p.slug}`)}
+              >
+                <SquaresFourIcon size={16} />
+                {p.title}
+              </CommandItem>
+            ))}
+          </CommandGroup>
+        </CommandList>
+      </Command>
     </CommandDialog>
   );
 }

@@ -57,7 +57,7 @@ function WatchCard({ item }: Readonly<{ item: WatchItem }>) {
         </Badge>
       </CardHeader>
       <CardContent className="space-y-2">
-        <Progress value={item.gaugeValue} className="h-1.5" />
+        <Progress value={item.gaugeValue} className="w-full **:data-[slot=progress-track]:h-1.5" />
         <div className="flex flex-wrap gap-1">
           {item.tags.map((tag) => (
             <Badge key={tag} variant="secondary" className="px-1.5 py-0 text-[9px]">

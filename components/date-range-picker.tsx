@@ -60,20 +60,13 @@ function DateRangePicker({
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger asChild>
-        <Button
-          type="button"
-          variant="outline"
-          disabled={disabled}
-          className={cn(
+      <PopoverTrigger render={<Button type="button" variant="outline" disabled={disabled} className={cn(
             "w-64 justify-start font-normal",
             !selected?.from && "text-muted-foreground",
             className
-          )}
-        >
-          <CalendarIcon className="pointer-events-none" />
-          {label}
-        </Button>
+          )} />}>
+        <CalendarIcon className="pointer-events-none" />
+        {label}
       </PopoverTrigger>
       <PopoverContent className="w-auto p-0">
         <Calendar
