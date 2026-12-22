@@ -36,10 +36,8 @@ function TooltipIconButton({
 }: Readonly<TooltipIconButtonProps>) {
   return (
     <Tooltip>
-      <TooltipTrigger asChild>
-        <Button type="button" variant={variant} size={size} aria-label={tip} {...props}>
-          {icon}
-        </Button>
+      <TooltipTrigger render={<Button type="button" variant={variant} size={size} aria-label={tip} {...props} />}>
+        {icon}
       </TooltipTrigger>
       <TooltipContent>{tip}</TooltipContent>
     </Tooltip>

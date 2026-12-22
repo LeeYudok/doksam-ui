@@ -89,20 +89,13 @@ export function ColorPicker({
 
   return (
     <Popover>
-      <PopoverTrigger asChild>
-        <Button
-          type="button"
-          variant="outline"
-          className={cn("gap-2", className)}
-          aria-label={ariaLabel}
-        >
-          <span
-            aria-hidden
-            className="size-4 shrink-0 rounded-full border border-border"
-            style={{ backgroundColor: value }}
-          />
-          <span className="font-mono text-xs text-muted-foreground">{value}</span>
-        </Button>
+      <PopoverTrigger render={<Button type="button" variant="outline" className={cn("gap-2", className)} aria-label={ariaLabel} />}>
+        <span
+          aria-hidden
+          className="size-4 shrink-0 rounded-full border border-border"
+          style={{ backgroundColor: value }}
+        />
+        <span className="font-mono text-xs text-muted-foreground">{value}</span>
       </PopoverTrigger>
       <PopoverContent className="w-56">
         <fieldset aria-label="색상 프리셋" className="m-0 grid grid-cols-5 gap-1.5 border-0 p-0">

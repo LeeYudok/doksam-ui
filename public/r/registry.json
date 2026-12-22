@@ -132,7 +132,7 @@
       "title": "Coach Mark Tour",
       "description": "기존 화면 위에 덧씌우는 단계형 코치마크(제품 투어). 딤 오버레이·대상 하이라이트·설명 팝오버·단계 이동을 한 세트로 제공한다.",
       "dependencies": [
-        "radix-ui@^1.6.7",
+        "@base-ui/react@^1.6.0",
         "@phosphor-icons/react@^2.1.10"
       ],
       "registryDependencies": [
@@ -1757,7 +1757,7 @@
       "name": "screen-help-dialog",
       "type": "registry:component",
       "title": "Screen Help Dialog",
-      "description": "화면 제목 옆 (?) 버튼을 누르면 뜨는 화면 매뉴얼 다이얼로그. shadcn Dialog + Button(asChild) 조합 커스텀 패턴.",
+      "description": "화면 제목 옆 (?) 버튼을 누르면 뜨는 화면 매뉴얼 다이얼로그. shadcn Dialog + Button(render) 조합 커스텀 패턴.",
       "dependencies": [
         "@phosphor-icons/react@^2.1.10"
       ],
@@ -2880,6 +2880,7 @@
       "title": "Passkey Auth 템플릿",
       "description": "console 프로필 · Ember 다크 · Geist · focus-task 원형. 지속되는 내비 없이 가운데 카드 한 장이 과제 하나만 담는 패스키(WebAuthn) 인증 화면. 로그인 진입·인증기 대기·사용자 취소와 인증 실패 구분·등록·다른 기기 인증·기기 관리·문자 인증 대체 경로·미지원 환경까지 흐름의 상태를 모두 렌더합니다.",
       "dependencies": [
+        "@base-ui/react@^1.6.0",
         "@phosphor-icons/react@^2.1.10"
       ],
       "files": [
@@ -3914,8 +3915,8 @@
       "title": "Accordion",
       "description": "Accordion 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배포한다 — bare 이름으로 상류에서 받으면 소비 프로젝트의 프리셋·상류 버전에 따라 내용이 갈린다.",
       "dependencies": [
-        "lucide-react@^1.24.0",
-        "radix-ui@^1.6.7"
+        "@base-ui/react@^1.6.0",
+        "lucide-react@^1.24.0"
       ],
       "files": [
         {
@@ -3947,7 +3948,7 @@
       "title": "Alert Dialog",
       "description": "Alert Dialog 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배포한다 — bare 이름으로 상류에서 받으면 소비 프로젝트의 프리셋·상류 버전에 따라 내용이 갈린다.",
       "dependencies": [
-        "radix-ui@^1.6.7"
+        "@base-ui/react@^1.6.0"
       ],
       "files": [
         {
@@ -3965,9 +3966,6 @@
       "type": "registry:ui",
       "title": "Aspect Ratio",
       "description": "Aspect Ratio 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배포한다 — bare 이름으로 상류에서 받으면 소비 프로젝트의 프리셋·상류 버전에 따라 내용이 갈린다.",
-      "dependencies": [
-        "radix-ui@^1.6.7"
-      ],
       "files": [
         {
           "path": "components/ui/aspect-ratio.tsx",
@@ -3982,8 +3980,8 @@
       "title": "Attachment",
       "description": "Attachment 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배포한다 — bare 이름으로 상류에서 받으면 소비 프로젝트의 프리셋·상류 버전에 따라 내용이 갈린다.",
       "dependencies": [
-        "class-variance-authority@^0.7.1",
-        "radix-ui@^1.6.7"
+        "@base-ui/react@^1.6.0",
+        "class-variance-authority@^0.7.1"
       ],
       "files": [
         {
@@ -4002,7 +4000,7 @@
       "title": "Avatar",
       "description": "Avatar 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배포한다 — bare 이름으로 상류에서 받으면 소비 프로젝트의 프리셋·상류 버전에 따라 내용이 갈린다.",
       "dependencies": [
-        "radix-ui@^1.6.7"
+        "@base-ui/react@^1.6.0"
       ],
       "files": [
         {
@@ -4018,8 +4016,8 @@
       "title": "Badge",
       "description": "Badge 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배포한다 — bare 이름으로 상류에서 받으면 소비 프로젝트의 프리셋·상류 버전에 따라 내용이 갈린다.",
       "dependencies": [
-        "class-variance-authority@^0.7.1",
-        "radix-ui@^1.6.7"
+        "@base-ui/react@^1.6.0",
+        "class-variance-authority@^0.7.1"
       ],
       "files": [
         {
@@ -4035,8 +4033,8 @@
       "title": "Breadcrumb",
       "description": "Breadcrumb 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배포한다 — bare 이름으로 상류에서 받으면 소비 프로젝트의 프리셋·상류 버전에 따라 내용이 갈린다.",
       "dependencies": [
-        "lucide-react@^1.24.0",
-        "radix-ui@^1.6.7"
+        "@base-ui/react@^1.6.0",
+        "lucide-react@^1.24.0"
       ],
       "files": [
         {
@@ -4052,8 +4050,8 @@
       "title": "Bubble",
       "description": "Bubble 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배포한다 — bare 이름으로 상류에서 받으면 소비 프로젝트의 프리셋·상류 버전에 따라 내용이 갈린다.",
       "dependencies": [
-        "class-variance-authority@^0.7.1",
-        "radix-ui@^1.6.7"
+        "@base-ui/react@^1.6.0",
+        "class-variance-authority@^0.7.1"
       ],
       "files": [
         {
@@ -4069,8 +4067,8 @@
       "title": "Button",
       "description": "Button 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배포한다 — bare 이름으로 상류에서 받으면 소비 프로젝트의 프리셋·상류 버전에 따라 내용이 갈린다.",
       "dependencies": [
-        "class-variance-authority@^0.7.1",
-        "radix-ui@^1.6.7"
+        "@base-ui/react@^1.6.0",
+        "class-variance-authority@^0.7.1"
       ],
       "files": [
         {
@@ -4086,8 +4084,8 @@
       "title": "Button Group",
       "description": "Button Group 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배포한다 — bare 이름으로 상류에서 받으면 소비 프로젝트의 프리셋·상류 버전에 따라 내용이 갈린다.",
       "dependencies": [
-        "class-variance-authority@^0.7.1",
-        "radix-ui@^1.6.7"
+        "@base-ui/react@^1.6.0",
+        "class-variance-authority@^0.7.1"
       ],
       "files": [
         {
@@ -4175,8 +4173,8 @@
       "title": "Checkbox",
       "description": "Checkbox 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배포한다 — bare 이름으로 상류에서 받으면 소비 프로젝트의 프리셋·상류 버전에 따라 내용이 갈린다.",
       "dependencies": [
-        "lucide-react@^1.24.0",
-        "radix-ui@^1.6.7"
+        "@base-ui/react@^1.6.0",
+        "lucide-react@^1.24.0"
       ],
       "files": [
         {
@@ -4192,7 +4190,7 @@
       "title": "Collapsible",
       "description": "Collapsible 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배포한다 — bare 이름으로 상류에서 받으면 소비 프로젝트의 프리셋·상류 버전에 따라 내용이 갈린다.",
       "dependencies": [
-        "radix-ui@^1.6.7"
+        "@base-ui/react@^1.6.0"
       ],
       "files": [
         {
@@ -4227,7 +4225,7 @@
       "name": "command",
       "type": "registry:ui",
       "title": "Command",
-      "description": "Command 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배포한다. 이 파일은 상류 shadcn 이 앞서 있다 — 상류가 CommandDialog 내부의 <Command> 래퍼 자체를 제거했다(크기 클래스뿐 아니라 cmdk 컨텍스트 프로바이더까지). 실제로 반영해 브라우저에서 확인한 결과 CommandInput/CommandList 가 cmdk Command 컨텍스트를 잃어 'Cannot read properties of undefined (reading subscribe)' 런타임 에러로 커맨드 팔레트가 완전히 깨진다(site-command-menu.tsx 등 모든 소비처가 CommandInput/CommandList 를 <Command> 래퍼 없이 직접 CommandDialog 자식으로 전달하는 구조라서). 상류의 이 변경은 우리 소비 패턴과 호환되지 않는 회귀로 판단해 반영을 보류했다 — 하우스 쪽의 <Command className='...'> 래퍼(크기 클래스 포함)를 그대로 유지한다. (#61 에서 갱신한다).",
+      "description": "Command 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배포한다 — bare 이름으로 상류에서 받으면 소비 프로젝트의 프리셋·상류 버전에 따라 내용이 갈린다.",
       "dependencies": [
         "cmdk@^1.1.1",
         "lucide-react@^1.24.0"
@@ -4250,8 +4248,8 @@
       "title": "Context Menu",
       "description": "Context Menu 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배포한다 — bare 이름으로 상류에서 받으면 소비 프로젝트의 프리셋·상류 버전에 따라 내용이 갈린다.",
       "dependencies": [
-        "lucide-react@^1.24.0",
-        "radix-ui@^1.6.7"
+        "@base-ui/react@^1.6.0",
+        "lucide-react@^1.24.0"
       ],
       "files": [
         {
@@ -4267,8 +4265,8 @@
       "title": "Dialog",
       "description": "Dialog 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배포한다 — bare 이름으로 상류에서 받으면 소비 프로젝트의 프리셋·상류 버전에 따라 내용이 갈린다.",
       "dependencies": [
-        "lucide-react@^1.24.0",
-        "radix-ui@^1.6.7"
+        "@base-ui/react@^1.6.0",
+        "lucide-react@^1.24.0"
       ],
       "files": [
         {
@@ -4287,7 +4285,7 @@
       "title": "Direction",
       "description": "Direction 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배포한다 — bare 이름으로 상류에서 받으면 소비 프로젝트의 프리셋·상류 버전에 따라 내용이 갈린다.",
       "dependencies": [
-        "radix-ui@^1.6.7"
+        "@base-ui/react@^1.6.0"
       ],
       "files": [
         {
@@ -4303,7 +4301,7 @@
       "title": "Drawer",
       "description": "Drawer 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배포한다 — bare 이름으로 상류에서 받으면 소비 프로젝트의 프리셋·상류 버전에 따라 내용이 갈린다.",
       "dependencies": [
-        "vaul@^1.1.2"
+        "@base-ui/react@^1.6.0"
       ],
       "files": [
         {
@@ -4319,8 +4317,8 @@
       "title": "Dropdown Menu",
       "description": "Dropdown Menu 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배포한다 — bare 이름으로 상류에서 받으면 소비 프로젝트의 프리셋·상류 버전에 따라 내용이 갈린다.",
       "dependencies": [
-        "lucide-react@^1.24.0",
-        "radix-ui@^1.6.7"
+        "@base-ui/react@^1.6.0",
+        "lucide-react@^1.24.0"
       ],
       "files": [
         {
@@ -4372,7 +4370,7 @@
       "title": "Hover Card",
       "description": "Hover Card 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배포한다 — bare 이름으로 상류에서 받으면 소비 프로젝트의 프리셋·상류 버전에 따라 내용이 갈린다.",
       "dependencies": [
-        "radix-ui@^1.6.7"
+        "@base-ui/react@^1.6.0"
       ],
       "files": [
         {
@@ -4387,6 +4385,9 @@
       "type": "registry:ui",
       "title": "Input",
       "description": "Input 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배포한다 — bare 이름으로 상류에서 받으면 소비 프로젝트의 프리셋·상류 버전에 따라 내용이 갈린다.",
+      "dependencies": [
+        "@base-ui/react@^1.6.0"
+      ],
       "files": [
         {
           "path": "components/ui/input.tsx",
@@ -4439,8 +4440,8 @@
       "title": "Item",
       "description": "Item 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배포한다 — bare 이름으로 상류에서 받으면 소비 프로젝트의 프리셋·상류 버전에 따라 내용이 갈린다.",
       "dependencies": [
-        "class-variance-authority@^0.7.1",
-        "radix-ui@^1.6.7"
+        "@base-ui/react@^1.6.0",
+        "class-variance-authority@^0.7.1"
       ],
       "files": [
         {
@@ -4471,9 +4472,6 @@
       "type": "registry:ui",
       "title": "Label",
       "description": "Label 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배포한다 — bare 이름으로 상류에서 받으면 소비 프로젝트의 프리셋·상류 버전에 따라 내용이 갈린다.",
-      "dependencies": [
-        "radix-ui@^1.6.7"
-      ],
       "files": [
         {
           "path": "components/ui/label.tsx",
@@ -4488,8 +4486,8 @@
       "title": "Marker",
       "description": "Marker 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배포한다 — bare 이름으로 상류에서 받으면 소비 프로젝트의 프리셋·상류 버전에 따라 내용이 갈린다.",
       "dependencies": [
-        "class-variance-authority@^0.7.1",
-        "radix-ui@^1.6.7"
+        "@base-ui/react@^1.6.0",
+        "class-variance-authority@^0.7.1"
       ],
       "files": [
         {
@@ -4505,14 +4503,17 @@
       "title": "Menubar",
       "description": "Menubar 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배포한다 — bare 이름으로 상류에서 받으면 소비 프로젝트의 프리셋·상류 버전에 따라 내용이 갈린다.",
       "dependencies": [
-        "lucide-react@^1.24.0",
-        "radix-ui@^1.6.7"
+        "@base-ui/react@^1.6.0",
+        "lucide-react@^1.24.0"
       ],
       "files": [
         {
           "path": "components/ui/menubar.tsx",
           "type": "registry:ui"
         }
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/dropdown-menu.json"
       ]
     },
     {
@@ -4571,9 +4572,9 @@
       "title": "Navigation Menu",
       "description": "Navigation Menu 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배포한다 — bare 이름으로 상류에서 받으면 소비 프로젝트의 프리셋·상류 버전에 따라 내용이 갈린다.",
       "dependencies": [
+        "@base-ui/react@^1.6.0",
         "class-variance-authority@^0.7.1",
-        "lucide-react@^1.24.0",
-        "radix-ui@^1.6.7"
+        "lucide-react@^1.24.0"
       ],
       "files": [
         {
@@ -4608,7 +4609,7 @@
       "title": "Popover",
       "description": "Popover 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배포한다 — bare 이름으로 상류에서 받으면 소비 프로젝트의 프리셋·상류 버전에 따라 내용이 갈린다.",
       "dependencies": [
-        "radix-ui@^1.6.7"
+        "@base-ui/react@^1.6.0"
       ],
       "files": [
         {
@@ -4624,7 +4625,7 @@
       "title": "Progress",
       "description": "Progress 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배포한다 — bare 이름으로 상류에서 받으면 소비 프로젝트의 프리셋·상류 버전에 따라 내용이 갈린다.",
       "dependencies": [
-        "radix-ui@^1.6.7"
+        "@base-ui/react@^1.6.0"
       ],
       "files": [
         {
@@ -4640,7 +4641,7 @@
       "title": "Radio Group",
       "description": "Radio Group 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배포한다 — bare 이름으로 상류에서 받으면 소비 프로젝트의 프리셋·상류 버전에 따라 내용이 갈린다.",
       "dependencies": [
-        "radix-ui@^1.6.7"
+        "@base-ui/react@^1.6.0"
       ],
       "files": [
         {
@@ -4672,7 +4673,7 @@
       "title": "Scroll Area",
       "description": "Scroll Area 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배포한다 — bare 이름으로 상류에서 받으면 소비 프로젝트의 프리셋·상류 버전에 따라 내용이 갈린다.",
       "dependencies": [
-        "radix-ui@^1.6.7"
+        "@base-ui/react@^1.6.0"
       ],
       "files": [
         {
@@ -4688,8 +4689,8 @@
       "title": "Select",
       "description": "Select 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배포한다 — bare 이름으로 상류에서 받으면 소비 프로젝트의 프리셋·상류 버전에 따라 내용이 갈린다.",
       "dependencies": [
-        "lucide-react@^1.24.0",
-        "radix-ui@^1.6.7"
+        "@base-ui/react@^1.6.0",
+        "lucide-react@^1.24.0"
       ],
       "files": [
         {
@@ -4705,7 +4706,7 @@
       "title": "Separator",
       "description": "Separator 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배포한다 — bare 이름으로 상류에서 받으면 소비 프로젝트의 프리셋·상류 버전에 따라 내용이 갈린다.",
       "dependencies": [
-        "radix-ui@^1.6.7"
+        "@base-ui/react@^1.6.0"
       ],
       "files": [
         {
@@ -4721,8 +4722,8 @@
       "title": "Sheet",
       "description": "Sheet 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배포한다 — bare 이름으로 상류에서 받으면 소비 프로젝트의 프리셋·상류 버전에 따라 내용이 갈린다.",
       "dependencies": [
-        "lucide-react@^1.24.0",
-        "radix-ui@^1.6.7"
+        "@base-ui/react@^1.6.0",
+        "lucide-react@^1.24.0"
       ],
       "files": [
         {
@@ -4741,9 +4742,9 @@
       "title": "Sidebar",
       "description": "Sidebar 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배포한다 — bare 이름으로 상류에서 받으면 소비 프로젝트의 프리셋·상류 버전에 따라 내용이 갈린다.",
       "dependencies": [
+        "@base-ui/react@^1.6.0",
         "class-variance-authority@^0.7.1",
-        "lucide-react@^1.24.0",
-        "radix-ui@^1.6.7"
+        "lucide-react@^1.24.0"
       ],
       "files": [
         {
@@ -4784,7 +4785,7 @@
       "title": "Slider",
       "description": "Slider 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배포한다 — bare 이름으로 상류에서 받으면 소비 프로젝트의 프리셋·상류 버전에 따라 내용이 갈린다.",
       "dependencies": [
-        "radix-ui@^1.6.7"
+        "@base-ui/react@^1.6.0"
       ],
       "files": [
         {
@@ -4834,7 +4835,7 @@
       "title": "Switch",
       "description": "Switch 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배포한다 — bare 이름으로 상류에서 받으면 소비 프로젝트의 프리셋·상류 버전에 따라 내용이 갈린다.",
       "dependencies": [
-        "radix-ui@^1.6.7"
+        "@base-ui/react@^1.6.0"
       ],
       "files": [
         {
@@ -4863,8 +4864,8 @@
       "title": "Tabs",
       "description": "Tabs 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배포한다 — bare 이름으로 상류에서 받으면 소비 프로젝트의 프리셋·상류 버전에 따라 내용이 갈린다.",
       "dependencies": [
-        "class-variance-authority@^0.7.1",
-        "radix-ui@^1.6.7"
+        "@base-ui/react@^1.6.0",
+        "class-variance-authority@^0.7.1"
       ],
       "files": [
         {
@@ -4893,8 +4894,8 @@
       "title": "Toggle",
       "description": "Toggle 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배포한다 — bare 이름으로 상류에서 받으면 소비 프로젝트의 프리셋·상류 버전에 따라 내용이 갈린다.",
       "dependencies": [
-        "class-variance-authority@^0.7.1",
-        "radix-ui@^1.6.7"
+        "@base-ui/react@^1.6.0",
+        "class-variance-authority@^0.7.1"
       ],
       "files": [
         {
@@ -4910,8 +4911,8 @@
       "title": "Toggle Group",
       "description": "Toggle Group 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배포한다 — bare 이름으로 상류에서 받으면 소비 프로젝트의 프리셋·상류 버전에 따라 내용이 갈린다.",
       "dependencies": [
-        "class-variance-authority@^0.7.1",
-        "radix-ui@^1.6.7"
+        "@base-ui/react@^1.6.0",
+        "class-variance-authority@^0.7.1"
       ],
       "files": [
         {
@@ -4930,7 +4931,7 @@
       "title": "Tooltip",
       "description": "Tooltip 프리미티브. 카탈로그가 렌더하는 것과 같은 파일을 배포한다 — bare 이름으로 상류에서 받으면 소비 프로젝트의 프리셋·상류 버전에 따라 내용이 갈린다.",
       "dependencies": [
-        "radix-ui@^1.6.7"
+        "@base-ui/react@^1.6.0"
       ],
       "files": [
         {

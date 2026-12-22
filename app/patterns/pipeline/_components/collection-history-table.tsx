@@ -48,29 +48,23 @@ function HistoryRowActions({ row }: Readonly<{ row: HistoryRow }>) {
     <div className="flex items-center gap-0.5">
       {row.status === "running" && (
         <Tooltip>
-          <TooltipTrigger asChild>
-            <Button type="button" variant="ghost" size="icon-xs" aria-label="중단">
-              <StopIcon size={12} className="text-destructive" />
-            </Button>
+          <TooltipTrigger render={<Button type="button" variant="ghost" size="icon-xs" aria-label="중단" />}>
+            <StopIcon size={12} className="text-destructive" />
           </TooltipTrigger>
           <TooltipContent>중단</TooltipContent>
         </Tooltip>
       )}
       {row.error && (
         <Tooltip>
-          <TooltipTrigger asChild>
-            <Button type="button" variant="ghost" size="icon-xs" aria-label={row.error}>
-              <WarningCircleIcon size={12} className="text-warning" />
-            </Button>
+          <TooltipTrigger render={<Button type="button" variant="ghost" size="icon-xs" aria-label={row.error} />}>
+            <WarningCircleIcon size={12} className="text-warning" />
           </TooltipTrigger>
           <TooltipContent>{row.error}</TooltipContent>
         </Tooltip>
       )}
       <Tooltip>
-        <TooltipTrigger asChild>
-          <Button type="button" variant="ghost" size="icon-xs" aria-label="삭제">
-            <TrashIcon size={12} className="text-destructive" />
-          </Button>
+        <TooltipTrigger render={<Button type="button" variant="ghost" size="icon-xs" aria-label="삭제" />}>
+          <TrashIcon size={12} className="text-destructive" />
         </TooltipTrigger>
         <TooltipContent>삭제</TooltipContent>
       </Tooltip>

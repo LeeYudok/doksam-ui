@@ -14,9 +14,7 @@ import { Input } from "@/components/ui/input"
 
 export const demo = (
   <Dialog>
-    <DialogTrigger asChild>
-      <Button>프로필 수정</Button>
-    </DialogTrigger>
+    <DialogTrigger render={<Button />}>프로필 수정</DialogTrigger>
     <DialogContent>
       <DialogHeader>
         <DialogTitle>프로필 수정</DialogTitle>
@@ -37,21 +35,15 @@ export const demo = (
         </Field>
       </FieldGroup>
       <DialogFooter>
-        <DialogClose asChild>
-          <Button variant="outline">취소</Button>
-        </DialogClose>
-        <DialogClose asChild>
-          <Button>저장</Button>
-        </DialogClose>
+        <DialogClose render={<Button variant="outline" />}>취소</DialogClose>
+        <DialogClose render={<Button />}>저장</DialogClose>
       </DialogFooter>
     </DialogContent>
   </Dialog>
 )
 
 export const code = `<Dialog>
-  <DialogTrigger asChild>
-    <Button>프로필 수정</Button>
-  </DialogTrigger>
+  <DialogTrigger render={<Button />}>프로필 수정</DialogTrigger>
   <DialogContent>
     <DialogHeader>
       <DialogTitle>프로필 수정</DialogTitle>
@@ -66,12 +58,8 @@ export const code = `<Dialog>
       </Field>
     </FieldGroup>
     <DialogFooter>
-      <DialogClose asChild>
-        <Button variant="outline">취소</Button>
-      </DialogClose>
-      <DialogClose asChild>
-        <Button>저장</Button>
-      </DialogClose>
+      <DialogClose render={<Button variant="outline" />}>취소</DialogClose>
+      <DialogClose render={<Button />}>저장</DialogClose>
     </DialogFooter>
   </DialogContent>
 </Dialog>`

@@ -82,7 +82,7 @@ test.describe("밀도(density) 축", () => {
     const metrics = new Map<string, { height: number; padding: number; ratio: number }>();
     for (const density of ["compact", "comfortable", "spacious"]) {
       await page.evaluate((d) => document.documentElement.setAttribute("data-density", d), density);
-      const button = page.locator('[data-slot="button"][data-size="default"]').first();
+      const button = page.locator('.group\\/button.h-8').first();
       await expect(button, "default 크기 버튼을 찾지 못했다").toBeVisible();
       // 버튼에 transition-all 이 걸려 있어 속성을 바꾼 직후에는 전환 중간값이 읽힌다.
       // 전환이 끝날 때까지 기다리지 않으면 "축이 안 먹는다"는 오진을 하게 된다.
@@ -122,7 +122,7 @@ test.describe("밀도(density) 축", () => {
     await page.evaluate(() => document.documentElement.setAttribute("data-density", "compact"));
 
     const escaped = await page.evaluate(() => {
-      const source = document.querySelector('[data-slot="button"][data-size="default"]');
+      const source = document.querySelector('.group\\/button.h-8');
       if (!source) return null;
       const clone = source.cloneNode(true) as HTMLElement;
       clone.classList.add("h-12!");

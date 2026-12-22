@@ -19,10 +19,8 @@ export function LocaleSwitcher() {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon" aria-label={t("chrome.locale.aria", "언어 선택")}>
-          <GlobeIcon size={18} />
-        </Button>
+      <DropdownMenuTrigger render={<Button variant="ghost" size="icon" aria-label={t("chrome.locale.aria", "언어 선택")} />}>
+        <GlobeIcon size={18} />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuRadioGroup
@@ -32,7 +30,7 @@ export function LocaleSwitcher() {
           }}
         >
           {LOCALES.map((l) => (
-            <DropdownMenuRadioItem key={l} value={l}>
+            <DropdownMenuRadioItem key={l} value={l} closeOnClick>
               {LOCALE_LABEL[l]}
             </DropdownMenuRadioItem>
           ))}

@@ -28,7 +28,7 @@ export function ReviewSummaryPanel({ reviews }: Readonly<{ reviews: ReviewSummar
           return (
             <div key={star} className="flex items-center gap-2">
               <span className="w-8 shrink-0 text-xs text-muted-foreground">{star}점</span>
-              <Progress value={percent} className="h-1.5" />
+              <Progress value={percent} className="w-full **:data-[slot=progress-track]:h-1.5" />
               <span className="w-9 shrink-0 text-right text-xs tabular-nums text-muted-foreground">{percent}%</span>
             </div>
           )

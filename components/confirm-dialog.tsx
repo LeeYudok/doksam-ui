@@ -48,12 +48,10 @@ export function ConfirmDialog({
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>{title}</AlertDialogTitle>
-          <AlertDialogDescription asChild>
-            <div>
-              <span>{description}</span>
-              <br />
-              <span>이 작업은 되돌릴 수 없습니다.</span>
-            </div>
+          <AlertDialogDescription render={<div />}>
+            <span>{description}</span>
+            <br />
+            <span>이 작업은 되돌릴 수 없습니다.</span>
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>

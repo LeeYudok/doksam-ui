@@ -96,10 +96,10 @@ describe("DraftReviewPanel", () => {
       target: { value: "탭을 넘나들어도 남아야 하는 가필" },
     })
 
-    fireEvent.mouseDown(within(container).getByRole("tab", { name: "사후관리보고서" }))
+    fireEvent.click(within(container).getByRole("tab", { name: "사후관리보고서" }))
     expect(within(container).queryByLabelText("차주 개요")).toBeNull()
 
-    fireEvent.mouseDown(within(container).getByRole("tab", { name: "여신조사보고서" }))
+    fireEvent.click(within(container).getByRole("tab", { name: "여신조사보고서" }))
     expect(within(container).getByDisplayValue("탭을 넘나들어도 남아야 하는 가필")).toBeInTheDocument()
     expect(within(container).getByText("사람 수정")).toBeInTheDocument()
   })
@@ -114,7 +114,7 @@ describe("DraftReviewPanel", () => {
   it("문서 전환 시 onDocumentChange 를 호출한다", () => {
     const onDocumentChange = vi.fn()
     const { container } = renderPanel({ onDocumentChange })
-    fireEvent.mouseDown(within(container).getByRole("tab", { name: "사후관리보고서" }))
+    fireEvent.click(within(container).getByRole("tab", { name: "사후관리보고서" }))
     expect(onDocumentChange).toHaveBeenCalledWith("followup-report")
   })
 })

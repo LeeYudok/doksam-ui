@@ -1,5 +1,6 @@
 "use client"
 
+import { AlertDialog as AlertDialogPrimitive } from "@base-ui/react/alert-dialog"
 import * as React from "react"
 
 import {
@@ -540,10 +541,8 @@ function DevicesScreen({
                 </span>
               </div>
               <AlertDialog>
-                <AlertDialogTrigger asChild>
-                  <Button size="icon-xs" variant="ghost" aria-label={`${device.label} 삭제`}>
-                    <TrashIcon aria-hidden />
-                  </Button>
+                <AlertDialogTrigger render={<Button size="icon-xs" variant="ghost" aria-label={`${device.label} 삭제`} />}>
+                  <TrashIcon aria-hidden />
                 </AlertDialogTrigger>
                 <AlertDialogContent>
                   <AlertDialogHeader>
@@ -556,7 +555,7 @@ function DevicesScreen({
                   </AlertDialogHeader>
                   <AlertDialogFooter>
                     <AlertDialogCancel>취소</AlertDialogCancel>
-                    <AlertDialogAction onClick={() => onRemove(device.id)}>삭제</AlertDialogAction>
+                    <AlertDialogAction render={<AlertDialogPrimitive.Close />} onClick={() => onRemove(device.id)}>삭제</AlertDialogAction>
                   </AlertDialogFooter>
                 </AlertDialogContent>
               </AlertDialog>

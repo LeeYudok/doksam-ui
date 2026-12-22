@@ -53,10 +53,8 @@ export interface KebabMenuProps {
 function KebabMenu({ label, items, align = "end", size = "icon" }: Readonly<KebabMenuProps>) {
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button type="button" variant="ghost" size={size} aria-label={label}>
-          <DotsThreeVerticalIcon weight="bold" />
-        </Button>
+      <DropdownMenuTrigger render={<Button type="button" variant="ghost" size={size} aria-label={label} />}>
+        <DotsThreeVerticalIcon weight="bold" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align={align}>
         {items.map((item, index) =>
@@ -67,7 +65,7 @@ function KebabMenu({ label, items, align = "end", size = "icon" }: Readonly<Keba
               key={item.label}
               variant={item.variant}
               disabled={item.disabled}
-              onSelect={item.onSelect}
+              onClick={() => item.onSelect()}
             >
               {item.icon}
               {item.label}

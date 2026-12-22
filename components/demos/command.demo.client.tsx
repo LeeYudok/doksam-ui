@@ -4,6 +4,7 @@ import { useState } from "react"
 import { MapPinIcon, PackageIcon, QuestionIcon, UserCircleIcon } from "@phosphor-icons/react/dist/ssr"
 
 import {
+  Command,
   CommandDialog,
   CommandEmpty,
   CommandGroup,
@@ -33,31 +34,33 @@ export function CommandDemo() {
         title="명령어 검색"
         description="이동할 페이지나 실행할 작업을 검색합니다."
       >
-        <CommandInput placeholder="검색할 명령어를 입력하세요..." />
-        <CommandList>
-          <CommandEmpty>일치하는 결과가 없습니다.</CommandEmpty>
-          <CommandGroup heading="이동">
-            <CommandItem>
-              <UserCircleIcon size={16} weight="regular" />
-              내 프로필
-            </CommandItem>
-            <CommandItem>
-              <PackageIcon size={16} weight="regular" />
-              주문 내역
-            </CommandItem>
-            <CommandItem>
-              <MapPinIcon size={16} weight="regular" />
-              배송지 관리
-            </CommandItem>
-          </CommandGroup>
-          <CommandSeparator />
-          <CommandGroup heading="지원">
-            <CommandItem>
-              <QuestionIcon size={16} weight="regular" />
-              고객센터 문의
-            </CommandItem>
-          </CommandGroup>
-        </CommandList>
+        <Command>
+          <CommandInput placeholder="검색할 명령어를 입력하세요..." />
+          <CommandList>
+            <CommandEmpty>일치하는 결과가 없습니다.</CommandEmpty>
+            <CommandGroup heading="이동">
+              <CommandItem>
+                <UserCircleIcon size={16} weight="regular" />
+                내 프로필
+              </CommandItem>
+              <CommandItem>
+                <PackageIcon size={16} weight="regular" />
+                주문 내역
+              </CommandItem>
+              <CommandItem>
+                <MapPinIcon size={16} weight="regular" />
+                배송지 관리
+              </CommandItem>
+            </CommandGroup>
+            <CommandSeparator />
+            <CommandGroup heading="지원">
+              <CommandItem>
+                <QuestionIcon size={16} weight="regular" />
+                고객센터 문의
+              </CommandItem>
+            </CommandGroup>
+          </CommandList>
+        </Command>
       </CommandDialog>
     </>
   )

@@ -53,7 +53,11 @@ export function SearchView({
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-1.5">
-        <Select value={selectedQueryId} onValueChange={onSelectQuery}>
+        <Select
+          items={queries.map((q) => ({ value: q.id, label: q.text }))}
+          value={selectedQueryId}
+          onValueChange={(queryId) => queryId && onSelectQuery(queryId)}
+        >
           <SelectTrigger aria-label="질의 선택" className="w-full max-w-md">
             <SelectValue />
           </SelectTrigger>

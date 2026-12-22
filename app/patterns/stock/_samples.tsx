@@ -51,7 +51,7 @@ const HOLDING_CODE = `<Card className="border-primary/30 bg-primary/5">
   <Badge variant={h.buyRatio >= 60 ? "destructive" : "secondary"}>매수비 {h.buyRatio}%</Badge>
 </Card>`
 
-const WATCHLIST_CODE = `<Progress value={item.gaugeValue} className="h-1.5" />
+const WATCHLIST_CODE = `<Progress value={item.gaugeValue} className="w-full **:data-[slot=progress-track]:h-1.5" />
 <p className={item.causeTone === "success" ? "text-success" : "text-destructive"}>
   {item.causeLabel} · {item.causeDescription}
 </p>`

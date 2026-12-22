@@ -4,7 +4,7 @@ import type { ColumnDef } from "@tanstack/react-table"
 
 import { TableSortable } from "@/components/table-sortable"
 
-// jsdom은 Pointer Events의 capture API를 구현하지 않는다 — Radix DropdownMenu가
+// jsdom은 Pointer Events의 capture API를 구현하지 않는다 — Base UI DropdownMenu가
 // 내부적으로 hasPointerCapture 등을 호출하므로 테스트 환경에서만 no-op으로 채운다.
 beforeAll(() => {
   Element.prototype.hasPointerCapture ??= () => false
@@ -73,7 +73,6 @@ describe("TableSortable", () => {
     expect(screen.getByRole("columnheader", { name: /점수/ })).toBeInTheDocument()
 
     const trigger = screen.getByRole("button", { name: "컬럼" })
-    fireEvent.pointerDown(trigger, { pointerType: "mouse", button: 0 })
     fireEvent.click(trigger)
     const menuCheckbox = await screen.findByRole("menuitemcheckbox", { name: "점수" })
     fireEvent.click(menuCheckbox)

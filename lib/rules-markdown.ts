@@ -110,9 +110,11 @@ export const RULES_SECTIONS: RulesSection[] = [
     title: "컴포넌트",
     kind: "invariant",
     items: [
-      "UI 프리미티브는 shadcn/ui를 쓴다 — components/ui/ 는 components.json 의 style(radix-nova)로 설치한 상류 원본이며, 그 스타일 자체가 컨트롤 높이·--radius 파생 토큰·has-data-[icon=...] 슬롯 규약을 담고 있다. 빈 프로젝트에 같은 프리셋으로 설치해 대조하면 60개 중 6개만 다르고, 그 6개는 상류가 더 앞선 것이다(#57 실측). 파일 단위 기록은 components/ui/upstream.manifest.json 에 있으며, 그 파일의 customized 는 CLI 가 설치 시 치환하는 자리까지 포함한 값이라 그대로 \"하우스 포크\" 로 읽지 않는다.",
-      "components/ui/ 를 손으로 고치지 않는다 — 프로필의 모서리·밀도 축은 radix-nova 가 쓰는 --radius 파생 토큰과 컨트롤 스케일을 전제로 계산되므로, 파일을 임의로 고치거나 다른 스타일의 프리미티브로 갈아끼우면 축이 어긋난다. 상류를 재설치·업그레이드할 때는 node scripts/shadcn-upstream.mjs 로 components.json 의 style 기준 상류와 대조하고, 차이가 나면 upstream.manifest.json 에 기록한다.",
-      "프리미티브도 상류가 아니라 이 카탈로그에서 설치한다 — npx shadcn add https://ui.doksam.com/r/badge.json 을 쓴다. bare 이름(npx shadcn add badge)으로 받으면 무엇이 깔릴지가 소비 프로젝트의 init 프리셋(style·base·아이콘 라이브러리)과 상류의 현재 버전에 달리게 되어, 카탈로그가 렌더한 것과 같다고 보장할 수 없다. 실제로 상류 radix-nova 는 이미 6개 파일(checkbox·radio-group·switch·field·command·message-scroller)에서 카탈로그보다 앞서 있다.",
+      "UI 프리미티브는 shadcn/ui를 쓴다 — components/ui/ 는 components.json 의 style(base-nova, Base UI 기반)로 설치한 상류 원본이며, 그 스타일 자체가 컨트롤 높이·--radius 파생 토큰·has-data-[icon=...] 슬롯 규약을 담고 있다. 파일 단위 기록은 components/ui/upstream.manifest.json 에 있으며, 그 파일의 customized 는 CLI 가 설치 시 치환하는 자리까지 포함한 값이라 그대로 \"하우스 포크\" 로 읽지 않는다.",
+      "components/ui/ 를 손으로 고치지 않는다 — 프로필의 모서리·밀도 축은 base-nova 가 쓰는 --radius 파생 토큰과 컨트롤 스케일을 전제로 계산되므로, 파일을 임의로 고치거나 다른 스타일의 프리미티브로 갈아끼우면 축이 어긋난다. 상류를 재설치·업그레이드할 때는 node scripts/shadcn-upstream.mjs 로 components.json 의 style 기준 상류와 대조하고, 차이가 나면 upstream.manifest.json 에 기록한다.",
+      "다른 요소로 그릴 때는 render 를 쓴다(asChild 는 없다): 트리거는 <DialogTrigger render={<Button />}>열기</DialogTrigger> 로 쓴다. 이동하는 버튼은 Button 의 render 로 링크를 넣지 않고 링크에 buttonVariants() 를 입힌다 — Button 으로 감싸면 링크의 role 이 button 으로 바뀐다.",
+      "타입 검사로 드러나지 않는 Base UI 규약을 지킨다: Select 에는 items 를 넘긴다(없으면 SelectValue 가 라벨 대신 value 를 보인다). 메뉴 항목의 실행은 onSelect 가 아니라 onClick 이다. 메뉴의 Label 은 Group 안에 둔다. AlertDialogAction 은 스스로 닫히지 않는다. Button 의 기본 type 은 button 이므로 폼 제출 버튼에는 type=submit 을 적는다. Progress 의 막대 두께는 className 이 아니라 progress-track 슬롯에 주고, flex 행 안에서는 w-full 이나 flex-1 로 너비를 준다. CommandDialog 의 내용은 Command 로 감싼다.",
+      "프리미티브도 상류가 아니라 이 카탈로그에서 설치한다 — npx shadcn add https://ui.doksam.com/r/badge.json 을 쓴다. bare 이름(npx shadcn add badge)으로 받으면 무엇이 깔릴지가 소비 프로젝트의 init 프리셋(style·base·아이콘 라이브러리)과 상류의 현재 버전에 달리게 되어, 카탈로그가 렌더한 것과 같다고 보장할 수 없다.",
       "커스텀 동작이 필요하면 components/ui/ 밖에 별도 컴포넌트를 만들어 shadcn 프리미티브를 조합한다 — components/ui/customs 같은 하위 폴더를 만들어 components/ui/ 안에 끼워 넣지 않는다. shadcn 유래 프리미티브와 커스텀 조합은 디렉터리 레벨에서 분리한다(예: components/<feature>/ 또는 components/patterns/).",
       "UI 표현과 업무 로직의 책임을 분리한다 — 화면 구성·타이포·스타일·접근성을 바꾸는 작업이 업무 계산·검증·권한 판정·API 계약의 변경을 요구하지 않도록 경계를 둔다. 화면 전체의 JSX·데이터 조회·저장·업무 규칙을 하나의 React 파일에 몰아넣지 않는다.",
       "UI 컴포넌트는 표시할 데이터와 사용자 행동 콜백을 받아 렌더링한다. 조회·저장·로딩·오류·상태 전이의 연결은 기능별 훅이나 서버 컴포넌트 등 조정 계층에 두고, API·외부 시스템 접근은 별도 모듈에 둔다. 서버 전용 코드와 비밀값이 UI나 클라이언트 훅으로 넘어가지 않게 한다.",
@@ -272,6 +274,7 @@ export const RULES_SECTIONS: RulesSection[] = [
     kind: "invariant",
     items: [
       "doksam-ui 고유 자산(shadcn/ui 프리미티브가 아닌 것 — badge-extended, tooltip-icon-button, table-sortable, screen-help-dialog, json-tree, log-viewer, request-inspector, finance-* 유틸, format-biz-no, ui.doksam.com/profiles 의 브랜드 프로필 — profile-admin·profile-service 등 프로필 이름 하나당 한 항목이다. 같은 profile- 접두를 쓰는 profile-scope 는 프로필이 아니라 네 축을 data-* 속성으로 해소해 주는 유틸리티이므로 구분해서 고른다)은 코드를 복붙하지 않고 npx shadcn add https://ui.doksam.com/r/<name>.json 으로 설치한다.",
+      "components.json 이 없는 새 프로젝트는 npx shadcn@latest init -b base -p nova 로 초기화한 뒤 설치한다 — 이 카탈로그는 Base UI 기반(base-nova)이다. Radix 기반 프로젝트에 섞으면 asChild 와 render, 메뉴 항목의 onSelect 와 onClick 처럼 API 가 달라 컴파일되지 않거나 조용히 동작하지 않으므로, 프리미티브를 함께 옮긴 뒤 설치한다.",
       "프리미티브(button·card·badge 등 components/ui/ 60종)도 이 레지스트리가 배포한다 — 항목 사이의 registryDependencies 는 전부 https://ui.doksam.com/r/<name>.json 이며 bare 이름을 쓰지 않는다. bare 이름은 상류 shadcn 에서 내려와 소비 프로젝트의 프리셋과 상류 버전에 따라 내용이 갈리므로, 설치본이 카탈로그와 같다는 보장이 사라진다(scripts/registry/ui-items.test.ts 가 막는다).",
       "설치 가능한 전체 목록과 각 install 명령은 ui.doksam.com/llms.txt(AI 발견용 카탈로그)에서 기계적으로 읽을 수 있다 — registry.json(레포 루트)이 단일 진실원천이며 pnpm gen:llms 로 동기화한다.",
       "이 레지스트리를 프로젝트에 상시 등록해두려면 components.json의 registries에 \"@doksam-ui\": \"https://ui.doksam.com/r/{name}.json\" 을 추가한다 — 이후 npx shadcn add @doksam-ui/<name> 으로 짧게 설치할 수 있다.",

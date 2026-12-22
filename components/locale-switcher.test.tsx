@@ -7,7 +7,6 @@ import { LOCALE_STORAGE_KEY } from "@/lib/theme-storage"
 
 function openMenu() {
   const trigger = screen.getByRole("button", { name: "언어 선택" })
-  fireEvent.pointerDown(trigger, { pointerType: "mouse", button: 0 })
   fireEvent.click(trigger)
 }
 

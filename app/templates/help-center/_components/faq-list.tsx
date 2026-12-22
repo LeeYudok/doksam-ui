@@ -19,7 +19,7 @@ export function FaqList() {
                 {items.length}
               </Badge>
             </h3>
-            <Accordion type="single" collapsible className="rounded-lg border border-border">
+            <Accordion className="rounded-lg border border-border">
               {items.map((item) => (
                 <AccordionItem key={item.id} value={item.id}>
                   <AccordionTrigger className="px-4">{item.question}</AccordionTrigger>

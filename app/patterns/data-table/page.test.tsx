@@ -4,7 +4,7 @@ import { beforeAll, describe, expect, it } from "vitest"
 import DataTablePatternsPage from "@/app/patterns/data-table/page"
 import { DATA_TABLE_SAMPLES } from "@/components/patterns/data-table-samples"
 
-// jsdom은 Pointer Events capture API를 구현하지 않는다 — Radix Checkbox가 내부적으로
+// jsdom은 Pointer Events capture API를 구현하지 않는다 — Base UI Checkbox가 내부적으로
 // hasPointerCapture 등을 호출하므로 테스트 환경에서만 no-op으로 채운다(table-sortable.test.tsx와 동일).
 beforeAll(() => {
   Element.prototype.hasPointerCapture ??= () => false

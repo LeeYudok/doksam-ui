@@ -34,7 +34,7 @@ export interface ContributionMeterProps extends Omit<React.ComponentProps<"div">
  * 게이지는 `Progress` 프리미티브(#84 설계 — 새 바 구현 금지)를 그대로 쓴다.
  * `components/ui/progress.tsx` 는 인디케이터 색을 prop 으로 노출하지 않으므로,
  * 그 파일을 고치는 대신 `data-slot="progress-indicator"` 를 겨냥한 Tailwind
- * 임의 변형(`[&>[data-slot=progress-indicator]]:bg-*`)으로 색만 덮어쓴다 —
+ * 임의 변형(`[&_[data-slot=progress-indicator]]:bg-*`)으로 색만 덮어쓴다 —
  * 프리미티브 자체는 그대로 두고 조합 층에서만 칠한다.
  *
  * 방향 색은 `--gain`/`--loss` 를 쓴다(위험등급 토큰 `--risk-*` 대신). `--risk-*`
@@ -75,9 +75,9 @@ function ContributionMeter({
 
   const indicatorClass =
     direction === "increase"
-      ? "[&>[data-slot=progress-indicator]]:bg-gain"
+      ? "[&_[data-slot=progress-indicator]]:bg-gain"
       : direction === "decrease"
-        ? "[&>[data-slot=progress-indicator]]:bg-loss"
+        ? "[&_[data-slot=progress-indicator]]:bg-loss"
         : undefined
 
   return (
@@ -90,7 +90,7 @@ function ContributionMeter({
         />
       ) : null}
       <span className="sr-only">{directionLabel}</span>
-      <Progress value={clamped} className={cn("h-1.5 w-16 shrink-0 sm:w-24", indicatorClass)} />
+      <Progress value={clamped} className={cn("w-16 shrink-0 sm:w-24 **:data-[slot=progress-track]:h-1.5", indicatorClass)} />
       <span className={cn("shrink-0 font-medium tabular-nums", directionTextClass)}>{clamped}%</span>
       {code ? (
         <AuditCodeTag code={code} onNavigate={onNavigate} copyable={copyable} className="shrink-0" />

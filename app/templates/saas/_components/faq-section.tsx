@@ -10,7 +10,7 @@ export function FaqSection() {
       </div>
 
       <div className="mx-auto w-full max-w-2xl rounded-xl border border-border bg-card px-5">
-        <Accordion type="single" collapsible>
+        <Accordion>
           {FAQ_ITEMS.map((item, idx) => (
             <AccordionItem key={item.question} value={`faq-${idx}`}>
               <AccordionTrigger>{item.question}</AccordionTrigger>

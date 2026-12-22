@@ -47,7 +47,7 @@ describe("OntologyConsolePage", () => {
 
   it("opens the graph tab and shows node detail with relation pills on click", () => {
     render(<OntologyConsolePage />)
-    fireEvent.mouseDown(screen.getByRole("tab", { name: "그래프" }))
+    fireEvent.click(screen.getByRole("tab", { name: "그래프" }))
     // 초기엔 안내 문구가 보인다.
     expect(screen.getByText(/상세 설명과 연결 문서가 표시됩니다/)).toBeInTheDocument()
 

@@ -24,6 +24,12 @@ doksam 프로젝트 공통 UI 표준 — shadcn/ui 기반 컴포넌트·패턴·
 
 카탈로그의 컴포넌트·패턴은 shadcn CLI 로 바로 설치할 수 있습니다(현재 45개 항목 배포).
 
+`components.json` 이 없는 새 프로젝트라면 먼저 초기화합니다. 이 카탈로그는 Base UI 기반(`base-nova`)이므로 `-b base -p nova` 를 붙여 같은 프리셋으로 맞춥니다.
+
+```bash
+npx shadcn@latest init -b base -p nova
+```
+
 ```bash
 npx shadcn@latest add https://ui.doksam.com/r/badge-extended.json
 npx shadcn@latest add https://ui.doksam.com/r/table-sortable.json

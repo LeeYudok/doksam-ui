@@ -15,14 +15,16 @@ export const code = `function CommandDemo() {
         </KbdGroup>
       </Button>
       <CommandDialog open={open} onOpenChange={setOpen} title="명령어 검색">
-        <CommandInput placeholder="검색할 명령어를 입력하세요..." />
-        <CommandList>
-          <CommandEmpty>일치하는 결과가 없습니다.</CommandEmpty>
-          <CommandGroup heading="이동">
-            <CommandItem>내 프로필</CommandItem>
-            <CommandItem>주문 내역</CommandItem>
-          </CommandGroup>
-        </CommandList>
+        <Command>
+          <CommandInput placeholder="검색할 명령어를 입력하세요..." />
+          <CommandList>
+            <CommandEmpty>일치하는 결과가 없습니다.</CommandEmpty>
+            <CommandGroup heading="이동">
+              <CommandItem>내 프로필</CommandItem>
+              <CommandItem>주문 내역</CommandItem>
+            </CommandGroup>
+          </CommandList>
+        </Command>
       </CommandDialog>
     </>
   )

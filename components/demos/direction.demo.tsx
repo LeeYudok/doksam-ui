@@ -3,7 +3,7 @@ import { DirectionProvider } from "@/components/ui/direction"
 
 /**
  * DirectionProvider는 자체 시각 스타일이 없는 방향(RTL/LTR) 컨텍스트
- * 프리미티브다 — 하위 Radix 기반 컴포넌트(Bubble 등)의 aria-*·키보드
+ * 프리미티브다 — 하위 Base UI 기반 컴포넌트(Bubble 등)의 aria-*·키보드
  * 내비게이션 방향을 뒤집어 보여주기 위해 실제 채팅 UI와 함께 데모한다.
  */
 export const demo = (
@@ -11,7 +11,7 @@ export const demo = (
     <p className="mb-2 text-xs text-muted-foreground">
       아랍어 사용자와의 대화 — RTL 방향으로 렌더링됩니다.
     </p>
-    <DirectionProvider dir="rtl">
+    <DirectionProvider direction="rtl">
       <BubbleGroup dir="rtl">
         <Bubble variant="muted" align="start">
           <BubbleContent>مرحبًا، هل يمكنني المساعدة؟</BubbleContent>
@@ -24,7 +24,7 @@ export const demo = (
   </div>
 )
 
-export const code = `<DirectionProvider dir="rtl">
+export const code = `<DirectionProvider direction="rtl">
   <BubbleGroup dir="rtl">
     <Bubble variant="muted" align="start">
       <BubbleContent>مرحبًا، هل يمكنني المساعدة؟</BubbleContent>

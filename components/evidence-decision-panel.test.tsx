@@ -77,7 +77,7 @@ describe("EvidenceDecisionPanel", () => {
   it("선택 불가 조치는 disabled 이유를 보이고 선택할 수 없다", () => {
     renderPanel()
 
-    expect(screen.getByRole("radio", { name: /자동 처리/ })).toBeDisabled()
+    expect(screen.getByRole("radio", { name: /자동 처리/ })).toHaveAttribute("aria-disabled", "true")
     expect(screen.getByText("사람의 승인 근거가 부족해 선택할 수 없습니다.")).toBeInTheDocument()
   })
 })

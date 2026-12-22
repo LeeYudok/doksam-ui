@@ -120,7 +120,7 @@ export const STEPPER_SAMPLES: PatternSampleData[] = [
             {Math.round(((MINI_CURRENT + 1) / MINI_STEPS.length) * 100)}%
           </span>
         </div>
-        <Progress value={((MINI_CURRENT + 1) / MINI_STEPS.length) * 100} className="h-1.5" />
+        <Progress value={((MINI_CURRENT + 1) / MINI_STEPS.length) * 100} className="w-full **:data-[slot=progress-track]:h-1.5" />
         <div className="flex justify-between text-[10px] text-muted-foreground">
           {MINI_STEPS.map((title) => (
             <span key={title}>{title}</span>
@@ -133,7 +133,7 @@ export const STEPPER_SAMPLES: PatternSampleData[] = [
     <span className="font-medium">{current + 1}/{steps.length}단계 — {steps[current]}</span>
     <span className="text-muted-foreground">{Math.round(((current + 1) / steps.length) * 100)}%</span>
   </div>
-  <Progress value={((current + 1) / steps.length) * 100} className="h-1.5" />
+  <Progress value={((current + 1) / steps.length) * 100} className="w-full **:data-[slot=progress-track]:h-1.5" />
 </div>`,
     notes: [
       "단계 수가 많거나(5단계 이상) 세로 공간이 좁은 화면(모바일 상단 바 등)에서는 원형 인디케이터 대신 이 축약형을 쓴다.",

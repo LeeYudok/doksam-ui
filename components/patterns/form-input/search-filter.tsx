@@ -85,8 +85,9 @@ export function SearchFilter({
       {selects.map((select) => (
         <Select
           key={select.key}
+          items={select.options}
           value={value.selects[select.key]}
-          onValueChange={(next) => onChange({ ...value, selects: { ...value.selects, [select.key]: next } })}
+          onValueChange={(next) => next !== null && onChange({ ...value, selects: { ...value.selects, [select.key]: next } })}
         >
           <SelectTrigger className={cn("h-8 text-xs", select.triggerClassName ?? "w-28")}>
             <SelectValue placeholder={select.placeholder} />

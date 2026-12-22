@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/navigation-menu"
 
 export const demo = (
-  <NavigationMenu viewport={false}>
+  <NavigationMenu>
     <NavigationMenuList>
       <NavigationMenuItem>
         <NavigationMenuTrigger>상품</NavigationMenuTrigger>
@@ -46,7 +46,7 @@ export const demo = (
   </NavigationMenu>
 )
 
-export const code = `<NavigationMenu viewport={false}>
+export const code = `<NavigationMenu>
   <NavigationMenuList>
     <NavigationMenuItem>
       <NavigationMenuTrigger>상품</NavigationMenuTrigger>

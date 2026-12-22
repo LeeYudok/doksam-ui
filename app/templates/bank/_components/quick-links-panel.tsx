@@ -20,11 +20,10 @@ export function QuickLinksPanel() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-lg font-semibold tracking-tight text-foreground">바로바로서비스</h2>
         <ToggleGroup
-          type="single"
           variant="outline"
           size="sm"
-          value={group}
-          onValueChange={(value) => value && setGroup(value as QuickLinkGroupKey)}
+          value={[group]}
+          onValueChange={([next]) => next && setGroup(next as QuickLinkGroupKey)}
           aria-label="바로바로서비스 카테고리"
         >
           {(Object.keys(QUICK_LINK_GROUPS) as QuickLinkGroupKey[]).map((key) => (

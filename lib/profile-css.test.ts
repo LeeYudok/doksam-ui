@@ -3,6 +3,7 @@ import { join } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
+import { buttonVariants } from "@/components/ui/button";
 import { generateProfileCode } from "@/lib/profile-css";
 import { BRAND_PROFILES, getBrandProfile } from "@/profiles";
 
@@ -56,9 +57,33 @@ describe("generateProfileCode", () => {
 
     expect(code).toContain('[data-density="compact"] {');
     expect(code).toContain('[data-density="spacious"] {');
-    expect(code).toContain('[data-slot="button"][data-size="default"]');
+    expect(code).toContain('.group\\/button.h-8');
     expect(code).toContain("--control-px");
     expect(code).toContain("--control-fs");
+  });
+
+  // 밀도·표면 축은 buttonVariants 의 클래스를 선택자로 쓴다. 상류가 크기 클래스를 바꾸면
+  // 축이 소리 없이 꺼지므로 대응을 여기서 잠근다.
+  it("button size/variant classes still match the axis selectors", () => {
+    const sizes = {
+      default: "h-8",
+      lg: "h-9",
+      sm: "h-7",
+      xs: "h-6",
+      icon: "size-8",
+      "icon-xs": "size-6",
+      "icon-sm": "size-7",
+      "icon-lg": "size-9",
+    } as const;
+    for (const [size, cls] of Object.entries(sizes)) {
+      const classes = buttonVariants({ size: size as keyof typeof sizes }).split(" ");
+      expect(classes).toContain("group/button");
+      expect(classes, size).toContain(cls);
+    }
+    const variants = { default: "bg-primary", secondary: "bg-secondary", destructive: "bg-destructive/10" } as const;
+    for (const [variant, cls] of Object.entries(variants)) {
+      expect(buttonVariants({ variant: variant as keyof typeof variants }).split(" "), variant).toContain(cls);
+    }
   });
 
   it("includes the corner layer and overrides control radius only when it differs (#43)", () => {
@@ -129,11 +154,11 @@ describe("generateProfileCode", () => {
       }
     });
 
-    it("globals.css 의 data-icon/icon-xs 패딩·크기 보정 선택자가 모두 방출 문자열에도 존재한다", () => {
+    it("globals.css 의 data-icon/아이콘 버튼 패딩·크기 보정 선택자가 모두 방출 문자열에도 존재한다", () => {
       const tokens = [
         'data-icon="inline-start"',
         'data-icon="inline-end"',
-        'data-size="icon-xs"',
+        '.group\\/button.size-6',
       ];
       for (const token of tokens) {
         expect(globalsCss).toContain(token);

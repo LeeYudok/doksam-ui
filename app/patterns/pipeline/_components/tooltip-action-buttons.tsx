@@ -35,10 +35,8 @@ function TooltipIconButton({
 }: Readonly<IconAction & { size?: "icon-sm" | "icon-xs" }>) {
   return (
     <Tooltip>
-      <TooltipTrigger asChild>
-        <Button type="button" variant="ghost" size={size} aria-label={tip}>
-          {icon}
-        </Button>
+      <TooltipTrigger render={<Button type="button" variant="ghost" size={size} aria-label={tip} />}>
+        {icon}
       </TooltipTrigger>
       <TooltipContent>{tip}</TooltipContent>
     </Tooltip>
@@ -71,20 +69,16 @@ export function TooltipActionButtons() {
           <p className="text-[11px] font-bold">텍스트 + 아이콘 버튼</p>
           <div className="flex items-center gap-2">
             <Tooltip>
-              <TooltipTrigger asChild>
-                <Button size="sm" variant="outline">
-                  <PlayIcon size={14} />
-                  실행
-                </Button>
+              <TooltipTrigger render={<Button size="sm" variant="outline" />}>
+                <PlayIcon size={14} />
+                실행
               </TooltipTrigger>
               <TooltipContent>파이프라인 실행</TooltipContent>
             </Tooltip>
             <Tooltip>
-              <TooltipTrigger asChild>
-                <Button size="sm" variant="destructive">
-                  <StopIcon size={14} />
-                  중단
-                </Button>
+              <TooltipTrigger render={<Button size="sm" variant="destructive" />}>
+                <StopIcon size={14} />
+                중단
               </TooltipTrigger>
               <TooltipContent>실행 중인 작업 중단</TooltipContent>
             </Tooltip>

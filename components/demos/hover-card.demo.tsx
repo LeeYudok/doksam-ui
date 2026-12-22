@@ -9,9 +9,7 @@ import { Button } from "@/components/ui/button"
 
 export const demo = (
   <HoverCard>
-    <HoverCardTrigger asChild>
-      <Button variant="link">@doksam</Button>
-    </HoverCardTrigger>
+    <HoverCardTrigger render={<Button variant="link" />}>@doksam</HoverCardTrigger>
     <HoverCardContent>
       <div className="flex items-start gap-3">
         <UserCircleIcon size={36} weight="regular" className="text-muted-foreground" />
@@ -25,9 +23,7 @@ export const demo = (
 )
 
 export const code = `<HoverCard>
-  <HoverCardTrigger asChild>
-    <Button variant="link">@doksam</Button>
-  </HoverCardTrigger>
+  <HoverCardTrigger render={<Button variant="link" />}>@doksam</HoverCardTrigger>
   <HoverCardContent>
     <div className="flex items-start gap-3">
       <UserCircleIcon size={36} weight="regular" className="text-muted-foreground" />

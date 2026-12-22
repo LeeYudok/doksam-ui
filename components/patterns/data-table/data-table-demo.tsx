@@ -150,7 +150,8 @@ export function DataTableDemo() {
                 <TableHead className="w-8">
                   <Checkbox
                     aria-label="현재 페이지 전체 선택"
-                    checked={headerState === "all" ? true : headerState === "some" ? "indeterminate" : false}
+                    checked={headerState === "all"}
+                    indeterminate={headerState === "some"}
                     onCheckedChange={(checked) => setSelection(togglePageSelection(pageOriginals, getId, selection, checked === true))}
                   />
                 </TableHead>

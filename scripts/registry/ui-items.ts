@@ -9,8 +9,8 @@ import { REPO_ROOT, collectSpecifiers, packageOfSpecifier, resolveSpecifier, typ
  * 배포 항목이 `registryDependencies: ["button"]` 처럼 bare 이름으로 가리키면 소비
  * 프로젝트는 그 이름을 **ui.shadcn.com** 에서 받는다. 그러면 무엇이 깔리는지가
  * 카탈로그가 아니라 **소비 프로젝트의 init 프리셋(style·base·아이콘 라이브러리)과
- * 상류의 현재 버전**에 달린다 — 실측하면 상류 radix-nova 는 이미 6개 파일에서
- * 카탈로그보다 앞서 있고, 다른 프리셋(base-nova 등)으로 init 한 프로젝트는 아예 다른
+ * 상류의 현재 버전**에 달린다 — 상류는 카탈로그보다 앞서 나갈 수 있고,
+ * 다른 프리셋(radix-nova 등)으로 init 한 프로젝트는 아예 다른
  * 파일을 받는다.
  *
  * 그래서 프리미티브를 우리 항목으로 배포하고 의존을 `https://ui.doksam.com/r/<name>.json`

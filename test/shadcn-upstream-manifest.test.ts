@@ -7,7 +7,7 @@ import { describe, expect, it } from "vitest";
 /**
  * shadcn 상류 차이 매니페스트 검증 (#48, 대조 방식 정정 #62).
  *
- * 배경: `components/ui/` 는 components.json 의 style(radix-nova)로 설치한 상류
+ * 배경: `components/ui/` 는 components.json 의 style(base-nova)로 설치한 상류
  * 원본이다. 한동안 매니페스트가 **다른 스타일(new-york-v4)** 과 대조한 탓에 60개 중
  * 52개가 "하우스 포크" 로 기록돼 있었고(#57 에서 정정), 그 뒤에도 **레지스트리 JSON
  * 원문**과 대조한 탓에 CLI 가 설치 시점에 치환하는 자리가 차이로 섞여 있었다. #62 에서
@@ -82,9 +82,10 @@ describe("shadcn 상류 매니페스트", () => {
   it("실제 설치본과의 차이가 측정돼 기록돼 있다 — 원문 해시 비교만으로는 CLI 치환과 구분되지 않는다", () => {
     expect(manifest.installDiff?.measuredAt, "installDiff.measuredAt 이 없다").toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(manifest.installDiff?.how?.length ?? 0).toBeGreaterThan(0);
-    // 빈 맵도 통과시키면 측정이 사라져도 초록이 된다 — 측정 자체가 게이트의 값이다.
+    // 차이 0건은 정상이다(상류를 막 재설치한 상태). 맵 자체가 없으면 측정이 사라진 것이다.
+    // 파일별 측정 여부는 아래 localHash·residual 검사가 지킨다.
+    expect(manifest.installDiff?.files, "installDiff.files 가 없다 — 측정 결과가 사라졌다").toBeDefined();
     const files = Object.entries(manifest.installDiff?.files ?? {});
-    expect(files.length, "installDiff.files 가 비었다 — 측정 결과가 사라졌다").toBeGreaterThan(0);
     for (const [file, why] of files) {
       expect(manifest.components[file], `installDiff 의 ${file} 이 실재하지 않는다`).toBeDefined();
       expect(why.length, `${file} 의 사유가 비었다`).toBeGreaterThan(0);
@@ -184,7 +185,7 @@ describe("shadcn 상류 매니페스트", () => {
   });
 
   /**
-   * examples 는 "그 성격이 드러나는 파일" 이다 — 성격은 radix-nova 스타일에서 오므로
+   * examples 는 "그 성격이 드러나는 파일" 이다 — 성격은 base-nova 스타일에서 오므로
    * 상류와 같은 파일에도 드러난다. 설명만으로는 그 주장이 낡아도 알 수 없으니,
    * 축이 실제로 의존하는 두 성격은 파일 내용으로 확인한다 (#63 리뷰).
    */
@@ -205,13 +206,5 @@ describe("shadcn 상류 매니페스트", () => {
         expect(defined.has(group), `${file} 의 그룹 "${group}" 이 houseStyle 에 없다`).toBe(true);
       }
     }
-  });
-
-  it("커스터마이즈된 파일이 실제로 존재한다 — 기록이 현실과 맞는지 확인", () => {
-    const customized = Object.values(manifest.components).filter((c) => c.customized);
-    expect(
-      customized.length,
-      "커스터마이즈가 0건이면 이 매니페스트 자체가 불필요하다 — 실측과 어긋난 것이다",
-    ).toBeGreaterThan(0);
   });
 });

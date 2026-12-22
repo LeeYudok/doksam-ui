@@ -75,7 +75,6 @@ describe("프리미티브 배포 — 이슈 #57", () => {
     // #62 이후 customized 는 상류 원문이 아니라 **실제 설치본** 과의 차이다.
     // 두 근거가 갈라지면 어느 쪽이 사실인지 알 수 없어지므로 집합이 같아야 한다.
     const behind = Object.keys(readInstallDiff())
-    expect(behind.length).toBeGreaterThan(0)
     for (const file of behind) expect(isDivergent(file.replace(/\.tsx$/, ""))).toBe(true)
     for (const name of houseUiNames()) {
       if (behind.includes(`${name}.tsx`)) continue
@@ -89,7 +88,6 @@ describe("프리미티브 배포 — 이슈 #57", () => {
    */
   it("상류가 앞선 파일은 설명문이 그렇게 말한다 — 하우스 스타일이라고 하지 않는다", () => {
     const behind = Object.keys(readInstallDiff())
-    expect(behind.length, "installDiff 가 비었다 — 측정이 사라졌다").toBeGreaterThan(0)
     for (const file of behind) {
       const name = file.replace(/\.tsx$/, "")
       const item = registry.items.find((i) => i.name === name)!

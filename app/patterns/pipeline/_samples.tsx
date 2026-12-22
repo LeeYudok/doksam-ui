@@ -25,10 +25,8 @@ const STATUS_BADGE_CODE = `const STATUSES = [
 ]`
 
 const TOOLTIP_CODE = `<Tooltip>
-  <TooltipTrigger asChild>
-    <Button variant="ghost" size="icon" className="h-7 w-7" aria-label="수정">
-      <PencilSimpleIcon size={14} />
-    </Button>
+  <TooltipTrigger render={<Button variant="ghost" size="icon" className="h-7 w-7" aria-label="수정" />}>
+    <PencilSimpleIcon size={14} />
   </TooltipTrigger>
   <TooltipContent>수정</TooltipContent>
 </Tooltip>`
@@ -96,7 +94,7 @@ export const PIPELINE_SAMPLES: PatternSampleData[] = [
     code: TOOLTIP_CODE,
     notes: [
         "아이콘 전용 버튼은 크기와 무관하게 항상 aria-label 을 채운다(Tooltip 텍스트와 동일 값).",
-        "TooltipProvider 는 섹션(또는 페이지) 최상위에서 한 번만 감싼다 — delayDuration 기본값 0.",
+        "TooltipProvider 는 섹션(또는 페이지) 최상위에서 한 번만 감싼다 — delay 기본값 0.",
     ],
   },
   {

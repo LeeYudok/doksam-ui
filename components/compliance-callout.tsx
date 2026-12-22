@@ -3,7 +3,7 @@ import { InfoIcon, WarningCircleIcon, WarningIcon } from "@phosphor-icons/react/
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
 /**
@@ -113,17 +113,24 @@ function ComplianceCallout({
       </AlertDescription>
       {actions && actions.length > 0 ? (
         <div className="col-start-2 mt-2 flex flex-wrap gap-2">
-          {actions.map((action, index) => (
-            <Button
-              key={action.label}
-              size="sm"
-              variant={action.variant ?? (index === 0 ? "outline" : "ghost")}
-              onClick={action.onClick}
-              asChild={Boolean(action.href)}
-            >
-              {action.href ? <a href={action.href}>{action.label}</a> : action.label}
-            </Button>
-          ))}
+          {actions.map((action, index) => {
+            const variant = action.variant ?? (index === 0 ? "outline" : "ghost")
+            // 이동은 실제 링크로 둔다 — Button 의 render 로 <a> 를 그리면 role 이 button 이 된다.
+            return action.href ? (
+              <a
+                key={action.label}
+                href={action.href}
+                onClick={action.onClick}
+                className={buttonVariants({ size: "sm", variant })}
+              >
+                {action.label}
+              </a>
+            ) : (
+              <Button key={action.label} size="sm" variant={variant} onClick={action.onClick}>
+                {action.label}
+              </Button>
+            )
+          })}
         </div>
       ) : null}
     </Alert>

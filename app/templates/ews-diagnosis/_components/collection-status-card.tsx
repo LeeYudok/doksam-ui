@@ -33,7 +33,7 @@ export function CollectionStatusCard({ items }: Readonly<{ items: EwsCollectionI
                 <span className="min-w-0 truncate text-sm">{item.label}</span>
                 <span className="shrink-0 text-xs font-medium tabular-nums">{item.percent}%</span>
               </div>
-              <Progress value={item.percent} className="h-1.5" />
+              <Progress value={item.percent} className="w-full **:data-[slot=progress-track]:h-1.5" />
               <span className="text-xs text-muted-foreground">{item.status}</span>
             </li>
           ))}
