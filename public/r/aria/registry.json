@@ -1,0 +1,4905 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "doksam-ui",
+  "homepage": "https://ui.doksam.com",
+  "items": [
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "activity-heatmap",
+      "type": "registry:component",
+      "title": "Activity Heatmap",
+      "description": "날짜별 활동량을 격자 밀도로 보여 주는 히트맵.",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/patterns/dataviz/activity-heatmap.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "audit-code-tag",
+      "type": "registry:component",
+      "title": "Audit Code Tag",
+      "description": "판단 근거를 추적하는 감사코드를 등폭 글꼴 + 시맨틱 토큰 배경으로 표시하는 태그. 색으로 의미를 나누지 않고, 클릭 이동·복사는 옵션이다.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10",
+        "sonner@^2.0.7"
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/badge.json",
+        "https://ui.doksam.com/r/aria/i18n-provider.json"
+      ],
+      "files": [
+        {
+          "path": "components/audit-code-tag.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "audit-trail",
+      "type": "registry:component",
+      "title": "Audit Trail",
+      "description": "시각·주체(사람/시스템/모형)·행위·대상·감사코드로 고정된 감사 추적 이력. 주체는 아이콘+라벨로 구분하고 감사코드는 AuditCodeTag를 재사용한다.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/audit-code-tag.json",
+        "https://ui.doksam.com/r/aria/button.json",
+        "https://ui.doksam.com/r/aria/i18n-provider.json"
+      ],
+      "files": [
+        {
+          "path": "components/audit-trail.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "avatar-group",
+      "type": "registry:component",
+      "title": "Avatar Group",
+      "description": "겹친 아바타 스택+N.",
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/avatar.json"
+      ],
+      "files": [
+        {
+          "path": "components/avatar-group.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "badge-extended",
+      "type": "registry:component",
+      "title": "Badge Extended",
+      "description": "shadcn Badge를 확장해 success/warning/danger 시맨틱 상태 variant를 추가한 컴포넌트. badge.tsx 원본은 건드리지 않고 badgeVariants만 재사용한다.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/badge.json"
+      ],
+      "files": [
+        {
+          "path": "components/badge-extended.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "banner",
+      "type": "registry:component",
+      "title": "Banner",
+      "description": "공지 바(variant·닫기).",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10",
+        "class-variance-authority@^0.7.1"
+      ],
+      "files": [
+        {
+          "path": "components/banner.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "circular-progress",
+      "type": "registry:component",
+      "title": "Circular Progress",
+      "description": "SVG 링 진행률.",
+      "files": [
+        {
+          "path": "components/circular-progress.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "coach-mark-tour",
+      "type": "registry:component",
+      "title": "Coach Mark Tour",
+      "description": "기존 화면 위에 덧씌우는 단계형 코치마크(제품 투어). 딤 오버레이·대상 하이라이트·설명 팝오버·단계 이동을 한 세트로 제공한다.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10",
+        "react-aria-components@^1.23.0"
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/button.json"
+      ],
+      "files": [
+        {
+          "path": "components/coach-mark-tour.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "code-block",
+      "type": "registry:component",
+      "title": "Code Block",
+      "description": "복사·라인번호 코드 블록.",
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/copy-button.json"
+      ],
+      "files": [
+        {
+          "path": "components/code-block.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "color-picker",
+      "type": "registry:component",
+      "title": "Color Picker",
+      "description": "스와치+hex 순수 색상 선택기.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/button.json",
+        "https://ui.doksam.com/r/aria/input.json",
+        "https://ui.doksam.com/r/aria/popover.json"
+      ],
+      "files": [
+        {
+          "path": "components/color-picker.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "content-feed",
+      "type": "registry:component",
+      "title": "Content Feed",
+      "description": "같은 목록을 그리드·리스트·테이블 세 표현으로 전환해 보여 주는 콘텐츠 피드.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/badge.json",
+        "https://ui.doksam.com/r/aria/table.json"
+      ],
+      "files": [
+        {
+          "path": "components/patterns/content-feed/content-feed.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "contribution-bars",
+      "type": "registry:component",
+      "title": "Contribution Bars",
+      "description": "요인별 기여도를 트랙 바와 퍼센트로 분해해 보여주는 SHAP 스타일 기여도 패널.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "files": [
+        {
+          "path": "components/contribution-bars.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "contribution-meter",
+      "type": "registry:component",
+      "title": "Contribution Meter",
+      "description": "기여도 % + Progress 게이지 + 감사코드(AuditCodeTag)를 묶은 판단 근거 표기. 방향(위험 상승/하락 요인)은 --gain/--loss로 칠한다.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/audit-code-tag.json",
+        "https://ui.doksam.com/r/aria/i18n-provider.json",
+        "https://ui.doksam.com/r/aria/progress.json"
+      ],
+      "files": [
+        {
+          "path": "components/contribution-meter.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "copy-button",
+      "type": "registry:component",
+      "title": "Copy Button",
+      "description": "navigator.clipboard로 텍스트를 복사하고 잠깐 \"복사됨\" 피드백을 보여주는 버튼.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/button.json",
+        "https://ui.doksam.com/r/aria/i18n-provider.json"
+      ],
+      "files": [
+        {
+          "path": "components/copy-button.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "date-picker",
+      "type": "registry:component",
+      "title": "Date Picker",
+      "description": "calendar+popover 단일 날짜 선택기.",
+      "dependencies": [
+        "@internationalized/date@^3.12.4",
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/button.json",
+        "https://ui.doksam.com/r/aria/calendar.json",
+        "https://ui.doksam.com/r/aria/popover.json"
+      ],
+      "files": [
+        {
+          "path": "components/date-picker.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "date-range-picker",
+      "type": "registry:component",
+      "title": "Date Range Picker",
+      "description": "2달 캘린더 from~to 범위 선택기.",
+      "dependencies": [
+        "@internationalized/date@^3.12.4",
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/button.json",
+        "https://ui.doksam.com/r/aria/calendar.json",
+        "https://ui.doksam.com/r/aria/popover.json"
+      ],
+      "files": [
+        {
+          "path": "components/date-range-picker.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "diverging-bar",
+      "type": "registry:component",
+      "title": "Diverging Bar",
+      "description": "0을 중심으로 좌우로 뻗는 발산형 막대 — 증감·편차 비교에 쓴다.",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/patterns/dataviz/diverging-bar.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "due",
+      "type": "registry:lib",
+      "title": "Due",
+      "description": "기한 카운트다운 상태 파생 유틸. 기준일 대비 잔여일을 달력 하루 단위로 세어 여유/임박/경과를 돌려준다. 임박 임계값은 인자로 받고 문구는 만들지 않는다.",
+      "files": [
+        {
+          "path": "lib/due.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "due-countdown-badge",
+      "type": "registry:component",
+      "title": "Due Countdown Badge",
+      "description": "기준일 대비 기한 잔여일을 여유/임박/경과 3단으로 표시하는 배지. 상태 파생은 lib/due.ts가 소유하고 임계값·문구는 주입받는다.",
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/badge.json",
+        "https://ui.doksam.com/r/aria/due.json",
+        "https://ui.doksam.com/r/aria/risk-grade-badge.json"
+      ],
+      "files": [
+        {
+          "path": "components/due-countdown-badge.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "finance-format-won",
+      "type": "registry:lib",
+      "title": "Finance: Format Won",
+      "description": "원화 금액을 억/조 단위로 축약하는 유틸. 1억 미만은 천단위 콤마, 반올림 경계값(9,999.6억 등)을 조 단위로 안전하게 전환한다.",
+      "files": [
+        {
+          "path": "lib/finance/format-won.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "finance-normalize-color",
+      "type": "registry:lib",
+      "title": "Finance: Normalize Color",
+      "description": "oklch() 등 CSS 색상값을 hex로 정규화하는 유틸. lightweight-charts 등 CSS를 직접 파싱하지 못하는 캔버스/서드파티 렌더러에 시맨틱 토큰 색을 넘길 때 쓴다. 테마 전환 감지용 observeColorScheme도 포함한다.",
+      "files": [
+        {
+          "path": "lib/finance/normalize-color.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "finance-rate",
+      "type": "registry:lib",
+      "title": "Finance: Rate",
+      "description": "등락률/등락액 표시 유틸. 한국식 시세 관례로 상승은 gain(빨강), 하락은 loss(파랑) 시맨틱 토큰을 사용한다. themes/*.ts에 gain/loss 토큰이 정의돼 있어야 한다.",
+      "files": [
+        {
+          "path": "lib/finance/rate.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "format-biz-no",
+      "type": "registry:lib",
+      "title": "Format Biz No",
+      "description": "사업자등록번호를 000-00-00000 형태로 포맷하는 화면 표시 전용 유틸. 저장/전송용 원본 값은 이 함수를 거치지 않는다.",
+      "files": [
+        {
+          "path": "lib/bizinfo/format-biz-no.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "glossy-button",
+      "type": "registry:component",
+      "title": "Glossy Button",
+      "description": "shadcn Button 에 그라데이션과 상단 하이라이트를 얹은 광택 변형. button.tsx 원본은 건드리지 않고 조합만 한다. 광택은 프로필의 표면(surface) 축 바깥이라 flat 프로필에서도 유지되므로, 단일 주행동 CTA 처럼 의도적으로 띄우는 자리에만 쓴다.",
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/button.json"
+      ],
+      "files": [
+        {
+          "path": "components/glossy-button.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "i18n-provider",
+      "type": "registry:component",
+      "title": "I18n Provider",
+      "description": "로케일 4종(ko·en·ja·zh·es) 메시지 사전과 로케일 선택을 담는 Context Provider. 외부 i18n 의존성 없이 동작하며 선택은 localStorage 에 남는다.",
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/theme-storage.json"
+      ],
+      "files": [
+        {
+          "path": "components/i18n-provider.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "lib/i18n/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/i18n/messages/en.json",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/i18n/messages/ja.json",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/i18n/messages/zh.json",
+          "type": "registry:lib"
+        },
+        {
+          "path": "lib/i18n/messages/es.json",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "inline-help-link",
+      "type": "registry:component",
+      "title": "Inline Help Link",
+      "description": "섹션 제목(h2) 옆에 붙는 인라인 사용법 링크. 화면 단위 ScreenHelpDialog 와 달리 섹션 하나만 가리키며, 같은 화면 도움말 다이얼로그를 특정 항목으로 열거나(onOpen) 별도 도움말 화면으로 이동한다(href).",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/button.json",
+        "https://ui.doksam.com/r/aria/tooltip.json"
+      ],
+      "files": [
+        {
+          "path": "components/inline-help-link.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "json-tree",
+      "type": "registry:component",
+      "title": "JSON Tree",
+      "description": "재귀 JSON 트리 뷰어 — 접기/펼치기, 타입별 색(chart-1~3 시맨틱 토큰), 대용량 배열은 20개씩 \"더 보기\"로 분할 렌더링한다. 관측성(observability) 패턴 코어.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "files": [
+        {
+          "path": "components/json-tree.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "kebab-menu",
+      "type": "registry:component",
+      "title": "Kebab Menu",
+      "description": "세로 점 3개(⋮) 아이콘 버튼을 누르면 액션 드롭다운이 열리는 케밥 메뉴. items 배열 하나로 메뉴를 선언하며, 아이콘 전용 트리거의 aria-label 누락을 label 필수 prop으로 강제한다.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10",
+        "class-variance-authority@^0.7.1"
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/button.json",
+        "https://ui.doksam.com/r/aria/dropdown-menu.json"
+      ],
+      "files": [
+        {
+          "path": "components/kebab-menu.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "keyword-cloud",
+      "type": "registry:component",
+      "title": "Keyword Cloud",
+      "description": "빈도를 3단계 티어의 pill 크기·강조로 표현하고 클릭 시 관련 항목을 펼치는 키워드 클라우드.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "files": [
+        {
+          "path": "components/keyword-cloud.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "list-controls",
+      "type": "registry:component",
+      "title": "List Controls",
+      "description": "목록 상단의 검색·정렬·페이지네이션 컨트롤 묶음.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/button.json",
+        "https://ui.doksam.com/r/aria/input.json",
+        "https://ui.doksam.com/r/aria/pagination.json"
+      ],
+      "files": [
+        {
+          "path": "components/patterns/list-controls/list-controls.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "live-indicator",
+      "type": "registry:component",
+      "title": "Live Indicator",
+      "description": "live/paused/stale/offline 상태를 펄스 도트와 갱신 시각으로 보여주는 실시간 상태 인디케이터.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "files": [
+        {
+          "path": "components/live-indicator.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "log-viewer",
+      "type": "registry:component",
+      "title": "Log Viewer",
+      "description": "레벨별 색+배경(info/debug/warn/error), 반복 카운트 배지, 그룹 들여쓰기를 갖춘 로그 뷰어. 관측성 패턴 코어.",
+      "files": [
+        {
+          "path": "components/log-viewer.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "mermaid-viewer",
+      "type": "registry:component",
+      "title": "Mermaid Viewer",
+      "description": "mermaid 코드를 동적 로드로 SVG 렌더링하는 다이어그램 뷰어.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10",
+        "mermaid@^11.16.0"
+      ],
+      "files": [
+        {
+          "path": "components/mermaid-viewer.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/spinner.json"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "metric-comparison-table",
+      "type": "registry:component",
+      "title": "Metric Comparison Table",
+      "description": "행 = 지표, 열 = 대상 A·대상 B·델타로 A/B 성능을 비교하는 표. 방향 색은 델타 부호가 아니라 지표별 betterWhen(higher/lower)으로 정한다.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/i18n-provider.json",
+        "https://ui.doksam.com/r/aria/table.json"
+      ],
+      "files": [
+        {
+          "path": "components/metric-comparison-table.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "multi-select",
+      "type": "registry:component",
+      "title": "Multi Select",
+      "description": "command 팝오버 다중 선택 + 칩.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/badge.json",
+        "https://ui.doksam.com/r/aria/button.json",
+        "https://ui.doksam.com/r/aria/command.json",
+        "https://ui.doksam.com/r/aria/popover.json"
+      ],
+      "files": [
+        {
+          "path": "components/multi-select.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "number-input",
+      "type": "registry:component",
+      "title": "Number Input",
+      "description": "+/- 스테퍼 숫자 입력.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/input-group.json"
+      ],
+      "files": [
+        {
+          "path": "components/number-input.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "party-identity-cell",
+      "type": "registry:component",
+      "title": "Party Identity Cell",
+      "description": "차주 식별 2줄 셀. 1행 업체명 / 2행 업종·법인구분·마스킹 사업자번호를 표시하며 사업자번호 포맷은 formatBizNo를 그대로 쓴다.",
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/format-biz-no.json"
+      ],
+      "files": [
+        {
+          "path": "components/party-identity-cell.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "password-input",
+      "type": "registry:component",
+      "title": "Password Input",
+      "description": "표시/숨김 토글 비밀번호 입력.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/input-group.json"
+      ],
+      "files": [
+        {
+          "path": "components/password-input.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "pipeline-rail",
+      "type": "registry:component",
+      "title": "Pipeline Rail",
+      "description": "원형 번호 노드 레일과 서브탭 2단으로 프로세스 단계를 탐색하는 파이프라인 스텝퍼.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "files": [
+        {
+          "path": "components/pipeline-rail.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "profile-admin",
+      "type": "registry:theme",
+      "title": "Profile: Admin",
+      "description": "내부 관리자 도구·백오피스 화면 프로필. theme=slate(무채색 뉴트럴) + font=Geist + defaultMode=light + radius=2px + density=compact + personality=crisp — <html>에 data-density=\"compact\" data-personality=\"crisp\" data-personality-surface=\"border\" data-personality-motion=\"none\" 네 속성을 지정한다(속성이 없으면 밀도·성격 토큰 층이 아예 걸리지 않는 opt-in 이다 — /profiles의 적용 코드 참고). 폰트는 자동 설치되지 않는다 — assets/fonts/geist/의 woff2를 복사하고 next/font/local로 layout.tsx에 연결해야 한다(폐쇄망 대응, next/font/google 미사용). 자세한 절차는 https://ui.doksam.com/rules 참고.",
+      "cssVars": {
+        "theme": {
+          "radius": "2px"
+        },
+        "light": {
+          "background": "oklch(0.985 0.002 240)",
+          "foreground": "oklch(0.21 0.006 240)",
+          "card": "oklch(0.995 0.001 240)",
+          "card-foreground": "oklch(0.21 0.006 240)",
+          "popover": "oklch(0.995 0.001 240)",
+          "popover-foreground": "oklch(0.21 0.006 240)",
+          "primary": "oklch(0.32 0.014 240)",
+          "primary-foreground": "oklch(0.98 0.002 240)",
+          "secondary": "oklch(0.94 0.006 240)",
+          "secondary-foreground": "oklch(0.28 0.01 240)",
+          "muted": "oklch(0.955 0.004 240)",
+          "muted-foreground": "oklch(0.5 0.012 240)",
+          "accent": "oklch(0.92 0.008 240)",
+          "accent-foreground": "oklch(0.28 0.01 240)",
+          "destructive": "oklch(0.58 0.22 27)",
+          "success": "oklch(0.55 0.15 152)",
+          "warning": "oklch(0.75 0.16 80)",
+          "gain": "oklch(0.58 0.22 27)",
+          "loss": "oklch(0.55 0.2 258)",
+          "border": "oklch(0.9 0.006 240)",
+          "input": "oklch(0.9 0.006 240)",
+          "ring": "oklch(0.32 0.014 240)",
+          "chart-1": "oklch(0.546 0.07 240)",
+          "chart-2": "oklch(0.461 0.07 24)",
+          "chart-3": "oklch(0.346 0.07 168)",
+          "chart-4": "oklch(0.508 0.07 312)",
+          "chart-5": "oklch(0.404 0.07 96)",
+          "sidebar": "oklch(0.985 0.004 240)",
+          "sidebar-foreground": "oklch(0.21 0.006 240)",
+          "sidebar-primary": "oklch(0.32 0.014 240)",
+          "sidebar-primary-foreground": "oklch(0.98 0.002 240)",
+          "sidebar-accent": "oklch(0.92 0.035 240)",
+          "sidebar-accent-foreground": "oklch(0.28 0.01 240)",
+          "sidebar-border": "oklch(0.9 0.015 240)",
+          "sidebar-ring": "oklch(0.32 0.014 240)",
+          "risk-low": "oklch(0.45 0.13 152)",
+          "risk-low-foreground": "oklch(0.98 0.01 152)",
+          "risk-moderate": "oklch(0.45 0.11 85)",
+          "risk-moderate-foreground": "oklch(0.98 0.01 85)",
+          "risk-high": "oklch(0.45 0.15 48)",
+          "risk-high-foreground": "oklch(0.98 0.01 48)",
+          "risk-severe": "oklch(0.45 0.2 27)",
+          "risk-severe-foreground": "oklch(0.98 0.01 27)",
+          "heatmap-l-0": "0.94",
+          "heatmap-l-1": "0.82",
+          "heatmap-l-2": "0.68",
+          "heatmap-l-3": "0.54",
+          "heatmap-l-4": "0.38",
+          "heatmap-text-0": "var(--foreground)",
+          "heatmap-text-1": "var(--foreground)",
+          "heatmap-text-2": "var(--foreground)",
+          "heatmap-text-3": "var(--primary-foreground)",
+          "heatmap-text-4": "var(--primary-foreground)"
+        },
+        "dark": {
+          "background": "oklch(0.19 0.005 240)",
+          "foreground": "oklch(0.95 0.003 240)",
+          "card": "oklch(0.225 0.006 240)",
+          "card-foreground": "oklch(0.95 0.003 240)",
+          "popover": "oklch(0.225 0.006 240)",
+          "popover-foreground": "oklch(0.95 0.003 240)",
+          "primary": "oklch(0.75 0.014 240)",
+          "primary-foreground": "oklch(0.16 0.006 240)",
+          "secondary": "oklch(0.28 0.008 240)",
+          "secondary-foreground": "oklch(0.95 0.003 240)",
+          "muted": "oklch(0.26 0.006 240)",
+          "muted-foreground": "oklch(0.66 0.01 240)",
+          "accent": "oklch(0.31 0.01 240)",
+          "accent-foreground": "oklch(0.95 0.003 240)",
+          "destructive": "oklch(0.7 0.19 27)",
+          "success": "oklch(0.72 0.15 152)",
+          "warning": "oklch(0.8 0.15 80)",
+          "gain": "oklch(0.7 0.19 27)",
+          "loss": "oklch(0.72 0.16 254)",
+          "border": "oklch(1 0 0 / 12%)",
+          "input": "oklch(1 0 0 / 16%)",
+          "ring": "oklch(0.75 0.014 240)",
+          "chart-1": "oklch(0.763 0.07 240)",
+          "chart-2": "oklch(0.692 0.07 24)",
+          "chart-3": "oklch(0.844 0.07 168)",
+          "chart-4": "oklch(0.731 0.07 312)",
+          "chart-5": "oklch(0.808 0.07 96)",
+          "sidebar": "oklch(0.225 0.006 240)",
+          "sidebar-foreground": "oklch(0.95 0.003 240)",
+          "sidebar-primary": "oklch(0.75 0.014 240)",
+          "sidebar-primary-foreground": "oklch(0.16 0.006 240)",
+          "sidebar-accent": "oklch(0.31 0.01 240)",
+          "sidebar-accent-foreground": "oklch(0.95 0.003 240)",
+          "sidebar-border": "oklch(1 0 0 / 12%)",
+          "sidebar-ring": "oklch(0.75 0.014 240)",
+          "risk-low": "oklch(0.74 0.15 152)",
+          "risk-low-foreground": "oklch(0.15 0.02 152)",
+          "risk-moderate": "oklch(0.74 0.12 85)",
+          "risk-moderate-foreground": "oklch(0.15 0.02 85)",
+          "risk-high": "oklch(0.74 0.15 48)",
+          "risk-high-foreground": "oklch(0.15 0.02 48)",
+          "risk-severe": "oklch(0.74 0.18 27)",
+          "risk-severe-foreground": "oklch(0.15 0.02 27)",
+          "heatmap-l-0": "0.24",
+          "heatmap-l-1": "0.32",
+          "heatmap-l-2": "0.42",
+          "heatmap-l-3": "0.62",
+          "heatmap-l-4": "0.76",
+          "heatmap-text-0": "var(--foreground)",
+          "heatmap-text-1": "var(--foreground)",
+          "heatmap-text-2": "var(--foreground)",
+          "heatmap-text-3": "var(--background)",
+          "heatmap-text-4": "var(--background)"
+        }
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "profile-console",
+      "type": "registry:theme",
+      "title": "Profile: Console",
+      "description": "모니터링·운영 콘솔류 화면 프로필. theme=ember(웜 오렌지) + font=Geist + defaultMode=dark + radius=2px + density=compact + personality=crisp — <html>에 data-density=\"compact\" data-personality=\"crisp\" data-personality-surface=\"border\" data-personality-motion=\"none\" 네 속성을 지정한다(속성이 없으면 밀도·성격 토큰 층이 아예 걸리지 않는 opt-in 이다 — /profiles의 적용 코드 참고). 폰트는 자동 설치되지 않는다 — assets/fonts/geist/의 woff2를 복사하고 next/font/local로 layout.tsx에 연결해야 한다(폐쇄망 대응, next/font/google 미사용). 자세한 절차는 https://ui.doksam.com/rules 참고.",
+      "cssVars": {
+        "theme": {
+          "radius": "2px"
+        },
+        "light": {
+          "background": "oklch(0.985 0.005 41)",
+          "foreground": "oklch(0.22 0.02 41)",
+          "card": "oklch(0.995 0.003 41)",
+          "card-foreground": "oklch(0.22 0.02 41)",
+          "popover": "oklch(0.995 0.003 41)",
+          "popover-foreground": "oklch(0.22 0.02 41)",
+          "primary": "oklch(0.64 0.19 41)",
+          "primary-foreground": "oklch(0.98 0.01 41)",
+          "secondary": "oklch(0.94 0.025 41)",
+          "secondary-foreground": "oklch(0.3 0.03 41)",
+          "muted": "oklch(0.955 0.015 41)",
+          "muted-foreground": "oklch(0.52 0.03 41)",
+          "accent": "oklch(0.92 0.04 41)",
+          "accent-foreground": "oklch(0.3 0.03 41)",
+          "destructive": "oklch(0.58 0.22 27)",
+          "success": "oklch(0.55 0.15 152)",
+          "warning": "oklch(0.75 0.16 80)",
+          "gain": "oklch(0.58 0.22 27)",
+          "loss": "oklch(0.55 0.2 258)",
+          "border": "oklch(0.9 0.018 41)",
+          "input": "oklch(0.9 0.018 41)",
+          "ring": "oklch(0.64 0.19 41)",
+          "chart-1": "oklch(0.567 0.176 41)",
+          "chart-2": "oklch(0.443 0.078 185)",
+          "chart-3": "oklch(0.376 0.178 329)",
+          "chart-4": "oklch(0.496 0.112 113)",
+          "chart-5": "oklch(0.409 0.15 257)",
+          "sidebar": "oklch(0.985 0.004 41)",
+          "sidebar-foreground": "oklch(0.22 0.02 41)",
+          "sidebar-primary": "oklch(0.64 0.19 41)",
+          "sidebar-primary-foreground": "oklch(0.98 0.01 41)",
+          "sidebar-accent": "oklch(0.92 0.035 41)",
+          "sidebar-accent-foreground": "oklch(0.3 0.03 41)",
+          "sidebar-border": "oklch(0.9 0.015 41)",
+          "sidebar-ring": "oklch(0.64 0.19 41)",
+          "risk-low": "oklch(0.45 0.13 152)",
+          "risk-low-foreground": "oklch(0.98 0.01 152)",
+          "risk-moderate": "oklch(0.45 0.11 85)",
+          "risk-moderate-foreground": "oklch(0.98 0.01 85)",
+          "risk-high": "oklch(0.45 0.15 48)",
+          "risk-high-foreground": "oklch(0.98 0.01 48)",
+          "risk-severe": "oklch(0.45 0.2 27)",
+          "risk-severe-foreground": "oklch(0.98 0.01 27)",
+          "heatmap-l-0": "0.94",
+          "heatmap-l-1": "0.82",
+          "heatmap-l-2": "0.68",
+          "heatmap-l-3": "0.54",
+          "heatmap-l-4": "0.38",
+          "heatmap-text-0": "var(--foreground)",
+          "heatmap-text-1": "var(--foreground)",
+          "heatmap-text-2": "var(--foreground)",
+          "heatmap-text-3": "var(--primary-foreground)",
+          "heatmap-text-4": "var(--primary-foreground)"
+        },
+        "dark": {
+          "background": "oklch(0.19 0.014 41)",
+          "foreground": "oklch(0.95 0.008 41)",
+          "card": "oklch(0.225 0.016 41)",
+          "card-foreground": "oklch(0.95 0.008 41)",
+          "popover": "oklch(0.225 0.016 41)",
+          "popover-foreground": "oklch(0.95 0.008 41)",
+          "primary": "oklch(0.7 0.17 41)",
+          "primary-foreground": "oklch(0.16 0.02 41)",
+          "secondary": "oklch(0.28 0.018 41)",
+          "secondary-foreground": "oklch(0.95 0.008 41)",
+          "muted": "oklch(0.26 0.015 41)",
+          "muted-foreground": "oklch(0.67 0.025 41)",
+          "accent": "oklch(0.31 0.026 41)",
+          "accent-foreground": "oklch(0.95 0.008 41)",
+          "destructive": "oklch(0.7 0.19 27)",
+          "success": "oklch(0.72 0.15 152)",
+          "warning": "oklch(0.8 0.15 80)",
+          "gain": "oklch(0.7 0.19 27)",
+          "loss": "oklch(0.72 0.16 254)",
+          "border": "oklch(1 0 0 / 12%)",
+          "input": "oklch(1 0 0 / 16%)",
+          "ring": "oklch(0.7 0.17 41)",
+          "chart-1": "oklch(0.779 0.134 41)",
+          "chart-2": "oklch(0.67 0.118 185)",
+          "chart-3": "oklch(0.867 0.118 329)",
+          "chart-4": "oklch(0.718 0.16 113)",
+          "chart-5": "oklch(0.809 0.096 257)",
+          "sidebar": "oklch(0.225 0.016 41)",
+          "sidebar-foreground": "oklch(0.95 0.008 41)",
+          "sidebar-primary": "oklch(0.7 0.17 41)",
+          "sidebar-primary-foreground": "oklch(0.16 0.02 41)",
+          "sidebar-accent": "oklch(0.31 0.026 41)",
+          "sidebar-accent-foreground": "oklch(0.95 0.008 41)",
+          "sidebar-border": "oklch(1 0 0 / 12%)",
+          "sidebar-ring": "oklch(0.7 0.17 41)",
+          "risk-low": "oklch(0.74 0.15 152)",
+          "risk-low-foreground": "oklch(0.15 0.02 152)",
+          "risk-moderate": "oklch(0.74 0.12 85)",
+          "risk-moderate-foreground": "oklch(0.15 0.02 85)",
+          "risk-high": "oklch(0.74 0.15 48)",
+          "risk-high-foreground": "oklch(0.15 0.02 48)",
+          "risk-severe": "oklch(0.74 0.18 27)",
+          "risk-severe-foreground": "oklch(0.15 0.02 27)",
+          "heatmap-l-0": "0.24",
+          "heatmap-l-1": "0.32",
+          "heatmap-l-2": "0.42",
+          "heatmap-l-3": "0.62",
+          "heatmap-l-4": "0.76",
+          "heatmap-text-0": "var(--foreground)",
+          "heatmap-text-1": "var(--foreground)",
+          "heatmap-text-2": "var(--foreground)",
+          "heatmap-text-3": "var(--background)",
+          "heatmap-text-4": "var(--background)"
+        }
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "profile-finance",
+      "type": "registry:theme",
+      "title": "Profile: Finance",
+      "description": "여신·리스크 모니터링 등 금융기관 업무 화면 프로필. theme=ivory(아이보리 종이톤 + 네이비 잉크 + 골드 포인트) + font=Noto Sans KR + defaultMode=light + radius=2px + density=compact + personality=crisp — <html>에 data-density=\"compact\" data-personality=\"crisp\" data-personality-surface=\"border\" data-personality-motion=\"none\" 네 속성을 지정한다(속성이 없으면 밀도·성격 토큰 층이 아예 걸리지 않는 opt-in 이다 — /profiles의 적용 코드 참고). 폰트는 자동 설치되지 않는다 — assets/fonts/noto-sans-kr/의 woff2를 복사하고 next/font/local로 layout.tsx에 연결해야 한다(폐쇄망 대응, next/font/google 미사용). 자세한 절차는 https://ui.doksam.com/rules 참고.",
+      "cssVars": {
+        "theme": {
+          "radius": "2px"
+        },
+        "light": {
+          "background": "oklch(0.973 0.005 95)",
+          "foreground": "oklch(0.27 0.052 267)",
+          "card": "oklch(1 0 0)",
+          "card-foreground": "oklch(0.27 0.052 267)",
+          "popover": "oklch(1 0 0)",
+          "popover-foreground": "oklch(0.27 0.052 267)",
+          "primary": "oklch(0.27 0.052 267)",
+          "primary-foreground": "oklch(1 0 0)",
+          "secondary": "oklch(0.929 0.002 101)",
+          "secondary-foreground": "oklch(0.27 0.052 267)",
+          "muted": "oklch(0.932 0.013 91)",
+          "muted-foreground": "oklch(0.503 0.024 82)",
+          "accent": "oklch(0.94 0.033 86)",
+          "accent-foreground": "oklch(0.27 0.052 267)",
+          "destructive": "oklch(0.496 0.141 28)",
+          "success": "oklch(0.485 0.081 160)",
+          "warning": "oklch(0.54 0.114 72)",
+          "gain": "oklch(0.496 0.141 28)",
+          "loss": "oklch(0.48 0.13 258)",
+          "border": "oklch(0.883 0.023 90)",
+          "input": "oklch(0.883 0.023 90)",
+          "ring": "oklch(0.637 0.111 86)",
+          "chart-1": "oklch(0.55 0.07 267)",
+          "chart-2": "oklch(0.458 0.07 51)",
+          "chart-3": "oklch(0.347 0.062 195)",
+          "chart-4": "oklch(0.509 0.07 339)",
+          "chart-5": "oklch(0.4 0.07 123)",
+          "sidebar": "oklch(0.985 0.004 267)",
+          "sidebar-foreground": "oklch(0.27 0.052 267)",
+          "sidebar-primary": "oklch(0.27 0.052 267)",
+          "sidebar-primary-foreground": "oklch(1 0 0)",
+          "sidebar-accent": "oklch(0.92 0.035 267)",
+          "sidebar-accent-foreground": "oklch(0.27 0.052 267)",
+          "sidebar-border": "oklch(0.9 0.015 267)",
+          "sidebar-ring": "oklch(0.27 0.052 267)",
+          "risk-low": "oklch(0.45 0.13 152)",
+          "risk-low-foreground": "oklch(0.98 0.01 152)",
+          "risk-moderate": "oklch(0.45 0.11 85)",
+          "risk-moderate-foreground": "oklch(0.98 0.01 85)",
+          "risk-high": "oklch(0.45 0.15 48)",
+          "risk-high-foreground": "oklch(0.98 0.01 48)",
+          "risk-severe": "oklch(0.45 0.2 27)",
+          "risk-severe-foreground": "oklch(0.98 0.01 27)",
+          "heatmap-l-0": "0.94",
+          "heatmap-l-1": "0.82",
+          "heatmap-l-2": "0.68",
+          "heatmap-l-3": "0.54",
+          "heatmap-l-4": "0.38",
+          "heatmap-text-0": "var(--foreground)",
+          "heatmap-text-1": "var(--foreground)",
+          "heatmap-text-2": "var(--foreground)",
+          "heatmap-text-3": "var(--primary-foreground)",
+          "heatmap-text-4": "var(--primary-foreground)"
+        },
+        "dark": {
+          "background": "oklch(0.195 0.033 270)",
+          "foreground": "oklch(0.939 0.009 100)",
+          "card": "oklch(0.236 0.044 269)",
+          "card-foreground": "oklch(0.939 0.009 100)",
+          "popover": "oklch(0.236 0.044 269)",
+          "popover-foreground": "oklch(0.939 0.009 100)",
+          "primary": "oklch(0.92 0.024 273)",
+          "primary-foreground": "oklch(0.195 0.033 270)",
+          "secondary": "oklch(0.283 0.031 271)",
+          "secondary-foreground": "oklch(0.939 0.009 100)",
+          "muted": "oklch(0.27 0.044 271)",
+          "muted-foreground": "oklch(0.709 0.025 91)",
+          "accent": "oklch(0.3 0.039 86)",
+          "accent-foreground": "oklch(0.939 0.009 100)",
+          "destructive": "oklch(0.679 0.133 28)",
+          "success": "oklch(0.689 0.098 161)",
+          "warning": "oklch(0.731 0.129 73)",
+          "gain": "oklch(0.679 0.133 28)",
+          "loss": "oklch(0.72 0.11 258)",
+          "border": "oklch(0.328 0.053 271)",
+          "input": "oklch(0.328 0.053 271)",
+          "ring": "oklch(0.77 0.112 86)",
+          "chart-1": "oklch(0.767 0.07 267)",
+          "chart-2": "oklch(0.69 0.07 51)",
+          "chart-3": "oklch(0.845 0.07 195)",
+          "chart-4": "oklch(0.733 0.07 339)",
+          "chart-5": "oklch(0.804 0.07 123)",
+          "sidebar": "oklch(0.236 0.044 269)",
+          "sidebar-foreground": "oklch(0.939 0.009 100)",
+          "sidebar-primary": "oklch(0.92 0.024 273)",
+          "sidebar-primary-foreground": "oklch(0.195 0.033 270)",
+          "sidebar-accent": "oklch(0.3 0.039 86)",
+          "sidebar-accent-foreground": "oklch(0.939 0.009 100)",
+          "sidebar-border": "oklch(0.328 0.053 271)",
+          "sidebar-ring": "oklch(0.92 0.024 273)",
+          "risk-low": "oklch(0.74 0.15 152)",
+          "risk-low-foreground": "oklch(0.15 0.02 152)",
+          "risk-moderate": "oklch(0.74 0.12 85)",
+          "risk-moderate-foreground": "oklch(0.15 0.02 85)",
+          "risk-high": "oklch(0.74 0.15 48)",
+          "risk-high-foreground": "oklch(0.15 0.02 48)",
+          "risk-severe": "oklch(0.74 0.18 27)",
+          "risk-severe-foreground": "oklch(0.15 0.02 27)",
+          "heatmap-l-0": "0.24",
+          "heatmap-l-1": "0.32",
+          "heatmap-l-2": "0.42",
+          "heatmap-l-3": "0.62",
+          "heatmap-l-4": "0.76",
+          "heatmap-text-0": "var(--foreground)",
+          "heatmap-text-1": "var(--foreground)",
+          "heatmap-text-2": "var(--foreground)",
+          "heatmap-text-3": "var(--background)",
+          "heatmap-text-4": "var(--background)"
+        }
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "profile-data",
+      "type": "registry:theme",
+      "title": "Profile: Data",
+      "description": "데이터 대시보드·시세/뉴스류 화면 프로필. theme=violet(대비 뚜렷한 퍼플) + font=Space Grotesk + defaultMode=dark + radius=6px + density=compact + personality=crisp — <html>에 data-density=\"compact\" data-personality=\"crisp\" data-personality-surface=\"border\" data-personality-motion=\"none\" 네 속성을 지정한다(속성이 없으면 밀도·성격 토큰 층이 아예 걸리지 않는 opt-in 이다 — /profiles의 적용 코드 참고). 폰트는 자동 설치되지 않는다 — assets/fonts/space-grotesk/의 woff2를 복사하고 next/font/local로 layout.tsx에 연결해야 한다(폐쇄망 대응, 라틴 전용이라 한글은 Noto Sans KR 로 폴백 — assets/fonts/noto-sans-kr/ 도 함께 필요). 자세한 절차는 https://ui.doksam.com/rules 참고.",
+      "cssVars": {
+        "theme": {
+          "radius": "6px"
+        },
+        "light": {
+          "background": "oklch(0.985 0.004 293)",
+          "foreground": "oklch(0.21 0.02 293)",
+          "card": "oklch(0.995 0.002 293)",
+          "card-foreground": "oklch(0.21 0.02 293)",
+          "popover": "oklch(0.995 0.002 293)",
+          "popover-foreground": "oklch(0.21 0.02 293)",
+          "primary": "oklch(0.51 0.23 293)",
+          "primary-foreground": "oklch(0.98 0.01 293)",
+          "secondary": "oklch(0.94 0.02 293)",
+          "secondary-foreground": "oklch(0.28 0.03 293)",
+          "muted": "oklch(0.955 0.012 293)",
+          "muted-foreground": "oklch(0.5 0.03 293)",
+          "accent": "oklch(0.92 0.035 293)",
+          "accent-foreground": "oklch(0.28 0.03 293)",
+          "destructive": "oklch(0.58 0.22 27)",
+          "success": "oklch(0.55 0.15 152)",
+          "warning": "oklch(0.75 0.16 80)",
+          "gain": "oklch(0.58 0.22 27)",
+          "loss": "oklch(0.55 0.2 258)",
+          "border": "oklch(0.9 0.015 293)",
+          "input": "oklch(0.9 0.015 293)",
+          "ring": "oklch(0.51 0.23 293)",
+          "chart-1": "oklch(0.568 0.19 293)",
+          "chart-2": "oklch(0.456 0.098 77)",
+          "chart-3": "oklch(0.35 0.066 221)",
+          "chart-4": "oklch(0.525 0.19 5)",
+          "chart-5": "oklch(0.392 0.114 149)",
+          "sidebar": "oklch(0.985 0.004 293)",
+          "sidebar-foreground": "oklch(0.21 0.02 293)",
+          "sidebar-primary": "oklch(0.51 0.23 293)",
+          "sidebar-primary-foreground": "oklch(0.98 0.01 293)",
+          "sidebar-accent": "oklch(0.92 0.035 293)",
+          "sidebar-accent-foreground": "oklch(0.28 0.03 293)",
+          "sidebar-border": "oklch(0.9 0.015 293)",
+          "sidebar-ring": "oklch(0.51 0.23 293)",
+          "risk-low": "oklch(0.45 0.13 152)",
+          "risk-low-foreground": "oklch(0.98 0.01 152)",
+          "risk-moderate": "oklch(0.45 0.11 85)",
+          "risk-moderate-foreground": "oklch(0.98 0.01 85)",
+          "risk-high": "oklch(0.45 0.15 48)",
+          "risk-high-foreground": "oklch(0.98 0.01 48)",
+          "risk-severe": "oklch(0.45 0.2 27)",
+          "risk-severe-foreground": "oklch(0.98 0.01 27)",
+          "heatmap-l-0": "0.94",
+          "heatmap-l-1": "0.82",
+          "heatmap-l-2": "0.68",
+          "heatmap-l-3": "0.54",
+          "heatmap-l-4": "0.38",
+          "heatmap-text-0": "var(--foreground)",
+          "heatmap-text-1": "var(--foreground)",
+          "heatmap-text-2": "var(--foreground)",
+          "heatmap-text-3": "var(--primary-foreground)",
+          "heatmap-text-4": "var(--primary-foreground)"
+        },
+        "dark": {
+          "background": "oklch(0.19 0.02 293)",
+          "foreground": "oklch(0.95 0.008 293)",
+          "card": "oklch(0.225 0.022 293)",
+          "card-foreground": "oklch(0.95 0.008 293)",
+          "popover": "oklch(0.225 0.022 293)",
+          "popover-foreground": "oklch(0.95 0.008 293)",
+          "primary": "oklch(0.68 0.19 293)",
+          "primary-foreground": "oklch(0.15 0.02 293)",
+          "secondary": "oklch(0.28 0.022 293)",
+          "secondary-foreground": "oklch(0.95 0.008 293)",
+          "muted": "oklch(0.26 0.02 293)",
+          "muted-foreground": "oklch(0.66 0.028 293)",
+          "accent": "oklch(0.31 0.032 293)",
+          "accent-foreground": "oklch(0.95 0.008 293)",
+          "destructive": "oklch(0.7 0.19 27)",
+          "success": "oklch(0.72 0.15 152)",
+          "warning": "oklch(0.8 0.15 80)",
+          "gain": "oklch(0.7 0.19 27)",
+          "loss": "oklch(0.72 0.16 254)",
+          "border": "oklch(1 0 0 / 12%)",
+          "input": "oklch(1 0 0 / 16%)",
+          "ring": "oklch(0.68 0.19 293)",
+          "chart-1": "oklch(0.776 0.126 293)",
+          "chart-2": "oklch(0.69 0.144 77)",
+          "chart-3": "oklch(0.844 0.112 221)",
+          "chart-4": "oklch(0.745 0.162 5)",
+          "chart-5": "oklch(0.788 0.19 149)",
+          "sidebar": "oklch(0.225 0.022 293)",
+          "sidebar-foreground": "oklch(0.95 0.008 293)",
+          "sidebar-primary": "oklch(0.68 0.19 293)",
+          "sidebar-primary-foreground": "oklch(0.15 0.02 293)",
+          "sidebar-accent": "oklch(0.31 0.032 293)",
+          "sidebar-accent-foreground": "oklch(0.95 0.008 293)",
+          "sidebar-border": "oklch(1 0 0 / 12%)",
+          "sidebar-ring": "oklch(0.68 0.19 293)",
+          "risk-low": "oklch(0.74 0.15 152)",
+          "risk-low-foreground": "oklch(0.15 0.02 152)",
+          "risk-moderate": "oklch(0.74 0.12 85)",
+          "risk-moderate-foreground": "oklch(0.15 0.02 85)",
+          "risk-high": "oklch(0.74 0.15 48)",
+          "risk-high-foreground": "oklch(0.15 0.02 48)",
+          "risk-severe": "oklch(0.74 0.18 27)",
+          "risk-severe-foreground": "oklch(0.15 0.02 27)",
+          "heatmap-l-0": "0.24",
+          "heatmap-l-1": "0.32",
+          "heatmap-l-2": "0.42",
+          "heatmap-l-3": "0.62",
+          "heatmap-l-4": "0.76",
+          "heatmap-text-0": "var(--foreground)",
+          "heatmap-text-1": "var(--foreground)",
+          "heatmap-text-2": "var(--foreground)",
+          "heatmap-text-3": "var(--background)",
+          "heatmap-text-4": "var(--background)"
+        }
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "profile-docs",
+      "type": "registry:theme",
+      "title": "Profile: Docs",
+      "description": "문서·위키·블로그류 화면 프로필. theme=forest(차분한 그린) + font=IBM Plex Sans KR + defaultMode=light + radius=12px + density=spacious + personality=statement — <html>에 data-density=\"spacious\" data-personality=\"statement\" data-personality-surface=\"flat\" data-personality-motion=\"subtle\" 네 속성을 지정한다(속성이 없으면 밀도·성격 토큰 층이 아예 걸리지 않는 opt-in 이다 — /profiles의 적용 코드 참고). 폰트는 자동 설치되지 않는다 — assets/fonts/ibm-plex-kr/의 woff2를 복사하고 next/font/local로 layout.tsx에 연결해야 한다(폐쇄망 대응). 자세한 절차는 https://ui.doksam.com/rules 참고.",
+      "cssVars": {
+        "theme": {
+          "radius": "12px"
+        },
+        "light": {
+          "background": "oklch(0.985 0.004 152)",
+          "foreground": "oklch(0.21 0.02 152)",
+          "card": "oklch(0.995 0.002 152)",
+          "card-foreground": "oklch(0.21 0.02 152)",
+          "popover": "oklch(0.995 0.002 152)",
+          "popover-foreground": "oklch(0.21 0.02 152)",
+          "primary": "oklch(0.52 0.13 152)",
+          "primary-foreground": "oklch(0.98 0.01 152)",
+          "secondary": "oklch(0.94 0.02 152)",
+          "secondary-foreground": "oklch(0.28 0.03 152)",
+          "muted": "oklch(0.955 0.012 152)",
+          "muted-foreground": "oklch(0.5 0.03 152)",
+          "accent": "oklch(0.92 0.035 152)",
+          "accent-foreground": "oklch(0.28 0.03 152)",
+          "destructive": "oklch(0.58 0.22 27)",
+          "success": "oklch(0.55 0.15 152)",
+          "warning": "oklch(0.75 0.16 80)",
+          "gain": "oklch(0.58 0.22 27)",
+          "loss": "oklch(0.55 0.2 258)",
+          "border": "oklch(0.9 0.015 152)",
+          "input": "oklch(0.9 0.015 152)",
+          "ring": "oklch(0.52 0.13 152)",
+          "chart-1": "oklch(0.534 0.13 152)",
+          "chart-2": "oklch(0.465 0.13 296)",
+          "chart-3": "oklch(0.357 0.078 80)",
+          "chart-4": "oklch(0.493 0.094 224)",
+          "chart-5": "oklch(0.422 0.13 8)",
+          "sidebar": "oklch(0.985 0.004 152)",
+          "sidebar-foreground": "oklch(0.21 0.02 152)",
+          "sidebar-primary": "oklch(0.52 0.13 152)",
+          "sidebar-primary-foreground": "oklch(0.98 0.01 152)",
+          "sidebar-accent": "oklch(0.92 0.035 152)",
+          "sidebar-accent-foreground": "oklch(0.28 0.03 152)",
+          "sidebar-border": "oklch(0.9 0.015 152)",
+          "sidebar-ring": "oklch(0.52 0.13 152)",
+          "risk-low": "oklch(0.45 0.13 152)",
+          "risk-low-foreground": "oklch(0.98 0.01 152)",
+          "risk-moderate": "oklch(0.45 0.11 85)",
+          "risk-moderate-foreground": "oklch(0.98 0.01 85)",
+          "risk-high": "oklch(0.45 0.15 48)",
+          "risk-high-foreground": "oklch(0.98 0.01 48)",
+          "risk-severe": "oklch(0.45 0.2 27)",
+          "risk-severe-foreground": "oklch(0.98 0.01 27)",
+          "heatmap-l-0": "0.94",
+          "heatmap-l-1": "0.82",
+          "heatmap-l-2": "0.68",
+          "heatmap-l-3": "0.54",
+          "heatmap-l-4": "0.38",
+          "heatmap-text-0": "var(--foreground)",
+          "heatmap-text-1": "var(--foreground)",
+          "heatmap-text-2": "var(--foreground)",
+          "heatmap-text-3": "var(--primary-foreground)",
+          "heatmap-text-4": "var(--primary-foreground)"
+        },
+        "dark": {
+          "background": "oklch(0.19 0.016 152)",
+          "foreground": "oklch(0.95 0.008 152)",
+          "card": "oklch(0.225 0.018 152)",
+          "card-foreground": "oklch(0.95 0.008 152)",
+          "popover": "oklch(0.225 0.018 152)",
+          "popover-foreground": "oklch(0.95 0.008 152)",
+          "primary": "oklch(0.68 0.16 152)",
+          "primary-foreground": "oklch(0.15 0.02 152)",
+          "secondary": "oklch(0.28 0.02 152)",
+          "secondary-foreground": "oklch(0.95 0.008 152)",
+          "muted": "oklch(0.26 0.016 152)",
+          "muted-foreground": "oklch(0.66 0.025 152)",
+          "accent": "oklch(0.31 0.028 152)",
+          "accent-foreground": "oklch(0.95 0.008 152)",
+          "destructive": "oklch(0.7 0.19 27)",
+          "success": "oklch(0.72 0.15 152)",
+          "warning": "oklch(0.8 0.15 80)",
+          "gain": "oklch(0.7 0.19 27)",
+          "loss": "oklch(0.72 0.16 254)",
+          "border": "oklch(1 0 0 / 12%)",
+          "input": "oklch(1 0 0 / 16%)",
+          "ring": "oklch(0.68 0.16 152)",
+          "chart-1": "oklch(0.751 0.13 152)",
+          "chart-2": "oklch(0.696 0.13 296)",
+          "chart-3": "oklch(0.857 0.13 80)",
+          "chart-4": "oklch(0.715 0.13 224)",
+          "chart-5": "oklch(0.822 0.102 8)",
+          "sidebar": "oklch(0.225 0.018 152)",
+          "sidebar-foreground": "oklch(0.95 0.008 152)",
+          "sidebar-primary": "oklch(0.68 0.16 152)",
+          "sidebar-primary-foreground": "oklch(0.15 0.02 152)",
+          "sidebar-accent": "oklch(0.31 0.028 152)",
+          "sidebar-accent-foreground": "oklch(0.95 0.008 152)",
+          "sidebar-border": "oklch(1 0 0 / 12%)",
+          "sidebar-ring": "oklch(0.68 0.16 152)",
+          "risk-low": "oklch(0.74 0.15 152)",
+          "risk-low-foreground": "oklch(0.15 0.02 152)",
+          "risk-moderate": "oklch(0.74 0.12 85)",
+          "risk-moderate-foreground": "oklch(0.15 0.02 85)",
+          "risk-high": "oklch(0.74 0.15 48)",
+          "risk-high-foreground": "oklch(0.15 0.02 48)",
+          "risk-severe": "oklch(0.74 0.18 27)",
+          "risk-severe-foreground": "oklch(0.15 0.02 27)",
+          "heatmap-l-0": "0.24",
+          "heatmap-l-1": "0.32",
+          "heatmap-l-2": "0.42",
+          "heatmap-l-3": "0.62",
+          "heatmap-l-4": "0.76",
+          "heatmap-text-0": "var(--foreground)",
+          "heatmap-text-1": "var(--foreground)",
+          "heatmap-text-2": "var(--foreground)",
+          "heatmap-text-3": "var(--background)",
+          "heatmap-text-4": "var(--background)"
+        }
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "profile-scope",
+      "type": "registry:lib",
+      "title": "Profile Scope",
+      "description": "브랜드 프로필·성격 프리셋·모서리·타입 대비 네 축을 한 곳에서 해소해 레이아웃이 걸 data-* 속성과 클래스로 만들어 주는 헬퍼. 템플릿 레이아웃이 프로필을 스코프할 때 쓴다.",
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/theme-storage.json"
+      ],
+      "files": [
+        {
+          "path": "components/profile-scope.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "profiles/index.ts",
+          "type": "registry:file",
+          "target": "profiles/index.ts"
+        },
+        {
+          "path": "personalities/index.ts",
+          "type": "registry:file",
+          "target": "personalities/index.ts"
+        },
+        {
+          "path": "corners/index.ts",
+          "type": "registry:file",
+          "target": "corners/index.ts"
+        },
+        {
+          "path": "type-contrast/index.ts",
+          "type": "registry:file",
+          "target": "type-contrast/index.ts"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "profile-service",
+      "type": "registry:theme",
+      "title": "Profile: Service",
+      "description": "대외 서비스·고객 대면 화면 프로필. theme=ocean(신뢰감 있는 블루) + font=Noto Sans KR + defaultMode=light + radius=12px + density=comfortable + personality=elevated — <html>에 data-density=\"comfortable\" data-personality=\"elevated\" data-personality-surface=\"shadow\" data-personality-motion=\"expressive\" 네 속성을 지정한다(속성이 없으면 밀도·성격 토큰 층이 아예 걸리지 않는 opt-in 이다 — /profiles의 적용 코드 참고). 폰트는 자동 설치되지 않는다 — assets/fonts/noto-sans-kr/의 woff2를 복사하고 next/font/local로 layout.tsx에 연결해야 한다(폐쇄망 대응). 자세한 절차는 https://ui.doksam.com/rules 참고.",
+      "cssVars": {
+        "theme": {
+          "radius": "12px"
+        },
+        "light": {
+          "background": "oklch(1 0 0)",
+          "foreground": "oklch(0.21 0.02 262)",
+          "card": "oklch(0.998 0.003 262)",
+          "card-foreground": "oklch(0.21 0.02 262)",
+          "popover": "oklch(0.998 0.003 262)",
+          "popover-foreground": "oklch(0.21 0.02 262)",
+          "primary": "oklch(0.53 0.21 262)",
+          "primary-foreground": "oklch(0.98 0.01 262)",
+          "secondary": "oklch(0.9 0.03 262)",
+          "secondary-foreground": "oklch(0.28 0.03 262)",
+          "muted": "oklch(0.93 0.02 262)",
+          "muted-foreground": "oklch(0.5 0.03 262)",
+          "accent": "oklch(0.87 0.055 262)",
+          "accent-foreground": "oklch(0.28 0.03 262)",
+          "destructive": "oklch(0.58 0.22 27)",
+          "success": "oklch(0.55 0.15 152)",
+          "warning": "oklch(0.75 0.16 80)",
+          "gain": "oklch(0.58 0.22 27)",
+          "loss": "oklch(0.55 0.2 258)",
+          "border": "oklch(0.84 0.032 262)",
+          "input": "oklch(0.84 0.032 262)",
+          "ring": "oklch(0.53 0.21 262)",
+          "chart-1": "oklch(0.556 0.19 262)",
+          "chart-2": "oklch(0.466 0.134 46)",
+          "chart-3": "oklch(0.347 0.062 190)",
+          "chart-4": "oklch(0.525 0.19 334)",
+          "chart-5": "oklch(0.4 0.096 118)",
+          "sidebar": "oklch(0.985 0.004 262)",
+          "sidebar-foreground": "oklch(0.21 0.02 262)",
+          "sidebar-primary": "oklch(0.53 0.21 262)",
+          "sidebar-primary-foreground": "oklch(0.98 0.01 262)",
+          "sidebar-accent": "oklch(0.92 0.035 262)",
+          "sidebar-accent-foreground": "oklch(0.28 0.03 262)",
+          "sidebar-border": "oklch(0.9 0.015 262)",
+          "sidebar-ring": "oklch(0.53 0.21 262)",
+          "risk-low": "oklch(0.45 0.13 152)",
+          "risk-low-foreground": "oklch(0.98 0.01 152)",
+          "risk-moderate": "oklch(0.45 0.11 85)",
+          "risk-moderate-foreground": "oklch(0.98 0.01 85)",
+          "risk-high": "oklch(0.45 0.15 48)",
+          "risk-high-foreground": "oklch(0.98 0.01 48)",
+          "risk-severe": "oklch(0.45 0.2 27)",
+          "risk-severe-foreground": "oklch(0.98 0.01 27)",
+          "heatmap-l-0": "0.94",
+          "heatmap-l-1": "0.82",
+          "heatmap-l-2": "0.68",
+          "heatmap-l-3": "0.54",
+          "heatmap-l-4": "0.38",
+          "heatmap-text-0": "var(--foreground)",
+          "heatmap-text-1": "var(--foreground)",
+          "heatmap-text-2": "var(--foreground)",
+          "heatmap-text-3": "var(--primary-foreground)",
+          "heatmap-text-4": "var(--primary-foreground)"
+        },
+        "dark": {
+          "background": "oklch(0.19 0.018 262)",
+          "foreground": "oklch(0.95 0.008 262)",
+          "card": "oklch(0.225 0.02 262)",
+          "card-foreground": "oklch(0.95 0.008 262)",
+          "popover": "oklch(0.225 0.02 262)",
+          "popover-foreground": "oklch(0.95 0.008 262)",
+          "primary": "oklch(0.68 0.18 262)",
+          "primary-foreground": "oklch(0.15 0.02 262)",
+          "secondary": "oklch(0.28 0.02 262)",
+          "secondary-foreground": "oklch(0.95 0.008 262)",
+          "muted": "oklch(0.26 0.018 262)",
+          "muted-foreground": "oklch(0.66 0.025 262)",
+          "accent": "oklch(0.31 0.03 262)",
+          "accent-foreground": "oklch(0.95 0.008 262)",
+          "destructive": "oklch(0.7 0.19 27)",
+          "success": "oklch(0.72 0.15 152)",
+          "warning": "oklch(0.8 0.15 80)",
+          "gain": "oklch(0.7 0.19 27)",
+          "loss": "oklch(0.72 0.16 254)",
+          "border": "oklch(1 0 0 / 12%)",
+          "input": "oklch(1 0 0 / 16%)",
+          "ring": "oklch(0.68 0.18 262)",
+          "chart-1": "oklch(0.767 0.118 262)",
+          "chart-2": "oklch(0.703 0.19 46)",
+          "chart-3": "oklch(0.836 0.144 190)",
+          "chart-4": "oklch(0.748 0.19 334)",
+          "chart-5": "oklch(0.799 0.186 118)",
+          "sidebar": "oklch(0.225 0.02 262)",
+          "sidebar-foreground": "oklch(0.95 0.008 262)",
+          "sidebar-primary": "oklch(0.68 0.18 262)",
+          "sidebar-primary-foreground": "oklch(0.15 0.02 262)",
+          "sidebar-accent": "oklch(0.31 0.03 262)",
+          "sidebar-accent-foreground": "oklch(0.95 0.008 262)",
+          "sidebar-border": "oklch(1 0 0 / 12%)",
+          "sidebar-ring": "oklch(0.68 0.18 262)",
+          "risk-low": "oklch(0.74 0.15 152)",
+          "risk-low-foreground": "oklch(0.15 0.02 152)",
+          "risk-moderate": "oklch(0.74 0.12 85)",
+          "risk-moderate-foreground": "oklch(0.15 0.02 85)",
+          "risk-high": "oklch(0.74 0.15 48)",
+          "risk-high-foreground": "oklch(0.15 0.02 48)",
+          "risk-severe": "oklch(0.74 0.18 27)",
+          "risk-severe-foreground": "oklch(0.15 0.02 27)",
+          "heatmap-l-0": "0.24",
+          "heatmap-l-1": "0.32",
+          "heatmap-l-2": "0.42",
+          "heatmap-l-3": "0.62",
+          "heatmap-l-4": "0.76",
+          "heatmap-text-0": "var(--foreground)",
+          "heatmap-text-1": "var(--foreground)",
+          "heatmap-text-2": "var(--foreground)",
+          "heatmap-text-3": "var(--background)",
+          "heatmap-text-4": "var(--background)"
+        }
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "rating",
+      "type": "registry:component",
+      "title": "Rating",
+      "description": "별점(hover·반개·readonly).",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "files": [
+        {
+          "path": "components/rating.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "region-map",
+      "type": "registry:component",
+      "title": "Region Map",
+      "description": "한국 시/도 분포 지도 — 지리 지도(hover 3D 돌출·리치 툴팁) ↔ 타일 카토그램 토글. 색은 primary 토큰에서 파생되어 테마 프리셋에 자동 대응한다.",
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/button.json"
+      ],
+      "files": [
+        {
+          "path": "components/patterns/dataviz/region-map/region-map.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/patterns/dataviz/region-map/cartogram.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/patterns/dataviz/region-map/shared.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/patterns/dataviz/region-map/korea-map-paths.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "components/patterns/dataviz/region-map/index.ts",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "request-inspector",
+      "type": "registry:component",
+      "title": "Request Inspector",
+      "description": "요청 목록 + 클릭 시 Accordion으로 펼치는 Headers/Query/Payload/Response 상세 인스펙터. 4xx/5xx 상태는 색으로 강조하고 cURL 명령을 바로 복사할 수 있다. 관측성 패턴 코어.",
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/accordion.json",
+        "https://ui.doksam.com/r/aria/badge.json",
+        "https://ui.doksam.com/r/aria/copy-button.json"
+      ],
+      "files": [
+        {
+          "path": "components/request-inspector.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "return-curve",
+      "type": "registry:component",
+      "title": "Return Curve",
+      "description": "누적 수익률 곡선 — 0선을 기준으로 이익/손실 구간을 나눠 칠하는 영역 차트.",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/patterns/dataviz/return-curve.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "evidence-decision-panel",
+      "type": "registry:component",
+      "title": "Evidence Decision Panel",
+      "description": "근거의 출처·검증 상태와 연결된 조치 후보를 함께 보여주고, 사람의 선택만 상위 흐름으로 전달하는 의사결정 패널.",
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/badge.json",
+        "https://ui.doksam.com/r/aria/card.json",
+        "https://ui.doksam.com/r/aria/radio-group.json"
+      ],
+      "files": [
+        {
+          "path": "components/evidence-decision-panel.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "ranked-alternatives-list",
+      "type": "registry:component",
+      "title": "Ranked Alternatives List",
+      "description": "모형이 계산한 순위·동점·순위없음 상태를 보이는 대안 목록. 채택해도 나머지 대안이 사라지지 않고 채택 이력이 누적된다.",
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/badge.json",
+        "https://ui.doksam.com/r/aria/button.json",
+        "https://ui.doksam.com/r/aria/card.json",
+        "https://ui.doksam.com/r/aria/risk-grade-badge.json"
+      ],
+      "files": [
+        {
+          "path": "components/ranked-alternatives-list.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "risk-core-map",
+      "type": "registry:component",
+      "title": "Risk Core Map",
+      "description": "위험등급(tier)을 중심→외곽 동심원 밴드로 배치하고 노드 크기·글로우로 익스포저와 위험을 표현하는 리스크 코어 네트워크 맵.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "files": [
+        {
+          "path": "components/risk-core-map.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "risk-grade-badge",
+      "type": "registry:component",
+      "title": "Risk Grade Badge",
+      "description": "순서 있는 위험 심각도 4단을 --risk-* 토큰으로만 칠하는 등급 배지. 등급 문구와 Tier 번호 표기를 분리하고, 색은 소비 프로젝트에 유틸리티 매핑이 없어도 되도록 var(--risk-*) 인라인 스타일로 넣는다.",
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/badge.json",
+        "https://ui.doksam.com/r/aria/risk-tokens.json"
+      ],
+      "files": [
+        {
+          "path": "components/risk-grade-badge.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "risk-table",
+      "type": "registry:component",
+      "title": "Risk Table",
+      "description": "심각도에 따라 행 배경 tint 와 좌측 accent bar 가 붙는 업무 테이블. 금액·줄바꿈·행 액션 셀 규약을 고정하고, 색은 --risk-* 토큰만 인라인 style 로 쓴다. 밀도는 프로필의 data-density 층이 소유한다.",
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/button.json",
+        "https://ui.doksam.com/r/aria/risk-tokens.json",
+        "https://ui.doksam.com/r/aria/table.json"
+      ],
+      "files": [
+        {
+          "path": "components/patterns/risk-table/risk-table.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "risk-tokens",
+      "type": "registry:lib",
+      "title": "Risk Tokens",
+      "description": "위험 심각도 4단 토큰의 단일 진실원천. 등급 목록·값·tint 배경 헬퍼와 tint 를 얹어도 되는 표면 목록을 담는다. 값 자체는 프로필 설치가 :root/.dark 에 넣는다.",
+      "files": [
+        {
+          "path": "lib/risk-tokens.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "heatmap-tokens",
+      "type": "registry:lib",
+      "title": "Heatmap Tokens",
+      "description": "matrix-heatmap 강도 램프(명도 단계 + 셀 텍스트 토큰)의 단일 진실원천. 값 자체는 프로필 설치가 :root/.dark 에 넣고, 셀 배경은 oklch(from var(--primary) ...) 로 실행 시 파생한다.",
+      "files": [
+        {
+          "path": "lib/heatmap-tokens.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "matrix-heatmap",
+      "type": "registry:component",
+      "title": "Matrix Heatmap",
+      "description": "범주 × 범주 분포를 강도 면색 + 값 텍스트로 함께 보여주는 격자. 색은 --primary 에서 파생한 명도 램프이고, 데이터 없는 교차 칸은 빈 셀로, 행이 많으면 첫 열을 고정한 채 가로 스크롤된다.",
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/heatmap-tokens.json"
+      ],
+      "files": [
+        {
+          "path": "components/matrix-heatmap.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "route-error",
+      "type": "registry:component",
+      "title": "Route Error",
+      "description": "Next App Router 의 error.tsx 가 그대로 쓰는 오류 화면. 다시 시도 버튼과 digest 표기를 표준화한다.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/button.json"
+      ],
+      "files": [
+        {
+          "path": "components/route-error.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "route-loading",
+      "type": "registry:component",
+      "title": "Route Loading",
+      "description": "Next App Router 의 loading.tsx 가 그대로 쓰는 스켈레톤 화면. 라우트 전환 중 레이아웃이 튀지 않도록 높이를 잡아 둔다.",
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/skeleton.json"
+      ],
+      "files": [
+        {
+          "path": "components/route-loading.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "scenario-simulator",
+      "type": "registry:component",
+      "title": "Scenario Simulator",
+      "description": "파라미터 선택에 따라 현재/시나리오/증가분 KPI 카드가 즉시 재계산되는 what-if 시나리오 시뮬레이터.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "files": [
+        {
+          "path": "components/scenario-simulator.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/card.json",
+        "https://ui.doksam.com/r/aria/finance-rate.json",
+        "https://ui.doksam.com/r/aria/native-select.json"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "screen-help-dialog",
+      "type": "registry:component",
+      "title": "Screen Help Dialog",
+      "description": "화면 제목 옆 (?) 버튼을 누르면 뜨는 화면 매뉴얼 다이얼로그. shadcn Dialog + Button(render) 조합 커스텀 패턴.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/button.json",
+        "https://ui.doksam.com/r/aria/dialog.json"
+      ],
+      "files": [
+        {
+          "path": "components/screen-help-dialog.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "scroll-stack",
+      "type": "registry:component",
+      "title": "Scroll Stack",
+      "description": "스크롤에 따라 카드가 상단에 핀 고정되며 겹겹이 쌓이는 스크롤 연동 스택 컴포넌트. Lenis 등 외부 의존성 없이 네이티브 스크롤 + rAF 로 동작한다.",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/scroll-stack.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "sparkline",
+      "type": "registry:component",
+      "title": "Sparkline",
+      "description": "축·범례 없이 추세만 보여 주는 소형 라인 차트. 기준선·밴드·마커를 옵션으로 얹을 수 있고 recharts 없이 SVG 로 그린다.",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/patterns/dataviz/sparkline.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "stage-progress-board",
+      "type": "registry:component",
+      "title": "Stage Progress Board",
+      "description": "단계별 상태 배지·진행 바·작업 체크리스트를 카드 그리드로 보여주는 다단계 진행 현황 보드.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "files": [
+        {
+          "path": "components/stage-progress-board.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/badge.json",
+        "https://ui.doksam.com/r/aria/card.json",
+        "https://ui.doksam.com/r/aria/progress.json"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "top-nav-shell",
+      "type": "registry:component",
+      "title": "Top Nav Shell",
+      "description": "1단 글로벌 nav + 2단 서브탭바(현재 화면명·하위 탭·상시 ask 바)를 한 몸으로 붙인 업무 시스템용 셸. 넘치는 메뉴는 더보기 드롭다운으로, 좁은 폭에서는 전체 nav 를 시트로 접는다.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/button.json",
+        "https://ui.doksam.com/r/aria/dropdown-menu.json",
+        "https://ui.doksam.com/r/aria/kbd.json",
+        "https://ui.doksam.com/r/aria/sheet.json"
+      ],
+      "files": [
+        {
+          "path": "components/patterns/top-nav-shell/top-nav-shell.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "table-sortable",
+      "type": "registry:component",
+      "title": "Table Sortable",
+      "description": "고정 헤더 + 스크롤 바디를 가진 제네릭 데이터 그리드. 컬럼 헤더 클릭 정렬(@tanstack/react-table), 행 드래그 순서 변경(@dnd-kit), 컬럼 표시/숨김 토글을 지원한다.",
+      "dependencies": [
+        "@dnd-kit/core@^6.3.1",
+        "@dnd-kit/sortable@^10.0.0",
+        "@dnd-kit/utilities@^3.2.2",
+        "@phosphor-icons/react@^2.1.10",
+        "@tanstack/react-table@^8.21.3",
+        "react-aria-components@^1.23.0"
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/button.json",
+        "https://ui.doksam.com/r/aria/dropdown-menu.json",
+        "https://ui.doksam.com/r/aria/table.json"
+      ],
+      "files": [
+        {
+          "path": "components/table-sortable.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "table-toggle",
+      "type": "registry:component",
+      "title": "Table Toggle",
+      "description": "행마다 on/off Switch가 붙은 관리자용 테이블. 낙관적 업데이트, 실패 시 롤백+사유 표시, 행 단위 진행 상태, data 재조정을 지원한다.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/switch.json",
+        "https://ui.doksam.com/r/aria/table.json"
+      ],
+      "files": [
+        {
+          "path": "components/table-toggle.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-activity-feed",
+      "type": "registry:block",
+      "title": "Activity Feed 템플릿",
+      "description": "data 프로필 · Violet 다크 · Space Grotesk · feed-timeline 원형 · feed-timeline 원형. 시간 역순 단일 세로 스트림이 주인공인 활동 피드. 날짜 버킷 그룹핑, 종류 필터 바, 더 보기 방식의 이어 붙이기로 끝이 정해지지 않은 흐름을 다룹니다.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "files": [
+        {
+          "path": "app/templates/activity-feed/error.tsx",
+          "type": "registry:page",
+          "target": "app/templates/activity-feed/error.tsx"
+        },
+        {
+          "path": "app/templates/activity-feed/layout.tsx",
+          "type": "registry:page",
+          "target": "app/templates/activity-feed/layout.tsx"
+        },
+        {
+          "path": "app/templates/activity-feed/loading.tsx",
+          "type": "registry:page",
+          "target": "app/templates/activity-feed/loading.tsx"
+        },
+        {
+          "path": "app/templates/activity-feed/page.tsx",
+          "type": "registry:page",
+          "target": "app/templates/activity-feed/page.tsx"
+        },
+        {
+          "path": "app/templates/activity-feed/_components/activity-stream.tsx",
+          "type": "registry:page",
+          "target": "app/templates/activity-feed/_components/activity-stream.tsx"
+        },
+        {
+          "path": "app/templates/activity-feed/_data/events.ts",
+          "type": "registry:page",
+          "target": "app/templates/activity-feed/_data/events.ts"
+        }
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/avatar.json",
+        "https://ui.doksam.com/r/aria/badge.json",
+        "https://ui.doksam.com/r/aria/button.json",
+        "https://ui.doksam.com/r/aria/profile-scope.json",
+        "https://ui.doksam.com/r/aria/route-error.json",
+        "https://ui.doksam.com/r/aria/route-loading.json"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-admin",
+      "type": "registry:block",
+      "title": "Admin/Backoffice Pro 템플릿",
+      "description": "admin 프로필(Slate·Geist) 관리자 대시보드 — 사이드바 셸·정렬 테이블·관측성 뷰어·설정 폼.",
+      "dependencies": [
+        "@dnd-kit/core@^6.3.1",
+        "@dnd-kit/sortable@^10.0.0",
+        "@phosphor-icons/react@^2.1.10",
+        "@tanstack/react-table@^8.21.3"
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/badge.json",
+        "https://ui.doksam.com/r/aria/button.json",
+        "https://ui.doksam.com/r/aria/card.json",
+        "https://ui.doksam.com/r/aria/input.json",
+        "https://ui.doksam.com/r/aria/json-tree.json",
+        "https://ui.doksam.com/r/aria/label.json",
+        "https://ui.doksam.com/r/aria/log-viewer.json",
+        "https://ui.doksam.com/r/aria/profile-scope.json",
+        "https://ui.doksam.com/r/aria/request-inspector.json",
+        "https://ui.doksam.com/r/aria/route-error.json",
+        "https://ui.doksam.com/r/aria/route-loading.json",
+        "https://ui.doksam.com/r/aria/select.json",
+        "https://ui.doksam.com/r/aria/separator.json",
+        "https://ui.doksam.com/r/aria/sheet.json",
+        "https://ui.doksam.com/r/aria/switch.json",
+        "https://ui.doksam.com/r/aria/table.json",
+        "https://ui.doksam.com/r/aria/table-sortable.json"
+      ],
+      "files": [
+        {
+          "path": "app/templates/admin/error.tsx",
+          "type": "registry:page",
+          "target": "app/templates/admin/error.tsx"
+        },
+        {
+          "path": "app/templates/admin/layout.tsx",
+          "type": "registry:page",
+          "target": "app/templates/admin/layout.tsx"
+        },
+        {
+          "path": "app/templates/admin/loading.tsx",
+          "type": "registry:page",
+          "target": "app/templates/admin/loading.tsx"
+        },
+        {
+          "path": "app/templates/admin/page.tsx",
+          "type": "registry:page",
+          "target": "app/templates/admin/page.tsx"
+        },
+        {
+          "path": "app/templates/admin/settings/error.tsx",
+          "type": "registry:page",
+          "target": "app/templates/admin/settings/error.tsx"
+        },
+        {
+          "path": "app/templates/admin/settings/loading.tsx",
+          "type": "registry:page",
+          "target": "app/templates/admin/settings/loading.tsx"
+        },
+        {
+          "path": "app/templates/admin/settings/page.tsx",
+          "type": "registry:page",
+          "target": "app/templates/admin/settings/page.tsx"
+        },
+        {
+          "path": "app/templates/admin/logs/error.tsx",
+          "type": "registry:page",
+          "target": "app/templates/admin/logs/error.tsx"
+        },
+        {
+          "path": "app/templates/admin/logs/loading.tsx",
+          "type": "registry:page",
+          "target": "app/templates/admin/logs/loading.tsx"
+        },
+        {
+          "path": "app/templates/admin/logs/page.tsx",
+          "type": "registry:page",
+          "target": "app/templates/admin/logs/page.tsx"
+        },
+        {
+          "path": "app/templates/admin/_components/admin-sidebar.tsx",
+          "type": "registry:page",
+          "target": "app/templates/admin/_components/admin-sidebar.tsx"
+        },
+        {
+          "path": "app/templates/admin/_components/data-explorer.tsx",
+          "type": "registry:page",
+          "target": "app/templates/admin/_components/data-explorer.tsx"
+        },
+        {
+          "path": "app/templates/admin/_components/kpi-card.tsx",
+          "type": "registry:page",
+          "target": "app/templates/admin/_components/kpi-card.tsx"
+        },
+        {
+          "path": "app/templates/admin/_components/page-heading.tsx",
+          "type": "registry:page",
+          "target": "app/templates/admin/_components/page-heading.tsx"
+        },
+        {
+          "path": "app/templates/admin/_components/recent-activity-table.tsx",
+          "type": "registry:page",
+          "target": "app/templates/admin/_components/recent-activity-table.tsx"
+        },
+        {
+          "path": "app/templates/admin/_components/settings-form.tsx",
+          "type": "registry:page",
+          "target": "app/templates/admin/_components/settings-form.tsx"
+        },
+        {
+          "path": "app/templates/admin/_components/status-widget.tsx",
+          "type": "registry:page",
+          "target": "app/templates/admin/_components/status-widget.tsx"
+        },
+        {
+          "path": "app/templates/admin/_components/team-faceted-filter.tsx",
+          "type": "registry:page",
+          "target": "app/templates/admin/_components/team-faceted-filter.tsx"
+        },
+        {
+          "path": "app/templates/admin/_components/user-search-filter.tsx",
+          "type": "registry:page",
+          "target": "app/templates/admin/_components/user-search-filter.tsx"
+        },
+        {
+          "path": "app/templates/admin/_data/dashboard-data.ts",
+          "type": "registry:page",
+          "target": "app/templates/admin/_data/dashboard-data.ts"
+        },
+        {
+          "path": "app/templates/admin/_data/logs-data.ts",
+          "type": "registry:page",
+          "target": "app/templates/admin/_data/logs-data.ts"
+        },
+        {
+          "path": "app/templates/admin/_data/settings-data.ts",
+          "type": "registry:page",
+          "target": "app/templates/admin/_data/settings-data.ts"
+        },
+        {
+          "path": "app/templates/admin/_data/users-data.ts",
+          "type": "registry:page",
+          "target": "app/templates/admin/_data/users-data.ts"
+        },
+        {
+          "path": "app/templates/admin/data/error.tsx",
+          "type": "registry:page",
+          "target": "app/templates/admin/data/error.tsx"
+        },
+        {
+          "path": "app/templates/admin/data/loading.tsx",
+          "type": "registry:page",
+          "target": "app/templates/admin/data/loading.tsx"
+        },
+        {
+          "path": "app/templates/admin/data/page.tsx",
+          "type": "registry:page",
+          "target": "app/templates/admin/data/page.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-bank",
+      "type": "registry:block",
+      "title": "Bank Portal 템플릿",
+      "description": "service 프로필(Ocean·Noto Sans KR) 리테일 뱅크 포털 홈 — 히어로 캐러셀·퀵서비스 탭·프로모·금융상품·바로가기·뜨는상품·새소식(가상 은행 누리은행).",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10",
+        "react-aria-components@^1.23.0"
+      ],
+      "files": [
+        {
+          "path": "app/templates/bank/error.tsx",
+          "type": "registry:page",
+          "target": "app/templates/bank/error.tsx"
+        },
+        {
+          "path": "app/templates/bank/layout.tsx",
+          "type": "registry:page",
+          "target": "app/templates/bank/layout.tsx"
+        },
+        {
+          "path": "app/templates/bank/loading.tsx",
+          "type": "registry:page",
+          "target": "app/templates/bank/loading.tsx"
+        },
+        {
+          "path": "app/templates/bank/page.tsx",
+          "type": "registry:page",
+          "target": "app/templates/bank/page.tsx"
+        },
+        {
+          "path": "app/templates/bank/_components/bank-nav.tsx",
+          "type": "registry:page",
+          "target": "app/templates/bank/_components/bank-nav.tsx"
+        },
+        {
+          "path": "app/templates/bank/_components/bottom-section.tsx",
+          "type": "registry:page",
+          "target": "app/templates/bank/_components/bottom-section.tsx"
+        },
+        {
+          "path": "app/templates/bank/_components/hero-carousel.tsx",
+          "type": "registry:page",
+          "target": "app/templates/bank/_components/hero-carousel.tsx"
+        },
+        {
+          "path": "app/templates/bank/_components/product-categories.tsx",
+          "type": "registry:page",
+          "target": "app/templates/bank/_components/product-categories.tsx"
+        },
+        {
+          "path": "app/templates/bank/_components/promo-cards.tsx",
+          "type": "registry:page",
+          "target": "app/templates/bank/_components/promo-cards.tsx"
+        },
+        {
+          "path": "app/templates/bank/_components/quick-links-panel.tsx",
+          "type": "registry:page",
+          "target": "app/templates/bank/_components/quick-links-panel.tsx"
+        },
+        {
+          "path": "app/templates/bank/_components/quick-service-tabs.tsx",
+          "type": "registry:page",
+          "target": "app/templates/bank/_components/quick-service-tabs.tsx"
+        },
+        {
+          "path": "app/templates/bank/_components/trending-products.tsx",
+          "type": "registry:page",
+          "target": "app/templates/bank/_components/trending-products.tsx"
+        },
+        {
+          "path": "app/templates/bank/_data/hero.ts",
+          "type": "registry:page",
+          "target": "app/templates/bank/_data/hero.ts"
+        },
+        {
+          "path": "app/templates/bank/_data/nav.ts",
+          "type": "registry:page",
+          "target": "app/templates/bank/_data/nav.ts"
+        },
+        {
+          "path": "app/templates/bank/_data/news.ts",
+          "type": "registry:page",
+          "target": "app/templates/bank/_data/news.ts"
+        },
+        {
+          "path": "app/templates/bank/_data/product-categories-data.ts",
+          "type": "registry:page",
+          "target": "app/templates/bank/_data/product-categories-data.ts"
+        },
+        {
+          "path": "app/templates/bank/_data/promos.ts",
+          "type": "registry:page",
+          "target": "app/templates/bank/_data/promos.ts"
+        },
+        {
+          "path": "app/templates/bank/_data/quick-links.ts",
+          "type": "registry:page",
+          "target": "app/templates/bank/_data/quick-links.ts"
+        },
+        {
+          "path": "app/templates/bank/_data/quick-services.ts",
+          "type": "registry:page",
+          "target": "app/templates/bank/_data/quick-services.ts"
+        },
+        {
+          "path": "app/templates/bank/_data/site.ts",
+          "type": "registry:page",
+          "target": "app/templates/bank/_data/site.ts"
+        },
+        {
+          "path": "app/templates/bank/_data/trending-products-data.ts",
+          "type": "registry:page",
+          "target": "app/templates/bank/_data/trending-products-data.ts"
+        }
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/badge.json",
+        "https://ui.doksam.com/r/aria/button.json",
+        "https://ui.doksam.com/r/aria/card.json",
+        "https://ui.doksam.com/r/aria/carousel.json",
+        "https://ui.doksam.com/r/aria/profile-scope.json",
+        "https://ui.doksam.com/r/aria/route-error.json",
+        "https://ui.doksam.com/r/aria/route-loading.json",
+        "https://ui.doksam.com/r/aria/tabs.json",
+        "https://ui.doksam.com/r/aria/toggle-group.json"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-brokerage",
+      "type": "registry:block",
+      "title": "Brokerage Market Home 템플릿",
+      "description": "service 프로필(Ocean·Noto Sans KR) 증권 마켓 홈 — 시장 지표·실시간 랭킹 스크리너·종목 상세(캔들·AI·커뮤니티)·관심종목(가상 누리증권).",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "files": [
+        {
+          "path": "app/templates/brokerage/error.tsx",
+          "type": "registry:page",
+          "target": "app/templates/brokerage/error.tsx"
+        },
+        {
+          "path": "app/templates/brokerage/layout.tsx",
+          "type": "registry:page",
+          "target": "app/templates/brokerage/layout.tsx"
+        },
+        {
+          "path": "app/templates/brokerage/loading.tsx",
+          "type": "registry:page",
+          "target": "app/templates/brokerage/loading.tsx"
+        },
+        {
+          "path": "app/templates/brokerage/page.tsx",
+          "type": "registry:page",
+          "target": "app/templates/brokerage/page.tsx"
+        },
+        {
+          "path": "app/templates/brokerage/_components/brokerage-nav.tsx",
+          "type": "registry:page",
+          "target": "app/templates/brokerage/_components/brokerage-nav.tsx"
+        },
+        {
+          "path": "app/templates/brokerage/_components/key-schedule.tsx",
+          "type": "registry:page",
+          "target": "app/templates/brokerage/_components/key-schedule.tsx"
+        },
+        {
+          "path": "app/templates/brokerage/_components/market-strip.tsx",
+          "type": "registry:page",
+          "target": "app/templates/brokerage/_components/market-strip.tsx"
+        },
+        {
+          "path": "app/templates/brokerage/_components/market-ticker.tsx",
+          "type": "registry:page",
+          "target": "app/templates/brokerage/_components/market-ticker.tsx"
+        },
+        {
+          "path": "app/templates/brokerage/_components/screener-table.tsx",
+          "type": "registry:page",
+          "target": "app/templates/brokerage/_components/screener-table.tsx"
+        },
+        {
+          "path": "app/templates/brokerage/_components/stock-detail.tsx",
+          "type": "registry:page",
+          "target": "app/templates/brokerage/_components/stock-detail.tsx"
+        },
+        {
+          "path": "app/templates/brokerage/_components/watchlist-sidebar.tsx",
+          "type": "registry:page",
+          "target": "app/templates/brokerage/_components/watchlist-sidebar.tsx"
+        },
+        {
+          "path": "app/templates/brokerage/_data/detail.ts",
+          "type": "registry:page",
+          "target": "app/templates/brokerage/_data/detail.ts"
+        },
+        {
+          "path": "app/templates/brokerage/_data/market.ts",
+          "type": "registry:page",
+          "target": "app/templates/brokerage/_data/market.ts"
+        },
+        {
+          "path": "app/templates/brokerage/_data/schedule.ts",
+          "type": "registry:page",
+          "target": "app/templates/brokerage/_data/schedule.ts"
+        },
+        {
+          "path": "app/templates/brokerage/_data/screener.ts",
+          "type": "registry:page",
+          "target": "app/templates/brokerage/_data/screener.ts"
+        },
+        {
+          "path": "app/templates/brokerage/_data/watchlist.ts",
+          "type": "registry:page",
+          "target": "app/templates/brokerage/_data/watchlist.ts"
+        }
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/avatar.json",
+        "https://ui.doksam.com/r/aria/badge.json",
+        "https://ui.doksam.com/r/aria/button.json",
+        "https://ui.doksam.com/r/aria/card.json",
+        "https://ui.doksam.com/r/aria/finance-format-won.json",
+        "https://ui.doksam.com/r/aria/finance-rate.json",
+        "https://ui.doksam.com/r/aria/profile-scope.json",
+        "https://ui.doksam.com/r/aria/route-error.json",
+        "https://ui.doksam.com/r/aria/route-loading.json",
+        "https://ui.doksam.com/r/aria/sparkline.json",
+        "https://ui.doksam.com/r/aria/table.json",
+        "https://ui.doksam.com/r/aria/tabs.json"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-chat",
+      "type": "registry:block",
+      "title": "Chat / AI Assistant 템플릿",
+      "description": "data 프로필(Violet 다크·Space Grotesk) AI 어시스턴트 대화 템플릿 — 말풍선·메시지 스크롤러·첨부 입력창·설정 폼.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "files": [
+        {
+          "path": "app/templates/chat/error.tsx",
+          "type": "registry:page",
+          "target": "app/templates/chat/error.tsx"
+        },
+        {
+          "path": "app/templates/chat/layout.tsx",
+          "type": "registry:page",
+          "target": "app/templates/chat/layout.tsx"
+        },
+        {
+          "path": "app/templates/chat/loading.tsx",
+          "type": "registry:page",
+          "target": "app/templates/chat/loading.tsx"
+        },
+        {
+          "path": "app/templates/chat/page.tsx",
+          "type": "registry:page",
+          "target": "app/templates/chat/page.tsx"
+        },
+        {
+          "path": "app/templates/chat/settings/error.tsx",
+          "type": "registry:page",
+          "target": "app/templates/chat/settings/error.tsx"
+        },
+        {
+          "path": "app/templates/chat/settings/loading.tsx",
+          "type": "registry:page",
+          "target": "app/templates/chat/settings/loading.tsx"
+        },
+        {
+          "path": "app/templates/chat/settings/page.tsx",
+          "type": "registry:page",
+          "target": "app/templates/chat/settings/page.tsx"
+        },
+        {
+          "path": "app/templates/chat/_lib/data.ts",
+          "type": "registry:page",
+          "target": "app/templates/chat/_lib/data.ts"
+        },
+        {
+          "path": "app/templates/chat/_components/chat-main.tsx",
+          "type": "registry:page",
+          "target": "app/templates/chat/_components/chat-main.tsx"
+        },
+        {
+          "path": "app/templates/chat/_components/chat-nav.tsx",
+          "type": "registry:page",
+          "target": "app/templates/chat/_components/chat-nav.tsx"
+        },
+        {
+          "path": "app/templates/chat/_components/chat-shell.tsx",
+          "type": "registry:page",
+          "target": "app/templates/chat/_components/chat-shell.tsx"
+        },
+        {
+          "path": "app/templates/chat/_components/composer.tsx",
+          "type": "registry:page",
+          "target": "app/templates/chat/_components/composer.tsx"
+        },
+        {
+          "path": "app/templates/chat/_components/conversation-list.tsx",
+          "type": "registry:page",
+          "target": "app/templates/chat/_components/conversation-list.tsx"
+        },
+        {
+          "path": "app/templates/chat/_components/settings-form.tsx",
+          "type": "registry:page",
+          "target": "app/templates/chat/_components/settings-form.tsx"
+        }
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/attachment.json",
+        "https://ui.doksam.com/r/aria/avatar.json",
+        "https://ui.doksam.com/r/aria/badge.json",
+        "https://ui.doksam.com/r/aria/bubble.json",
+        "https://ui.doksam.com/r/aria/button.json",
+        "https://ui.doksam.com/r/aria/card.json",
+        "https://ui.doksam.com/r/aria/input-group.json",
+        "https://ui.doksam.com/r/aria/label.json",
+        "https://ui.doksam.com/r/aria/message.json",
+        "https://ui.doksam.com/r/aria/message-scroller.json",
+        "https://ui.doksam.com/r/aria/profile-scope.json",
+        "https://ui.doksam.com/r/aria/radio-group.json",
+        "https://ui.doksam.com/r/aria/route-error.json",
+        "https://ui.doksam.com/r/aria/route-loading.json",
+        "https://ui.doksam.com/r/aria/screen-help-dialog.json",
+        "https://ui.doksam.com/r/aria/select.json",
+        "https://ui.doksam.com/r/aria/separator.json",
+        "https://ui.doksam.com/r/aria/sheet.json",
+        "https://ui.doksam.com/r/aria/slider.json",
+        "https://ui.doksam.com/r/aria/switch.json",
+        "https://ui.doksam.com/r/aria/textarea.json"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-crawler-console",
+      "type": "registry:block",
+      "title": "Crawler Ops Console 템플릿",
+      "description": "admin 프로필 · Slate · Geist · wizard-flow 원형. 수집·갱신·감지 스텝플로우와 실행 이력 테이블, 수동 트리거(실행/중단 상태 전이)를 갖춘 데이터 파이프라인 운영 콘솔입니다.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/badge.json",
+        "https://ui.doksam.com/r/aria/button.json",
+        "https://ui.doksam.com/r/aria/card.json",
+        "https://ui.doksam.com/r/aria/live-indicator.json",
+        "https://ui.doksam.com/r/aria/profile-scope.json",
+        "https://ui.doksam.com/r/aria/progress.json",
+        "https://ui.doksam.com/r/aria/route-error.json",
+        "https://ui.doksam.com/r/aria/route-loading.json",
+        "https://ui.doksam.com/r/aria/screen-help-dialog.json",
+        "https://ui.doksam.com/r/aria/table.json",
+        "https://ui.doksam.com/r/aria/textarea.json"
+      ],
+      "files": [
+        {
+          "path": "app/templates/crawler-console/error.tsx",
+          "type": "registry:page",
+          "target": "app/templates/crawler-console/error.tsx"
+        },
+        {
+          "path": "app/templates/crawler-console/layout.tsx",
+          "type": "registry:page",
+          "target": "app/templates/crawler-console/layout.tsx"
+        },
+        {
+          "path": "app/templates/crawler-console/loading.tsx",
+          "type": "registry:page",
+          "target": "app/templates/crawler-console/loading.tsx"
+        },
+        {
+          "path": "app/templates/crawler-console/page.tsx",
+          "type": "registry:page",
+          "target": "app/templates/crawler-console/page.tsx"
+        },
+        {
+          "path": "app/templates/crawler-console/_components/crawler-console.tsx",
+          "type": "registry:page",
+          "target": "app/templates/crawler-console/_components/crawler-console.tsx"
+        },
+        {
+          "path": "app/templates/crawler-console/_components/run-history-table.tsx",
+          "type": "registry:page",
+          "target": "app/templates/crawler-console/_components/run-history-table.tsx"
+        },
+        {
+          "path": "app/templates/crawler-console/_components/step-flow.tsx",
+          "type": "registry:page",
+          "target": "app/templates/crawler-console/_components/step-flow.tsx"
+        },
+        {
+          "path": "app/templates/crawler-console/_data/runs.ts",
+          "type": "registry:page",
+          "target": "app/templates/crawler-console/_data/runs.ts"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-glossary",
+      "type": "registry:block",
+      "title": "Term Network Explorer 템플릿",
+      "description": "data 프로필 · Violet 다크 · Space Grotesk · canvas 원형. SDLC·AI 용어 50개를 6개 카테고리와 관계로 엮은 지식 그래프. 결정론적 방사형 배치의 SVG 성좌 네트워크로 노드 선택 시 이웃 강조·검색 하이라이트·범례 필터·상세 패널을 제공합니다.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "files": [
+        {
+          "path": "app/templates/glossary/error.tsx",
+          "type": "registry:page",
+          "target": "app/templates/glossary/error.tsx"
+        },
+        {
+          "path": "app/templates/glossary/layout.tsx",
+          "type": "registry:page",
+          "target": "app/templates/glossary/layout.tsx"
+        },
+        {
+          "path": "app/templates/glossary/loading.tsx",
+          "type": "registry:page",
+          "target": "app/templates/glossary/loading.tsx"
+        },
+        {
+          "path": "app/templates/glossary/page.tsx",
+          "type": "registry:page",
+          "target": "app/templates/glossary/page.tsx"
+        },
+        {
+          "path": "app/templates/glossary/_components/glossary-explorer.tsx",
+          "type": "registry:page",
+          "target": "app/templates/glossary/_components/glossary-explorer.tsx"
+        },
+        {
+          "path": "app/templates/glossary/_components/term-detail-panel.tsx",
+          "type": "registry:page",
+          "target": "app/templates/glossary/_components/term-detail-panel.tsx"
+        },
+        {
+          "path": "app/templates/glossary/_components/term-network.tsx",
+          "type": "registry:page",
+          "target": "app/templates/glossary/_components/term-network.tsx"
+        },
+        {
+          "path": "app/templates/glossary/_data/terms.ts",
+          "type": "registry:page",
+          "target": "app/templates/glossary/_data/terms.ts"
+        }
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/badge.json",
+        "https://ui.doksam.com/r/aria/input.json",
+        "https://ui.doksam.com/r/aria/profile-scope.json",
+        "https://ui.doksam.com/r/aria/route-error.json",
+        "https://ui.doksam.com/r/aria/route-loading.json"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-help-center",
+      "type": "registry:block",
+      "title": "Help Center 템플릿",
+      "description": "admin 프로필(Slate·Geist) 질문 창구형 도움말 센터 — 물어보기·매뉴얼 색인·FAQ·질문 이력 4탭을 라우트로 딥링크.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/accordion.json",
+        "https://ui.doksam.com/r/aria/badge.json",
+        "https://ui.doksam.com/r/aria/button.json",
+        "https://ui.doksam.com/r/aria/command.json",
+        "https://ui.doksam.com/r/aria/profile-scope.json",
+        "https://ui.doksam.com/r/aria/route-error.json",
+        "https://ui.doksam.com/r/aria/route-loading.json",
+        "https://ui.doksam.com/r/aria/textarea.json"
+      ],
+      "files": [
+        {
+          "path": "app/templates/help-center/error.tsx",
+          "type": "registry:page",
+          "target": "app/templates/help-center/error.tsx"
+        },
+        {
+          "path": "app/templates/help-center/layout.tsx",
+          "type": "registry:page",
+          "target": "app/templates/help-center/layout.tsx"
+        },
+        {
+          "path": "app/templates/help-center/loading.tsx",
+          "type": "registry:page",
+          "target": "app/templates/help-center/loading.tsx"
+        },
+        {
+          "path": "app/templates/help-center/page.tsx",
+          "type": "registry:page",
+          "target": "app/templates/help-center/page.tsx"
+        },
+        {
+          "path": "app/templates/help-center/manual/error.tsx",
+          "type": "registry:page",
+          "target": "app/templates/help-center/manual/error.tsx"
+        },
+        {
+          "path": "app/templates/help-center/manual/loading.tsx",
+          "type": "registry:page",
+          "target": "app/templates/help-center/manual/loading.tsx"
+        },
+        {
+          "path": "app/templates/help-center/manual/page.tsx",
+          "type": "registry:page",
+          "target": "app/templates/help-center/manual/page.tsx"
+        },
+        {
+          "path": "app/templates/help-center/faq/error.tsx",
+          "type": "registry:page",
+          "target": "app/templates/help-center/faq/error.tsx"
+        },
+        {
+          "path": "app/templates/help-center/faq/loading.tsx",
+          "type": "registry:page",
+          "target": "app/templates/help-center/faq/loading.tsx"
+        },
+        {
+          "path": "app/templates/help-center/faq/page.tsx",
+          "type": "registry:page",
+          "target": "app/templates/help-center/faq/page.tsx"
+        },
+        {
+          "path": "app/templates/help-center/history/error.tsx",
+          "type": "registry:page",
+          "target": "app/templates/help-center/history/error.tsx"
+        },
+        {
+          "path": "app/templates/help-center/history/loading.tsx",
+          "type": "registry:page",
+          "target": "app/templates/help-center/history/loading.tsx"
+        },
+        {
+          "path": "app/templates/help-center/history/page.tsx",
+          "type": "registry:page",
+          "target": "app/templates/help-center/history/page.tsx"
+        },
+        {
+          "path": "app/templates/help-center/_components/help-center-nav.tsx",
+          "type": "registry:page",
+          "target": "app/templates/help-center/_components/help-center-nav.tsx"
+        },
+        {
+          "path": "app/templates/help-center/_components/ask-panel.tsx",
+          "type": "registry:page",
+          "target": "app/templates/help-center/_components/ask-panel.tsx"
+        },
+        {
+          "path": "app/templates/help-center/_components/manual-index.tsx",
+          "type": "registry:page",
+          "target": "app/templates/help-center/_components/manual-index.tsx"
+        },
+        {
+          "path": "app/templates/help-center/_components/faq-list.tsx",
+          "type": "registry:page",
+          "target": "app/templates/help-center/_components/faq-list.tsx"
+        },
+        {
+          "path": "app/templates/help-center/_components/question-history.tsx",
+          "type": "registry:page",
+          "target": "app/templates/help-center/_components/question-history.tsx"
+        },
+        {
+          "path": "app/templates/help-center/_data/suggested-questions.ts",
+          "type": "registry:page",
+          "target": "app/templates/help-center/_data/suggested-questions.ts"
+        },
+        {
+          "path": "app/templates/help-center/_data/manual.ts",
+          "type": "registry:page",
+          "target": "app/templates/help-center/_data/manual.ts"
+        },
+        {
+          "path": "app/templates/help-center/_data/faq.ts",
+          "type": "registry:page",
+          "target": "app/templates/help-center/_data/faq.ts"
+        },
+        {
+          "path": "app/templates/help-center/_data/questions.ts",
+          "type": "registry:page",
+          "target": "app/templates/help-center/_data/questions.ts"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-knowledge-base",
+      "type": "registry:block",
+      "title": "Knowledge Base 템플릿",
+      "description": "admin 프로필 · Slate · Geist · doc-reader 원형. 위키 문서 트리·마크다운 본문·목차, 칸반풍 아이디어 보드, 날짜별 세션 타임라인을 탭으로 묶은 팀 지식관리 콘솔입니다.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/badge.json",
+        "https://ui.doksam.com/r/aria/profile-scope.json",
+        "https://ui.doksam.com/r/aria/route-error.json",
+        "https://ui.doksam.com/r/aria/route-loading.json",
+        "https://ui.doksam.com/r/aria/tabs.json",
+        "https://ui.doksam.com/r/aria/tree-view.json"
+      ],
+      "files": [
+        {
+          "path": "app/templates/knowledge-base/error.tsx",
+          "type": "registry:page",
+          "target": "app/templates/knowledge-base/error.tsx"
+        },
+        {
+          "path": "app/templates/knowledge-base/layout.tsx",
+          "type": "registry:page",
+          "target": "app/templates/knowledge-base/layout.tsx"
+        },
+        {
+          "path": "app/templates/knowledge-base/loading.tsx",
+          "type": "registry:page",
+          "target": "app/templates/knowledge-base/loading.tsx"
+        },
+        {
+          "path": "app/templates/knowledge-base/page.tsx",
+          "type": "registry:page",
+          "target": "app/templates/knowledge-base/page.tsx"
+        },
+        {
+          "path": "app/templates/knowledge-base/_components/board-view.tsx",
+          "type": "registry:page",
+          "target": "app/templates/knowledge-base/_components/board-view.tsx"
+        },
+        {
+          "path": "app/templates/knowledge-base/_components/knowledge-base-console.tsx",
+          "type": "registry:page",
+          "target": "app/templates/knowledge-base/_components/knowledge-base-console.tsx"
+        },
+        {
+          "path": "app/templates/knowledge-base/_components/logs-view.tsx",
+          "type": "registry:page",
+          "target": "app/templates/knowledge-base/_components/logs-view.tsx"
+        },
+        {
+          "path": "app/templates/knowledge-base/_components/wiki-view.tsx",
+          "type": "registry:page",
+          "target": "app/templates/knowledge-base/_components/wiki-view.tsx"
+        },
+        {
+          "path": "app/templates/knowledge-base/_data/board.ts",
+          "type": "registry:page",
+          "target": "app/templates/knowledge-base/_data/board.ts"
+        },
+        {
+          "path": "app/templates/knowledge-base/_data/logs.ts",
+          "type": "registry:page",
+          "target": "app/templates/knowledge-base/_data/logs.ts"
+        },
+        {
+          "path": "app/templates/knowledge-base/_data/wiki.ts",
+          "type": "registry:page",
+          "target": "app/templates/knowledge-base/_data/wiki.ts"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-mail-workspace",
+      "type": "registry:block",
+      "title": "Mail Workspace 템플릿",
+      "description": "admin 프로필 · Slate · Geist · split-pane 원형 · split-pane 원형. 좌측 목록과 우측 상세를 한 화면에 두고 선택이 라우팅 없이 우측만 바꾸는 2패인 작업 화면. 폴더 레일·검색으로 목록을 좁히고 lg 미만에서는 단일 패인으로 접힙니다.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "files": [
+        {
+          "path": "app/templates/mail-workspace/error.tsx",
+          "type": "registry:page",
+          "target": "app/templates/mail-workspace/error.tsx"
+        },
+        {
+          "path": "app/templates/mail-workspace/layout.tsx",
+          "type": "registry:page",
+          "target": "app/templates/mail-workspace/layout.tsx"
+        },
+        {
+          "path": "app/templates/mail-workspace/loading.tsx",
+          "type": "registry:page",
+          "target": "app/templates/mail-workspace/loading.tsx"
+        },
+        {
+          "path": "app/templates/mail-workspace/page.tsx",
+          "type": "registry:page",
+          "target": "app/templates/mail-workspace/page.tsx"
+        },
+        {
+          "path": "app/templates/mail-workspace/_components/mail-split-pane.tsx",
+          "type": "registry:page",
+          "target": "app/templates/mail-workspace/_components/mail-split-pane.tsx"
+        },
+        {
+          "path": "app/templates/mail-workspace/_data/threads.ts",
+          "type": "registry:page",
+          "target": "app/templates/mail-workspace/_data/threads.ts"
+        }
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/avatar.json",
+        "https://ui.doksam.com/r/aria/badge.json",
+        "https://ui.doksam.com/r/aria/button.json",
+        "https://ui.doksam.com/r/aria/input.json",
+        "https://ui.doksam.com/r/aria/profile-scope.json",
+        "https://ui.doksam.com/r/aria/route-error.json",
+        "https://ui.doksam.com/r/aria/route-loading.json",
+        "https://ui.doksam.com/r/aria/separator.json"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-marketing-site",
+      "type": "registry:block",
+      "title": "Marketing Site 템플릿",
+      "description": "service 프로필 · Ocean 라이트 · Noto Sans KR · top-nav-site 원형 · top-nav-site 원형. 사이드바 없이 상단 가로 내비 아래로 히어로·기능·동작 방식·요금·FAQ 섹션이 세로로 흐르는 마케팅 사이트. 처음 온 사람에게 설명하고 한 가지 행동으로 이끄는 뼈대입니다.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "files": [
+        {
+          "path": "app/templates/marketing-site/error.tsx",
+          "type": "registry:page",
+          "target": "app/templates/marketing-site/error.tsx"
+        },
+        {
+          "path": "app/templates/marketing-site/layout.tsx",
+          "type": "registry:page",
+          "target": "app/templates/marketing-site/layout.tsx"
+        },
+        {
+          "path": "app/templates/marketing-site/loading.tsx",
+          "type": "registry:page",
+          "target": "app/templates/marketing-site/loading.tsx"
+        },
+        {
+          "path": "app/templates/marketing-site/page.tsx",
+          "type": "registry:page",
+          "target": "app/templates/marketing-site/page.tsx"
+        },
+        {
+          "path": "app/templates/marketing-site/_components/marketing-nav.tsx",
+          "type": "registry:page",
+          "target": "app/templates/marketing-site/_components/marketing-nav.tsx"
+        },
+        {
+          "path": "app/templates/marketing-site/_data/site.ts",
+          "type": "registry:page",
+          "target": "app/templates/marketing-site/_data/site.ts"
+        }
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/accordion.json",
+        "https://ui.doksam.com/r/aria/badge.json",
+        "https://ui.doksam.com/r/aria/button.json",
+        "https://ui.doksam.com/r/aria/card.json",
+        "https://ui.doksam.com/r/aria/profile-scope.json",
+        "https://ui.doksam.com/r/aria/route-error.json",
+        "https://ui.doksam.com/r/aria/route-loading.json"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-passkey-auth",
+      "type": "registry:block",
+      "title": "Passkey Auth 템플릿",
+      "description": "console 프로필 · Ember 다크 · Geist · focus-task 원형. 지속되는 내비 없이 가운데 카드 한 장이 과제 하나만 담는 패스키(WebAuthn) 인증 화면. 로그인 진입·인증기 대기·사용자 취소와 인증 실패 구분·등록·다른 기기 인증·기기 관리·문자 인증 대체 경로·미지원 환경까지 흐름의 상태를 모두 렌더합니다.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "files": [
+        {
+          "path": "app/templates/passkey-auth/error.tsx",
+          "type": "registry:page",
+          "target": "app/templates/passkey-auth/error.tsx"
+        },
+        {
+          "path": "app/templates/passkey-auth/layout.tsx",
+          "type": "registry:page",
+          "target": "app/templates/passkey-auth/layout.tsx"
+        },
+        {
+          "path": "app/templates/passkey-auth/loading.tsx",
+          "type": "registry:page",
+          "target": "app/templates/passkey-auth/loading.tsx"
+        },
+        {
+          "path": "app/templates/passkey-auth/page.tsx",
+          "type": "registry:page",
+          "target": "app/templates/passkey-auth/page.tsx"
+        },
+        {
+          "path": "app/templates/passkey-auth/_components/passkey-auth.tsx",
+          "type": "registry:page",
+          "target": "app/templates/passkey-auth/_components/passkey-auth.tsx"
+        },
+        {
+          "path": "app/templates/passkey-auth/_data/passkey.ts",
+          "type": "registry:page",
+          "target": "app/templates/passkey-auth/_data/passkey.ts"
+        }
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/alert.json",
+        "https://ui.doksam.com/r/aria/alert-dialog.json",
+        "https://ui.doksam.com/r/aria/badge.json",
+        "https://ui.doksam.com/r/aria/button.json",
+        "https://ui.doksam.com/r/aria/input-otp.json",
+        "https://ui.doksam.com/r/aria/profile-scope.json",
+        "https://ui.doksam.com/r/aria/route-error.json",
+        "https://ui.doksam.com/r/aria/route-loading.json",
+        "https://ui.doksam.com/r/aria/separator.json",
+        "https://ui.doksam.com/r/aria/spinner.json"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-portal-login",
+      "type": "registry:block",
+      "title": "Portal Login 템플릿",
+      "description": "finance 프로필 · Ivory · Noto Sans KR · focus-task 원형. 시스템 상태바·공지사항·보안 고지를 더한 사내 업무포털 로그인 변형. 세 표시 모두 다른 화면으로 이동시키지 않는 정보성 표시라 원형의 내비게이션 없음 규칙을 지킵니다. 담당자·심사역·관리자 역할 분기는 로그인 후 서버가 판단하므로 화면에는 안내 문구로만 노출합니다.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "files": [
+        {
+          "path": "app/templates/portal-login/error.tsx",
+          "type": "registry:page",
+          "target": "app/templates/portal-login/error.tsx"
+        },
+        {
+          "path": "app/templates/portal-login/layout.tsx",
+          "type": "registry:page",
+          "target": "app/templates/portal-login/layout.tsx"
+        },
+        {
+          "path": "app/templates/portal-login/loading.tsx",
+          "type": "registry:page",
+          "target": "app/templates/portal-login/loading.tsx"
+        },
+        {
+          "path": "app/templates/portal-login/page.tsx",
+          "type": "registry:page",
+          "target": "app/templates/portal-login/page.tsx"
+        },
+        {
+          "path": "app/templates/portal-login/_components/portal-login.tsx",
+          "type": "registry:page",
+          "target": "app/templates/portal-login/_components/portal-login.tsx"
+        },
+        {
+          "path": "app/templates/portal-login/_data/portal-login-data.ts",
+          "type": "registry:page",
+          "target": "app/templates/portal-login/_data/portal-login-data.ts"
+        }
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/alert.json",
+        "https://ui.doksam.com/r/aria/badge.json",
+        "https://ui.doksam.com/r/aria/banner.json",
+        "https://ui.doksam.com/r/aria/button.json",
+        "https://ui.doksam.com/r/aria/input.json",
+        "https://ui.doksam.com/r/aria/label.json",
+        "https://ui.doksam.com/r/aria/live-indicator.json",
+        "https://ui.doksam.com/r/aria/profile-scope.json",
+        "https://ui.doksam.com/r/aria/route-error.json",
+        "https://ui.doksam.com/r/aria/route-loading.json"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-saas",
+      "type": "registry:block",
+      "title": "SaaS Landing + Dashboard 템플릿",
+      "description": "service 프로필(Ocean·Noto Sans KR) 랜딩+대시보드+피드 — 히어로·가격·콘텐츠 피드.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/accordion.json",
+        "https://ui.doksam.com/r/aria/badge.json",
+        "https://ui.doksam.com/r/aria/button.json",
+        "https://ui.doksam.com/r/aria/card.json",
+        "https://ui.doksam.com/r/aria/content-feed.json",
+        "https://ui.doksam.com/r/aria/list-controls.json",
+        "https://ui.doksam.com/r/aria/profile-scope.json",
+        "https://ui.doksam.com/r/aria/route-error.json",
+        "https://ui.doksam.com/r/aria/route-loading.json",
+        "https://ui.doksam.com/r/aria/screen-help-dialog.json"
+      ],
+      "files": [
+        {
+          "path": "app/templates/saas/_components/dashboard-summary.tsx",
+          "type": "registry:page",
+          "target": "app/templates/saas/_components/dashboard-summary.tsx"
+        },
+        {
+          "path": "app/templates/saas/_components/doc-list.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "app/templates/saas/_components/faq-section.tsx",
+          "type": "registry:page",
+          "target": "app/templates/saas/_components/faq-section.tsx"
+        },
+        {
+          "path": "app/templates/saas/_components/feature-grid.tsx",
+          "type": "registry:page",
+          "target": "app/templates/saas/_components/feature-grid.tsx"
+        },
+        {
+          "path": "app/templates/saas/_components/feed-explorer.tsx",
+          "type": "registry:page",
+          "target": "app/templates/saas/_components/feed-explorer.tsx"
+        },
+        {
+          "path": "app/templates/saas/_components/hero-section.tsx",
+          "type": "registry:page",
+          "target": "app/templates/saas/_components/hero-section.tsx"
+        },
+        {
+          "path": "app/templates/saas/_components/pricing-section.tsx",
+          "type": "registry:page",
+          "target": "app/templates/saas/_components/pricing-section.tsx"
+        },
+        {
+          "path": "app/templates/saas/_components/recent-updates.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "app/templates/saas/_components/template-nav.tsx",
+          "type": "registry:page",
+          "target": "app/templates/saas/_components/template-nav.tsx"
+        },
+        {
+          "path": "app/templates/saas/_lib/data.ts",
+          "type": "registry:page",
+          "target": "app/templates/saas/_lib/data.ts"
+        },
+        {
+          "path": "app/templates/saas/dashboard/error.tsx",
+          "type": "registry:page",
+          "target": "app/templates/saas/dashboard/error.tsx"
+        },
+        {
+          "path": "app/templates/saas/dashboard/loading.tsx",
+          "type": "registry:page",
+          "target": "app/templates/saas/dashboard/loading.tsx"
+        },
+        {
+          "path": "app/templates/saas/dashboard/page.tsx",
+          "type": "registry:page",
+          "target": "app/templates/saas/dashboard/page.tsx"
+        },
+        {
+          "path": "app/templates/saas/error.tsx",
+          "type": "registry:page",
+          "target": "app/templates/saas/error.tsx"
+        },
+        {
+          "path": "app/templates/saas/feed/error.tsx",
+          "type": "registry:page",
+          "target": "app/templates/saas/feed/error.tsx"
+        },
+        {
+          "path": "app/templates/saas/feed/loading.tsx",
+          "type": "registry:page",
+          "target": "app/templates/saas/feed/loading.tsx"
+        },
+        {
+          "path": "app/templates/saas/feed/page.tsx",
+          "type": "registry:page",
+          "target": "app/templates/saas/feed/page.tsx"
+        },
+        {
+          "path": "app/templates/saas/layout.tsx",
+          "type": "registry:page",
+          "target": "app/templates/saas/layout.tsx"
+        },
+        {
+          "path": "app/templates/saas/loading.tsx",
+          "type": "registry:page",
+          "target": "app/templates/saas/loading.tsx"
+        },
+        {
+          "path": "app/templates/saas/page.tsx",
+          "type": "registry:page",
+          "target": "app/templates/saas/page.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-shop",
+      "type": "registry:block",
+      "title": "E-commerce Storefront 템플릿",
+      "description": "service 프로필(Ocean·Noto Sans KR) 커머스 템플릿 — 스토어프론트·상품상세(캐러셀)·장바구니.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "files": [
+        {
+          "path": "app/templates/shop/error.tsx",
+          "type": "registry:page",
+          "target": "app/templates/shop/error.tsx"
+        },
+        {
+          "path": "app/templates/shop/layout.tsx",
+          "type": "registry:page",
+          "target": "app/templates/shop/layout.tsx"
+        },
+        {
+          "path": "app/templates/shop/loading.tsx",
+          "type": "registry:page",
+          "target": "app/templates/shop/loading.tsx"
+        },
+        {
+          "path": "app/templates/shop/page.tsx",
+          "type": "registry:page",
+          "target": "app/templates/shop/page.tsx"
+        },
+        {
+          "path": "app/templates/shop/_lib/data.ts",
+          "type": "registry:page",
+          "target": "app/templates/shop/_lib/data.ts"
+        },
+        {
+          "path": "app/templates/shop/product/[id]/error.tsx",
+          "type": "registry:page",
+          "target": "app/templates/shop/product/[id]/error.tsx"
+        },
+        {
+          "path": "app/templates/shop/product/[id]/loading.tsx",
+          "type": "registry:page",
+          "target": "app/templates/shop/product/[id]/loading.tsx"
+        },
+        {
+          "path": "app/templates/shop/product/[id]/page.tsx",
+          "type": "registry:page",
+          "target": "app/templates/shop/product/[id]/page.tsx"
+        },
+        {
+          "path": "app/templates/shop/_components/hero-promo.tsx",
+          "type": "registry:page",
+          "target": "app/templates/shop/_components/hero-promo.tsx"
+        },
+        {
+          "path": "app/templates/shop/_components/product-card.tsx",
+          "type": "registry:page",
+          "target": "app/templates/shop/_components/product-card.tsx"
+        },
+        {
+          "path": "app/templates/shop/_components/product-gallery.tsx",
+          "type": "registry:page",
+          "target": "app/templates/shop/_components/product-gallery.tsx"
+        },
+        {
+          "path": "app/templates/shop/_components/product-grid.tsx",
+          "type": "registry:page",
+          "target": "app/templates/shop/_components/product-grid.tsx"
+        },
+        {
+          "path": "app/templates/shop/_components/product-options.tsx",
+          "type": "registry:page",
+          "target": "app/templates/shop/_components/product-options.tsx"
+        },
+        {
+          "path": "app/templates/shop/_components/product-visual.tsx",
+          "type": "registry:page",
+          "target": "app/templates/shop/_components/product-visual.tsx"
+        },
+        {
+          "path": "app/templates/shop/_components/review-summary.tsx",
+          "type": "registry:page",
+          "target": "app/templates/shop/_components/review-summary.tsx"
+        },
+        {
+          "path": "app/templates/shop/_components/shop-nav.tsx",
+          "type": "registry:page",
+          "target": "app/templates/shop/_components/shop-nav.tsx"
+        },
+        {
+          "path": "app/templates/shop/cart/error.tsx",
+          "type": "registry:page",
+          "target": "app/templates/shop/cart/error.tsx"
+        },
+        {
+          "path": "app/templates/shop/cart/loading.tsx",
+          "type": "registry:page",
+          "target": "app/templates/shop/cart/loading.tsx"
+        },
+        {
+          "path": "app/templates/shop/cart/page.tsx",
+          "type": "registry:page",
+          "target": "app/templates/shop/cart/page.tsx"
+        }
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/badge.json",
+        "https://ui.doksam.com/r/aria/button.json",
+        "https://ui.doksam.com/r/aria/card.json",
+        "https://ui.doksam.com/r/aria/carousel.json",
+        "https://ui.doksam.com/r/aria/empty.json",
+        "https://ui.doksam.com/r/aria/label.json",
+        "https://ui.doksam.com/r/aria/profile-scope.json",
+        "https://ui.doksam.com/r/aria/progress.json",
+        "https://ui.doksam.com/r/aria/radio-group.json",
+        "https://ui.doksam.com/r/aria/route-error.json",
+        "https://ui.doksam.com/r/aria/route-loading.json",
+        "https://ui.doksam.com/r/aria/separator.json",
+        "https://ui.doksam.com/r/aria/table.json"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-trading",
+      "type": "registry:block",
+      "title": "Trading Dashboard 템플릿",
+      "description": "data 프로필(Violet 다크·Space Grotesk) 트레이딩 대시보드 풀 템플릿 — 포트폴리오·시세·수급. finance 토큰·dataviz·table-sortable 조합.",
+      "dependencies": [
+        "@dnd-kit/core@^6.3.1",
+        "@dnd-kit/sortable@^10.0.0",
+        "@phosphor-icons/react@^2.1.10",
+        "@tanstack/react-table@^8.21.3"
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/activity-heatmap.json",
+        "https://ui.doksam.com/r/aria/badge.json",
+        "https://ui.doksam.com/r/aria/card.json",
+        "https://ui.doksam.com/r/aria/diverging-bar.json",
+        "https://ui.doksam.com/r/aria/finance-format-won.json",
+        "https://ui.doksam.com/r/aria/finance-rate.json",
+        "https://ui.doksam.com/r/aria/profile-scope.json",
+        "https://ui.doksam.com/r/aria/return-curve.json",
+        "https://ui.doksam.com/r/aria/route-error.json",
+        "https://ui.doksam.com/r/aria/route-loading.json",
+        "https://ui.doksam.com/r/aria/sparkline.json",
+        "https://ui.doksam.com/r/aria/table-sortable.json"
+      ],
+      "files": [
+        {
+          "path": "app/templates/trading/error.tsx",
+          "type": "registry:page",
+          "target": "app/templates/trading/error.tsx"
+        },
+        {
+          "path": "app/templates/trading/layout.tsx",
+          "type": "registry:page",
+          "target": "app/templates/trading/layout.tsx"
+        },
+        {
+          "path": "app/templates/trading/loading.tsx",
+          "type": "registry:page",
+          "target": "app/templates/trading/loading.tsx"
+        },
+        {
+          "path": "app/templates/trading/page.tsx",
+          "type": "registry:page",
+          "target": "app/templates/trading/page.tsx"
+        },
+        {
+          "path": "app/templates/trading/_components/holdings-table.tsx",
+          "type": "registry:page",
+          "target": "app/templates/trading/_components/holdings-table.tsx"
+        },
+        {
+          "path": "app/templates/trading/_components/trading-nav.tsx",
+          "type": "registry:page",
+          "target": "app/templates/trading/_components/trading-nav.tsx"
+        },
+        {
+          "path": "app/templates/trading/[symbol]/error.tsx",
+          "type": "registry:page",
+          "target": "app/templates/trading/[symbol]/error.tsx"
+        },
+        {
+          "path": "app/templates/trading/[symbol]/loading.tsx",
+          "type": "registry:page",
+          "target": "app/templates/trading/[symbol]/loading.tsx"
+        },
+        {
+          "path": "app/templates/trading/[symbol]/page.tsx",
+          "type": "registry:page",
+          "target": "app/templates/trading/[symbol]/page.tsx"
+        },
+        {
+          "path": "app/templates/trading/watchlist/error.tsx",
+          "type": "registry:page",
+          "target": "app/templates/trading/watchlist/error.tsx"
+        },
+        {
+          "path": "app/templates/trading/watchlist/loading.tsx",
+          "type": "registry:page",
+          "target": "app/templates/trading/watchlist/loading.tsx"
+        },
+        {
+          "path": "app/templates/trading/watchlist/page.tsx",
+          "type": "registry:page",
+          "target": "app/templates/trading/watchlist/page.tsx"
+        },
+        {
+          "path": "lib/templates/trading-data.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "theme-storage",
+      "type": "registry:lib",
+      "title": "Theme Storage",
+      "description": "테마·프로필·로케일 선택을 localStorage 에 담을 때 쓰는 키와 안전한 읽기/쓰기 헬퍼. 서버 렌더와 클라이언트 하이드레이션 사이에서 값이 어긋나지 않도록 초기화 순서를 고정한다.",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "lib/theme-storage.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "tooltip-icon-button",
+      "type": "registry:component",
+      "title": "Tooltip Icon Button",
+      "description": "아이콘 전용 버튼 — Tooltip 래핑과 aria-label을 tip 하나로 강제해서 접근성 실수를 구조적으로 막는다. app/layout.tsx 최상단에 TooltipProvider가 이미 있어야 한다.",
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/button.json",
+        "https://ui.doksam.com/r/aria/tooltip.json"
+      ],
+      "files": [
+        {
+          "path": "components/tooltip-icon-button.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "tree-view",
+      "type": "registry:component",
+      "title": "Tree View",
+      "description": "범용 접이식 트리(키보드).",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "files": [
+        {
+          "path": "components/tree-view.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "eslint-plugin",
+      "type": "registry:file",
+      "title": "ESLint Plugin (표준 준수 검사)",
+      "description": "ui.doksam.com 표준의 불변 조항 중 정적으로 판정 가능한 것을 소비 프로젝트의 IDE·CI 에서 강제하는 ESLint 플러그인. 규칙 5종(하드코딩 색·이모지 아이콘·외부 URL·components/ui 중첩·라우트 경계). 런타임 의존성 없이 평문 ESM 이라 빌드 단계가 없다.",
+      "files": [
+        {
+          "path": "tools/eslint-doksam/index.d.mts",
+          "type": "registry:file",
+          "target": "tools/eslint-doksam/index.d.mts"
+        },
+        {
+          "path": "tools/eslint-doksam/index.mjs",
+          "type": "registry:file",
+          "target": "tools/eslint-doksam/index.mjs"
+        },
+        {
+          "path": "tools/eslint-doksam/meta.d.mts",
+          "type": "registry:file",
+          "target": "tools/eslint-doksam/meta.d.mts"
+        },
+        {
+          "path": "tools/eslint-doksam/meta.mjs",
+          "type": "registry:file",
+          "target": "tools/eslint-doksam/meta.mjs"
+        },
+        {
+          "path": "tools/eslint-doksam/rules/no-emoji-icon.mjs",
+          "type": "registry:file",
+          "target": "tools/eslint-doksam/rules/no-emoji-icon.mjs"
+        },
+        {
+          "path": "tools/eslint-doksam/rules/no-external-url.mjs",
+          "type": "registry:file",
+          "target": "tools/eslint-doksam/rules/no-external-url.mjs"
+        },
+        {
+          "path": "tools/eslint-doksam/rules/no-hardcoded-color.mjs",
+          "type": "registry:file",
+          "target": "tools/eslint-doksam/rules/no-hardcoded-color.mjs"
+        },
+        {
+          "path": "tools/eslint-doksam/rules/no-nested-ui-dir.mjs",
+          "type": "registry:file",
+          "target": "tools/eslint-doksam/rules/no-nested-ui-dir.mjs"
+        },
+        {
+          "path": "tools/eslint-doksam/rules/require-route-boundaries.mjs",
+          "type": "registry:file",
+          "target": "tools/eslint-doksam/rules/require-route-boundaries.mjs"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "compliance-callout",
+      "type": "registry:component",
+      "title": "Compliance Callout",
+      "description": "근거 규정 번호 + 대상 조건 + 요구 행위 + 기한 + 액션 버튼을 한 덩어리로 보여주는 업무 규칙 안내 콜아웃. 심각도 3단은 --warning/--destructive 시맨틱 토큰만 쓴다.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/alert.json",
+        "https://ui.doksam.com/r/aria/badge.json",
+        "https://ui.doksam.com/r/aria/button.json"
+      ],
+      "files": [
+        {
+          "path": "components/compliance-callout.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "section-panel-header",
+      "type": "registry:component",
+      "title": "Section Panel Header",
+      "description": "카드 헤더 자리에 들어가는 아이콘 + 제목 + 우측 메타/필터 슬롯 조합. 좁은 폭에서는 우측 슬롯이 제목 아래로 줄바꿈된다.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/card.json"
+      ],
+      "files": [
+        {
+          "path": "components/section-panel-header.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "page-header",
+      "type": "registry:component",
+      "title": "Page Header",
+      "description": "페이지 상단 제목 + 우측 슬롯 + 설명 조합. 제목 옆 슬롯에는 상태 배지·기준시각 칩처럼 제목을 보충하는 표시를 둔다.",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/page-header.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "empty-state",
+      "type": "registry:component",
+      "title": "Empty State",
+      "description": "데이터가 없거나 아직 생성되지 않은 자리에 놓는 빈 상태 블록. 아이콘·제목·설명·다음 행동 버튼을 한 묶음으로 배치한다.",
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/button.json"
+      ],
+      "files": [
+        {
+          "path": "components/empty-state.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "sticky-actionbar",
+      "type": "registry:component",
+      "title": "Sticky Actionbar",
+      "description": "화면(또는 스크롤 컨테이너) 하단에 sticky 로 붙는 주 액션 바. 안전영역·모바일 키보드를 고려해 fixed 대신 sticky 를 쓰고, 파괴적/보조/주 액션의 배치 순서를 고정한다.",
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/button.json"
+      ],
+      "files": [
+        {
+          "path": "components/sticky-actionbar.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "draft-review-panel",
+      "type": "registry:component",
+      "title": "Draft Review Panel",
+      "description": "LLM이 섹션별로 생성한 초안을 사람이 검토·가필해 확정하는 패널. 문서 종류는 탭으로, 섹션 편집은 인라인 토글로 전환하며 편집 상태는 컴포넌트가 직접 소유해 섹션·탭 전환에도 유실되지 않는다.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/badge.json",
+        "https://ui.doksam.com/r/aria/badge-extended.json",
+        "https://ui.doksam.com/r/aria/button.json",
+        "https://ui.doksam.com/r/aria/card.json",
+        "https://ui.doksam.com/r/aria/section-panel-header.json",
+        "https://ui.doksam.com/r/aria/sticky-actionbar.json",
+        "https://ui.doksam.com/r/aria/tabs.json",
+        "https://ui.doksam.com/r/aria/textarea.json"
+      ],
+      "files": [
+        {
+          "path": "components/patterns/draft-review-panel/draft-review-panel.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-ews-dashboard",
+      "type": "registry:block",
+      "title": "EWS Dashboard 템플릿",
+      "description": "finance 프로필 · Ivory · Noto Sans KR · dashboard-grid 원형. 여신 조기경보 홈 대시보드 — top-nav 셸 아래로 규정 콜아웃·KPI 4장·등급 분포 도넛·긴급 처리 차주 표를 배치합니다. 등급 색은 --risk-* 토큰으로만 칠하고 등급 문구와 Tier 번호를 항상 함께 실어 색 외 두 번째 채널을 보장합니다.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10",
+        "recharts@3.8.0"
+      ],
+      "files": [
+        {
+          "path": "app/templates/ews-dashboard/error.tsx",
+          "type": "registry:page",
+          "target": "app/templates/ews-dashboard/error.tsx"
+        },
+        {
+          "path": "app/templates/ews-dashboard/layout.tsx",
+          "type": "registry:page",
+          "target": "app/templates/ews-dashboard/layout.tsx"
+        },
+        {
+          "path": "app/templates/ews-dashboard/loading.tsx",
+          "type": "registry:page",
+          "target": "app/templates/ews-dashboard/loading.tsx"
+        },
+        {
+          "path": "app/templates/ews-dashboard/page.tsx",
+          "type": "registry:page",
+          "target": "app/templates/ews-dashboard/page.tsx"
+        },
+        {
+          "path": "app/templates/ews-dashboard/_components/ews-kpi-row.tsx",
+          "type": "registry:page",
+          "target": "app/templates/ews-dashboard/_components/ews-kpi-row.tsx"
+        },
+        {
+          "path": "app/templates/ews-dashboard/_components/grade-distribution-card.tsx",
+          "type": "registry:page",
+          "target": "app/templates/ews-dashboard/_components/grade-distribution-card.tsx"
+        },
+        {
+          "path": "app/templates/ews-dashboard/_components/urgent-borrowers-card.tsx",
+          "type": "registry:page",
+          "target": "app/templates/ews-dashboard/_components/urgent-borrowers-card.tsx"
+        },
+        {
+          "path": "lib/templates/ews-data.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/badge.json",
+        "https://ui.doksam.com/r/aria/button.json",
+        "https://ui.doksam.com/r/aria/card.json",
+        "https://ui.doksam.com/r/aria/chart.json",
+        "https://ui.doksam.com/r/aria/compliance-callout.json",
+        "https://ui.doksam.com/r/aria/finance-format-won.json",
+        "https://ui.doksam.com/r/aria/finance-rate.json",
+        "https://ui.doksam.com/r/aria/page-header.json",
+        "https://ui.doksam.com/r/aria/party-identity-cell.json",
+        "https://ui.doksam.com/r/aria/profile-scope.json",
+        "https://ui.doksam.com/r/aria/risk-grade-badge.json",
+        "https://ui.doksam.com/r/aria/risk-table.json",
+        "https://ui.doksam.com/r/aria/risk-tokens.json",
+        "https://ui.doksam.com/r/aria/route-error.json",
+        "https://ui.doksam.com/r/aria/route-loading.json",
+        "https://ui.doksam.com/r/aria/section-panel-header.json",
+        "https://ui.doksam.com/r/aria/top-nav-shell.json"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "template-ews-diagnosis",
+      "type": "registry:block",
+      "title": "EWS Diagnosis 템플릿",
+      "description": "finance 프로필 · Ivory · Noto Sans KR · split-pane 원형. 여신 조기경보 경보 원인 진단 상세 — 좌측 차주 목록이 곧 내비게이션이고 선택은 우측 상세만 교체합니다. 기여 변수 랭킹·근거 감사 추적·자료 수집 현황을 EWS Dashboard 와 같은 파츠 집합으로만 조립합니다.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "files": [
+        {
+          "path": "app/templates/ews-diagnosis/error.tsx",
+          "type": "registry:page",
+          "target": "app/templates/ews-diagnosis/error.tsx"
+        },
+        {
+          "path": "app/templates/ews-diagnosis/layout.tsx",
+          "type": "registry:page",
+          "target": "app/templates/ews-diagnosis/layout.tsx"
+        },
+        {
+          "path": "app/templates/ews-diagnosis/loading.tsx",
+          "type": "registry:page",
+          "target": "app/templates/ews-diagnosis/loading.tsx"
+        },
+        {
+          "path": "app/templates/ews-diagnosis/page.tsx",
+          "type": "registry:page",
+          "target": "app/templates/ews-diagnosis/page.tsx"
+        },
+        {
+          "path": "app/templates/ews-diagnosis/_components/borrower-list-pane.tsx",
+          "type": "registry:page",
+          "target": "app/templates/ews-diagnosis/_components/borrower-list-pane.tsx"
+        },
+        {
+          "path": "app/templates/ews-diagnosis/_components/collection-status-card.tsx",
+          "type": "registry:page",
+          "target": "app/templates/ews-diagnosis/_components/collection-status-card.tsx"
+        },
+        {
+          "path": "app/templates/ews-diagnosis/_components/evidence-trail-card.tsx",
+          "type": "registry:page",
+          "target": "app/templates/ews-diagnosis/_components/evidence-trail-card.tsx"
+        },
+        {
+          "path": "app/templates/ews-diagnosis/_components/factor-ranking-card.tsx",
+          "type": "registry:page",
+          "target": "app/templates/ews-diagnosis/_components/factor-ranking-card.tsx"
+        },
+        {
+          "path": "lib/templates/ews-data.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/audit-code-tag.json",
+        "https://ui.doksam.com/r/aria/badge.json",
+        "https://ui.doksam.com/r/aria/button.json",
+        "https://ui.doksam.com/r/aria/card.json",
+        "https://ui.doksam.com/r/aria/contribution-meter.json",
+        "https://ui.doksam.com/r/aria/empty-state.json",
+        "https://ui.doksam.com/r/aria/page-header.json",
+        "https://ui.doksam.com/r/aria/party-identity-cell.json",
+        "https://ui.doksam.com/r/aria/profile-scope.json",
+        "https://ui.doksam.com/r/aria/progress.json",
+        "https://ui.doksam.com/r/aria/risk-grade-badge.json",
+        "https://ui.doksam.com/r/aria/risk-table.json",
+        "https://ui.doksam.com/r/aria/risk-tokens.json",
+        "https://ui.doksam.com/r/aria/route-error.json",
+        "https://ui.doksam.com/r/aria/route-loading.json",
+        "https://ui.doksam.com/r/aria/section-panel-header.json",
+        "https://ui.doksam.com/r/aria/sticky-actionbar.json",
+        "https://ui.doksam.com/r/aria/top-nav-shell.json"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "concept-card",
+      "type": "registry:component",
+      "title": "Concept Card",
+      "description": "어려운 개념 하나를 순번 + 제목 + 등가물 헤더, 한 줄 비유, 주의 마커가 붙는 불릿 목록으로 풀어내는 교육용 카드.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/card.json"
+      ],
+      "files": [
+        {
+          "path": "components/patterns/concept-explainer/concept-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "flow-diagram",
+      "type": "registry:component",
+      "title": "Flow Diagram",
+      "description": "진입점(점선 알약) → 관문(gate) → 실행 노드/유닛으로 이어지는 세로 아키텍처 흐름 도식. 단계 위계를 색이 아니라 tone 2단계의 강도로 표현한다.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/patterns/concept-explainer/flow-diagram.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "trouble-table",
+      "type": "registry:component",
+      "title": "Trouble Table",
+      "description": "증상 ▶ 확인 지점의 3열 트러블슈팅 대응표. 좁은 화면에서는 화살표를 숨기고 세로로 스택한다.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/patterns/concept-explainer/trouble-table.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "kpi-card-grid",
+      "type": "registry:component",
+      "title": "KPI Card Grid",
+      "description": "값(금액/건수/비율) + 전기 대비 증감 + 미니 스파크라인을 담은 지표 카드 그리드. 증감 색은 한국식 관례를 따르는 gain/loss 토큰만 쓴다.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/card.json",
+        "https://ui.doksam.com/r/aria/finance-format-won.json",
+        "https://ui.doksam.com/r/aria/finance-rate.json",
+        "https://ui.doksam.com/r/aria/sparkline.json"
+      ],
+      "files": [
+        {
+          "path": "components/patterns/stats/kpi-card-grid.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "kpi-compact-row",
+      "type": "registry:component",
+      "title": "KPI Compact Row",
+      "description": "스파크라인 없이 라벨·값·증감만 한 줄로 배치하는 밀도 높은 지표 행. 지표가 많거나 세로 공간이 좁은 운영 대시보드 상단용.",
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/card.json",
+        "https://ui.doksam.com/r/aria/finance-rate.json"
+      ],
+      "files": [
+        {
+          "path": "components/patterns/stats/kpi-compact-row.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "activity-timeline",
+      "type": "registry:component",
+      "title": "Activity Timeline",
+      "description": "아이콘 노드 + 시각 + 제목/설명으로 구성하고 날짜로 그룹 짓는 세로 활동 타임라인. 상태 4종의 색은 같은 시맨틱 토큰으로 묶는다.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/patterns/timeline/activity-timeline.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "compact-timeline",
+      "type": "registry:component",
+      "title": "Compact Timeline",
+      "description": "날짜 그룹 없이 단일 프로세스의 진행 이력을 좁은 폭에 담는 축약 타임라인.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/patterns/timeline/compact-timeline.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "upload-dropzone",
+      "type": "registry:component",
+      "title": "Upload Dropzone",
+      "description": "클릭·드래그 두 진입 경로를 label + sr-only input 하나로 처리하는 드롭존과, 진행률·상태 배지·삭제를 갖춘 업로드 목록. 업로드 자체는 호출부가 수행한다.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/badge.json",
+        "https://ui.doksam.com/r/aria/button.json",
+        "https://ui.doksam.com/r/aria/progress.json"
+      ],
+      "files": [
+        {
+          "path": "components/patterns/file-upload/upload-dropzone.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "faceted-filter",
+      "type": "registry:component",
+      "title": "Faceted Filter",
+      "description": "2단계(그룹 → 서브카테고리) 칩 필터. 카운트 배지와 그룹 강조색을 붙이고 선택 상태는 부모가 소유한다.",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/patterns/faceted-filter/faceted-filter.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "chip-input",
+      "type": "registry:component",
+      "title": "Chip Input",
+      "description": "자동 포맷팅 입력 → 펜딩 칩 변환 → 부모 제출 패턴. 붙여넣기로 여러 값을 한 번에 파싱하고 중복·형식 오류를 사전 검증해 몇 건이 왜 빠졌는지 알린다.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/button.json",
+        "https://ui.doksam.com/r/aria/input.json"
+      ],
+      "files": [
+        {
+          "path": "components/patterns/verified/chip-input.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "search-filter",
+      "type": "registry:component",
+      "title": "Search Filter",
+      "description": "검색어 + 드롭다운 필터로 구성하는 목록 상단 검색바. 상태를 부모가 소유하는 controlled 컴포넌트라 URL 동기화·서버 재조회에 그대로 얹는다.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/button.json",
+        "https://ui.doksam.com/r/aria/input.json",
+        "https://ui.doksam.com/r/aria/select.json"
+      ],
+      "files": [
+        {
+          "path": "components/patterns/form-input/search-filter.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "pricing-table",
+      "type": "registry:component",
+      "title": "Pricing Table",
+      "description": "티어 가격 카드 + 월/연 결제 토글. 가격은 항상 월 환산으로 표기하고 추천 티어는 ring 강조 + 배지로 구분한다.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/badge.json",
+        "https://ui.doksam.com/r/aria/button.json",
+        "https://ui.doksam.com/r/aria/card.json",
+        "https://ui.doksam.com/r/aria/label.json",
+        "https://ui.doksam.com/r/aria/switch.json"
+      ],
+      "files": [
+        {
+          "path": "components/patterns/pricing/pricing-table.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Accordion 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "dependencies": [
+        "lucide-react@^1.24.0",
+        "react-aria-components@^1.23.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "Alert 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ],
+      "files": [
+        {
+          "path": "components/ui/alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "Alert Dialog",
+      "description": "Alert Dialog 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "dependencies": [
+        "react-aria-components@^1.23.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/alert-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/button.json"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "aspect-ratio",
+      "type": "registry:ui",
+      "title": "Aspect Ratio",
+      "description": "Aspect Ratio 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "files": [
+        {
+          "path": "components/ui/aspect-ratio.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "attachment",
+      "type": "registry:ui",
+      "title": "Attachment",
+      "description": "Attachment 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ],
+      "files": [
+        {
+          "path": "components/ui/attachment.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/button.json"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "Avatar 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "files": [
+        {
+          "path": "components/ui/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "Badge 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ],
+      "files": [
+        {
+          "path": "components/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "Breadcrumb 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "dependencies": [
+        "lucide-react@^1.24.0",
+        "react-aria-components@^1.23.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/breadcrumb.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "bubble",
+      "type": "registry:ui",
+      "title": "Bubble",
+      "description": "Bubble 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ],
+      "files": [
+        {
+          "path": "components/ui/bubble.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Button 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "react-aria-components@^1.23.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button Group",
+      "description": "Button Group 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ],
+      "files": [
+        {
+          "path": "components/ui/button-group.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/separator.json"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "Calendar 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.24.0",
+        "react-aria-components@^1.23.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/calendar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/button.json",
+        "https://ui.doksam.com/r/aria/select.json"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Card 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "files": [
+        {
+          "path": "components/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "Carousel 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "dependencies": [
+        "embla-carousel-react@^8.6.0",
+        "lucide-react@^1.24.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/carousel.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/button.json"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "chart",
+      "type": "registry:ui",
+      "title": "Chart",
+      "description": "Chart 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "dependencies": [
+        "recharts@3.8.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "Checkbox 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "dependencies": [
+        "lucide-react@^1.24.0",
+        "react-aria-components@^1.23.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "Collapsible 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "dependencies": [
+        "react-aria-components@^1.23.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/collapsible.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "Combobox 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "dependencies": [
+        "lucide-react@^1.24.0",
+        "react-aria-components@^1.23.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/combobox.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/button.json",
+        "https://ui.doksam.com/r/aria/input-group.json"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command",
+      "description": "Command 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "dependencies": [
+        "lucide-react@^1.24.0",
+        "react-aria-components@^1.23.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/command.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/dialog.json",
+        "https://ui.doksam.com/r/aria/input-group.json"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context Menu",
+      "description": "Context Menu 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.24.0",
+        "react-aria-components@^1.23.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/context-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "Dialog 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "dependencies": [
+        "lucide-react@^1.24.0",
+        "react-aria-components@^1.23.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/button.json"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "direction",
+      "type": "registry:ui",
+      "title": "Direction",
+      "description": "Direction 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "dependencies": [
+        "react-aria-components@^1.23.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/direction.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "Drawer 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "dependencies": [
+        "@base-ui/react@^1.6.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/drawer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "description": "Dropdown Menu 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.24.0",
+        "react-aria-components@^1.23.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "empty",
+      "type": "registry:ui",
+      "title": "Empty",
+      "description": "Empty 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ],
+      "files": [
+        {
+          "path": "components/ui/empty.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "Field 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ],
+      "files": [
+        {
+          "path": "components/ui/field.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/label.json",
+        "https://ui.doksam.com/r/aria/separator.json"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "Hover Card",
+      "description": "Hover Card 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "dependencies": [
+        "react-aria-components@^1.23.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/hover-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "Input 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "dependencies": [
+        "react-aria-components@^1.23.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input Group",
+      "description": "Input Group 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "react-aria-components@^1.23.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/input-group.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/button.json",
+        "https://ui.doksam.com/r/aria/input.json",
+        "https://ui.doksam.com/r/aria/textarea.json"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "input-otp",
+      "type": "registry:ui",
+      "title": "Input Otp",
+      "description": "Input Otp 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "dependencies": [
+        "input-otp@^1.4.2",
+        "lucide-react@^1.24.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/input-otp.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "item",
+      "type": "registry:ui",
+      "title": "Item",
+      "description": "Item 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "react-aria-components@^1.23.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/item.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/separator.json"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "Kbd 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "dependencies": [
+        "react-aria-components@^1.23.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "Label 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "dependencies": [
+        "react-aria-components@^1.23.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/label.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "marker",
+      "type": "registry:ui",
+      "title": "Marker",
+      "description": "Marker 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ],
+      "files": [
+        {
+          "path": "components/ui/marker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "message",
+      "type": "registry:ui",
+      "title": "Message",
+      "description": "Message 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "files": [
+        {
+          "path": "components/ui/message.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "message-scroller",
+      "type": "registry:ui",
+      "title": "Message Scroller",
+      "description": "Message Scroller 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "dependencies": [
+        "@shadcn/react@^0.2.1",
+        "lucide-react@^1.24.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/message-scroller.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/button.json"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "native-select",
+      "type": "registry:ui",
+      "title": "Native Select",
+      "description": "Native Select 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "dependencies": [
+        "lucide-react@^1.24.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/native-select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Pagination 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "dependencies": [
+        "lucide-react@^1.24.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/pagination.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/button.json"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "Popover 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "dependencies": [
+        "react-aria-components@^1.23.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "Progress 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "dependencies": [
+        "react-aria-components@^1.23.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "description": "Radio Group 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "dependencies": [
+        "react-aria-components@^1.23.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "resizable",
+      "type": "registry:ui",
+      "title": "Resizable",
+      "description": "Resizable 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "dependencies": [
+        "react-resizable-panels@^4.12.1"
+      ],
+      "files": [
+        {
+          "path": "components/ui/resizable.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "Scroll Area",
+      "description": "Scroll Area 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "files": [
+        {
+          "path": "components/ui/scroll-area.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Select 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "dependencies": [
+        "lucide-react@^1.24.0",
+        "react-aria-components@^1.23.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/input-group.json"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "Separator 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "dependencies": [
+        "react-aria-components@^1.23.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/separator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "Sheet 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "dependencies": [
+        "lucide-react@^1.24.0",
+        "react-aria-components@^1.23.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/sheet.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/button.json"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "Sidebar 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.24.0",
+        "react-aria-components@^1.23.0"
+      ],
+      "files": [
+        {
+          "path": "hooks/use-mobile.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "components/ui/sidebar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/button.json",
+        "https://ui.doksam.com/r/aria/input.json",
+        "https://ui.doksam.com/r/aria/separator.json",
+        "https://ui.doksam.com/r/aria/sheet.json",
+        "https://ui.doksam.com/r/aria/skeleton.json",
+        "https://ui.doksam.com/r/aria/tooltip.json"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Skeleton 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "files": [
+        {
+          "path": "components/ui/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "Slider 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "dependencies": [
+        "react-aria-components@^1.23.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "sonner",
+      "type": "registry:ui",
+      "title": "Sonner",
+      "description": "Sonner 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "dependencies": [
+        "lucide-react@^1.24.0",
+        "next-themes@^0.4.6",
+        "sonner@^2.0.7"
+      ],
+      "files": [
+        {
+          "path": "components/ui/sonner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "Spinner 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "dependencies": [
+        "lucide-react@^1.24.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "Switch 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "dependencies": [
+        "react-aria-components@^1.23.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Table 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "dependencies": [
+        "react-aria-components@^1.23.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Tabs 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "react-aria-components@^1.23.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "Textarea 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "dependencies": [
+        "react-aria-components@^1.23.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "toggle",
+      "type": "registry:ui",
+      "title": "Toggle",
+      "description": "Toggle 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "react-aria-components@^1.23.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/toggle.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "title": "Toggle Group",
+      "description": "Toggle Group 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "react-aria-components@^1.23.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/toggle-group.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/aria/toggle.json"
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "Tooltip 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+      "dependencies": [
+        "react-aria-components@^1.23.0"
+      ],
+      "files": [
+        {
+          "path": "components/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hover-card",
+  "title": "Hover Card",
+  "description": "Hover Card 프리미티브 (React Aria / aria-nova). 카탈로그가 검증한 동일 파일을 배포한다.",
+  "dependencies": [
+    "react-aria-components@^1.23.0"
+  ],
+  "files": [
+    {
+      "path": "components/ui/hover-card.tsx",
+      "content": "\"use client\"\n\nimport { cn } from \"@/lib/utils\"\nimport {\n  Popover as PopoverPrimitive,\n  PreviewTrigger as PreviewTriggerPrimitive,\n  type PopoverProps as PopoverPrimitiveProps,\n  type PreviewTriggerProps,\n} from \"react-aria-components\"\n\nfunction HoverCardTrigger({ children, ...props }: PreviewTriggerProps) {\n  return (\n    <PreviewTriggerPrimitive data-slot=\"hover-card-trigger\" {...props}>\n      {children}\n    </PreviewTriggerPrimitive>\n  )\n}\n\nfunction HoverCard({\n  className,\n  placement = \"bottom\",\n  offset = 4,\n  crossOffset = 0,\n  ...props\n}: Omit<PopoverPrimitiveProps, \"className\"> & {\n  className?: string\n}) {\n  return (\n    <PopoverPrimitive\n      data-slot=\"hover-card-content\"\n      placement={placement}\n      offset={offset}\n      crossOffset={crossOffset}\n      className={cn(\n        \"z-50 w-64 origin-(--trigger-anchor-point) rounded-lg bg-popover p-2.5 text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-hidden duration-100 data-entering:animate-in data-entering:fade-in-0 data-entering:zoom-in-95 data-exiting:animate-out data-exiting:fade-out-0 data-exiting:zoom-out-95 data-[placement=bottom]:slide-in-from-top-2 data-[placement=left]:slide-in-from-right-2 data-[placement=right]:slide-in-from-left-2 data-[placement=top]:slide-in-from-bottom-2\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport { HoverCard, HoverCardTrigger }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -111,6 +111,8 @@
   "chrome.contributionMeter.increase": "위험 상승 요인",
   "chrome.copy.done": "복사됨",
   "chrome.copy.label": "복사",
+  "chrome.detail.baseSelector": "UI 베이스 선택",
+  "chrome.detail.baseUnsupported": "{base} 미지원",
   "chrome.detail.code": "코드",
   "chrome.detail.copyCode": "코드 복사",
   "chrome.detail.copyInstall": "설치 커맨드 복사",

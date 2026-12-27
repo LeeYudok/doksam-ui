@@ -229,13 +229,12 @@ export function generateProfileCode(profile: BrandProfile): string {
     ...(corner.control === corner.surface
       ? []
       : [
-          `[data-corner="${corner.name}"] :is(.group\\/button, [data-slot="input"], [data-slot="select-trigger"], [data-slot="textarea"], [data-slot="toggle"], [data-slot="toggle-group-item"]) {`,
+          `[data-corner="${corner.name}"] :is(.group\\/button, [data-slot="input"], [data-slot="select-trigger"], [data-slot="textarea"], [data-slot="toggle"], [data-slot="toggle-group-item"]):not([data-day]) {`,
           "  border-radius: var(--radius-control);",
           "}",
-          // 캘린더 내비 버튼은 Button 컴포넌트가 아니라 buttonVariants() 를 className
-          // 으로만 쓰기 때문에 data-slot="button" 이 찍히지 않아 위 규칙이 안 걸린다.
-          // 슬롯 대신 캘린더 하위 버튼을 직접 잡는다. 크기는 격자 정렬 때문에 그대로 둔다.
-          `[data-corner="${corner.name}"] [data-slot="calendar"] button {`,
+          // 캘린더 내비 버튼은 pill 계열에서 다른 컨트롤과 같은 반경을 받아야 한다.
+          // 날짜 셀까지 잡으면 범위 선택 연결이 끊어지므로 내비 버튼만 지정한다(#47 M1).
+          `[data-corner="${corner.name}"] [data-slot="calendar"] :is(.rdp-button_previous, .rdp-button_next) {`,
           "  border-radius: var(--radius-control);",
           "}",
         ]),

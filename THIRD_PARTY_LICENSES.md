@@ -46,8 +46,39 @@ SOFTWARE.
 - License: MIT
 
 Used as a dependency for accessible, unstyled UI primitives underlying several
-components in `components/ui/`. See the upstream repository for the full
-license text and copyright notice.
+components in `components/ui/` (default `base-nova` base). See the upstream
+repository for the full license text and copyright notice.
+
+## Radix UI
+
+- Project: https://github.com/radix-ui/primitives
+- License: MIT
+
+Used as a devDependency for typechecking and building the `radix-nova`
+multi-base registry variant under `registry/bases/radix/`.
+
+## Vaul
+
+- Project: https://github.com/emilkowalski/vaul
+- License: MIT
+
+Used by the `radix-nova` Drawer primitive under `registry/bases/radix/`.
+
+## React Aria Components
+
+- Project: https://github.com/adobe/react-spectrum
+- License: Apache-2.0
+
+Used as a devDependency for typechecking and building the `aria-nova`
+multi-base registry variant under `registry/bases/aria/`.
+
+## @internationalized/date
+
+- Project: https://github.com/adobe/react-spectrum
+- License: Apache-2.0
+
+Used as a devDependency by the `aria-nova` `DatePicker` and `DateRangePicker`
+overrides under `registry/bases/aria/`.
 
 ## Phosphor Icons
 

@@ -38,5 +38,6 @@ export const PERSONALITY_MOTION_STORAGE_KEY = "doksam-ui-personality-motion";
  */
 export const CORNER_STORAGE_KEY = "doksam-ui-corner";
 export const TYPE_CONTRAST_STORAGE_KEY = "doksam-ui-type-contrast";
+export const REGISTRY_BASE_STORAGE_KEY = "doksam-ui-registry-base";
 
 export type ThemeMode = "light" | "dark";

@@ -15,6 +15,7 @@
  */
 import fs from "node:fs"
 import path from "node:path"
+import { fileURLToPath } from "node:url"
 
 import ts from "typescript"
 
@@ -84,13 +85,11 @@ export function trimMessages(full: Record<string, string>, used: Set<string>): R
 
 const LOCALES = ["en", "ja", "zh", "es"] as const
 
-function main() {
-  const registry = readRegistry()
+export function trimProviderInDir(outDir: string, registry = readRegistry()): void {
   const used = usedMessageKeys(registry)
-
-  const providerPath = path.join(REPO_ROOT, "public/r/i18n-provider.json")
+  const providerPath = path.join(outDir, "i18n-provider.json")
   if (!fs.existsSync(providerPath)) {
-    console.log("public/r/i18n-provider.json 이 없다 — registry:build(shadcn build) 를 먼저 돌려라.")
+    console.log(`${path.relative(REPO_ROOT, providerPath)} 이 없다 — 건너뜀.`)
     return
   }
   const provider = JSON.parse(fs.readFileSync(providerPath, "utf8")) as {
@@ -106,7 +105,7 @@ function main() {
     const trimmed = trimMessages(full, used)
 
     const entry = provider.files.find((f) => f.path === relPath)
-    if (!entry) throw new Error(`i18n-provider.json 에 ${relPath} 항목이 없다`)
+    if (!entry) throw new Error(`${providerPath} 에 ${relPath} 항목이 없다`)
     before += (entry.content ?? "").length
     entry.content = JSON.stringify(trimmed, null, 2) + "\n"
     after += entry.content.length
@@ -114,11 +113,21 @@ function main() {
 
   fs.writeFileSync(providerPath, JSON.stringify(provider, null, 2) + "\n")
   console.log(
-    `i18n-trim: 사용 키 ${used.size}개 — i18n-provider 사전 ${before.toLocaleString()}B → ${after.toLocaleString()}B`,
+    `i18n-trim (${path.relative(REPO_ROOT, outDir)}): 사용 키 ${used.size}개 — ${before.toLocaleString()}B → ${after.toLocaleString()}B`,
   )
 }
 
+function main() {
+  const registry = readRegistry()
+  for (const rel of ["public/r", "public/r/base", "public/r/radix", "public/r/aria"]) {
+    const dir = path.join(REPO_ROOT, rel)
+    if (fs.existsSync(path.join(dir, "i18n-provider.json"))) {
+      trimProviderInDir(dir, registry)
+    }
+  }
+}
+
 // ESM 직접 실행 판별 — sync-ui-items.ts 와 같은 관례.
-if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))) {
   main()
 }

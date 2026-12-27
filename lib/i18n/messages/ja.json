@@ -111,6 +111,8 @@
   "chrome.contributionMeter.increase": "リスクを上げる要因",
   "chrome.copy.done": "コピーしました",
   "chrome.copy.label": "コピー",
+  "chrome.detail.baseSelector": "UIベースを選択",
+  "chrome.detail.baseUnsupported": "{base} 非対応",
   "chrome.detail.code": "コード",
   "chrome.detail.copyCode": "コードをコピー",
   "chrome.detail.copyInstall": "インストールコマンドをコピー",

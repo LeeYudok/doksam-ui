@@ -1,0 +1,42 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "i18n-provider",
+  "title": "I18n Provider",
+  "description": "로케일 4종(ko·en·ja·zh·es) 메시지 사전과 로케일 선택을 담는 Context Provider. 외부 i18n 의존성 없이 동작하며 선택은 localStorage 에 남는다.",
+  "registryDependencies": [
+    "https://ui.doksam.com/r/radix/theme-storage.json"
+  ],
+  "files": [
+    {
+      "path": "components/i18n-provider.tsx",
+      "content": "\"use client\";\n\nimport { createContext, useCallback, useContext, useEffect, useMemo, useState } from \"react\";\nimport type { ReactNode } from \"react\";\n\nimport { DEFAULT_LOCALE, getMessage, isLocale, type Locale } from \"@/lib/i18n\";\nimport { LOCALE_STORAGE_KEY } from \"@/lib/theme-storage\";\n\ninterface I18nContextValue {\n  locale: Locale;\n  setLocale: (locale: Locale) => void;\n  t: (key: string, koDefault: string, params?: Record<string, string | number>) => string;\n}\n\n/** \"{n}\" 형태 플레이스홀더를 params 값으로 치환한다. */\nfunction interpolate(text: string, params?: Record<string, string | number>): string {\n  if (!params) return text;\n  return text.replace(/\\{(\\w+)\\}/g, (m, name: string) =>\n    name in params ? String(params[name]) : m,\n  );\n}\n\nconst I18nContext = createContext<I18nContextValue | null>(null);\n\n/**\n * 로케일 컨텍스트 — use-font-preset 과 같은 mount-sync 패턴.\n * 서버/첫 클라 렌더는 ko 로 고정하고, mount 후 <html lang>(FOUC 인라인\n * 스크립트가 세팅)으로 동기화한다. 비ko 로케일은 hydration 후 적용되므로\n * 짧은 ko 플래시가 허용 스펙이다(#48).\n */\nexport function I18nProvider({ children }: Readonly<{ children: ReactNode }>) {\n  const [locale, setLocaleState] = useState<Locale>(DEFAULT_LOCALE);\n\n  useEffect(() => {\n    const docLang = document.documentElement.lang;\n    // eslint-disable-next-line react-hooks/set-state-in-effect\n    if (isLocale(docLang)) setLocaleState(docLang);\n  }, []);\n\n  const setLocale = useCallback((next: Locale) => {\n    globalThis.localStorage.setItem(LOCALE_STORAGE_KEY, next);\n    document.documentElement.lang = next;\n    setLocaleState(next);\n  }, []);\n\n  const t = useCallback(\n    (key: string, koDefault: string, params?: Record<string, string | number>) =>\n      interpolate(getMessage(locale, key) ?? koDefault, params),\n    [locale],\n  );\n\n  const value = useMemo(() => ({ locale, setLocale, t }), [locale, setLocale, t]);\n\n  return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;\n}\n\n// Provider 부재 시(고립 렌더·테스트) ko 기본으로 동작 — t 는 원문 폴백,\n// setLocale 은 no-op. 실제 앱은 루트 레이아웃이 항상 Provider 를 장착한다.\nconst FALLBACK: I18nContextValue = {\n  locale: DEFAULT_LOCALE,\n  setLocale: () => {},\n  t: (_key, koDefault, params) => interpolate(koDefault, params),\n};\n\nexport function useI18n(): I18nContextValue {\n  return useContext(I18nContext) ?? FALLBACK;\n}\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "lib/i18n/index.ts",
+      "content": "import en from \"./messages/en.json\";\nimport es from \"./messages/es.json\";\nimport ja from \"./messages/ja.json\";\nimport zh from \"./messages/zh.json\";\n\nexport type Locale = \"ko\" | \"en\" | \"ja\" | \"zh\" | \"es\";\n\nexport const LOCALES: Locale[] = [\"ko\", \"en\", \"ja\", \"zh\", \"es\"];\nexport const DEFAULT_LOCALE: Locale = \"ko\";\n\nexport const LOCALE_LABEL: Record<Locale, string> = {\n  ko: \"한국어\",\n  en: \"English\",\n  ja: \"日本語\",\n  zh: \"中文\",\n  es: \"Español\",\n};\n\n// ko 는 코드 인라인 원문이 SSOT — 메시지 파일이 없다.\n// en/ja/zh/es 는 이 레포에 커밋된 JSON 이 진실원천이다(#73). 정적 import 라 번들에\n// 인라인되고 런타임에 외부 조회가 없다 — 폐쇄망 원칙과 일관된다. 번역을 추가·수정할\n// 때는 네 파일을 직접 고치면 되고, 대상 키 목록은 scripts/i18n/extract.mjs 가 코드에서\n// 뽑아 두는 scripts/i18n/ko-catalog.json 에서 확인한다.\nconst MESSAGES: Record<Exclude<Locale, \"ko\">, Record<string, string>> = { en, ja, zh, es };\n\nexport function isLocale(v: string): v is Locale {\n  return (LOCALES as string[]).includes(v);\n}\n\n/** ko 또는 누락 키는 undefined — 호출측(t)이 ko 원문으로 폴백한다. */\nexport function getMessage(locale: Locale, key: string): string | undefined {\n  if (locale === \"ko\") return undefined;\n  return MESSAGES[locale][key];\n}\n",
+      "type": "registry:lib"
+    },
+    {
+      "path": "lib/i18n/messages/en.json",
+      "content": "{\n  \"chrome.auditCodeTag.copied\": \"Audit code copied\",\n  \"chrome.auditCodeTag.copy\": \"Copy audit code\",\n  \"chrome.auditTrail.actor.human\": \"Human\",\n  \"chrome.auditTrail.actor.model\": \"AI model\",\n  \"chrome.auditTrail.actor.system\": \"System\",\n  \"chrome.auditTrail.collapse\": \"Collapse\",\n  \"chrome.auditTrail.showMore\": \"Show more ({count})\",\n  \"chrome.contributionMeter.decrease\": \"Factor decreasing risk\",\n  \"chrome.contributionMeter.increase\": \"Factor increasing risk\",\n  \"chrome.copy.done\": \"Copied\",\n  \"chrome.copy.label\": \"Copy\",\n  \"chrome.metricComparisonTable.deltaHeader\": \"Delta\",\n  \"chrome.metricComparisonTable.improved\": \"Improved\",\n  \"chrome.metricComparisonTable.metricHeader\": \"Metric\",\n  \"chrome.metricComparisonTable.unchanged\": \"Unchanged\",\n  \"chrome.metricComparisonTable.worsened\": \"Worsened\"\n}\n",
+      "type": "registry:lib"
+    },
+    {
+      "path": "lib/i18n/messages/ja.json",
+      "content": "{\n  \"chrome.auditCodeTag.copied\": \"監査コードをコピーしました\",\n  \"chrome.auditCodeTag.copy\": \"監査コードをコピー\",\n  \"chrome.auditTrail.actor.human\": \"人\",\n  \"chrome.auditTrail.actor.model\": \"AIモデル\",\n  \"chrome.auditTrail.actor.system\": \"システム\",\n  \"chrome.auditTrail.collapse\": \"折りたたむ\",\n  \"chrome.auditTrail.showMore\": \"もっと見る（{count}件）\",\n  \"chrome.contributionMeter.decrease\": \"リスクを下げる要因\",\n  \"chrome.contributionMeter.increase\": \"リスクを上げる要因\",\n  \"chrome.copy.done\": \"コピーしました\",\n  \"chrome.copy.label\": \"コピー\",\n  \"chrome.metricComparisonTable.deltaHeader\": \"デルタ\",\n  \"chrome.metricComparisonTable.improved\": \"改善\",\n  \"chrome.metricComparisonTable.metricHeader\": \"指標\",\n  \"chrome.metricComparisonTable.unchanged\": \"変動なし\",\n  \"chrome.metricComparisonTable.worsened\": \"悪化\"\n}\n",
+      "type": "registry:lib"
+    },
+    {
+      "path": "lib/i18n/messages/zh.json",
+      "content": "{\n  \"chrome.auditCodeTag.copied\": \"已复制审计代码\",\n  \"chrome.auditCodeTag.copy\": \"复制审计代码\",\n  \"chrome.auditTrail.actor.human\": \"人工\",\n  \"chrome.auditTrail.actor.model\": \"AI 模型\",\n  \"chrome.auditTrail.actor.system\": \"系统\",\n  \"chrome.auditTrail.collapse\": \"收起\",\n  \"chrome.auditTrail.showMore\": \"查看更多（{count} 条）\",\n  \"chrome.contributionMeter.decrease\": \"降低风险的因素\",\n  \"chrome.contributionMeter.increase\": \"推高风险的因素\",\n  \"chrome.copy.done\": \"已复制\",\n  \"chrome.copy.label\": \"复制\",\n  \"chrome.metricComparisonTable.deltaHeader\": \"差值\",\n  \"chrome.metricComparisonTable.improved\": \"改善\",\n  \"chrome.metricComparisonTable.metricHeader\": \"指标\",\n  \"chrome.metricComparisonTable.unchanged\": \"无变化\",\n  \"chrome.metricComparisonTable.worsened\": \"恶化\"\n}\n",
+      "type": "registry:lib"
+    },
+    {
+      "path": "lib/i18n/messages/es.json",
+      "content": "{\n  \"chrome.auditCodeTag.copied\": \"Código de auditoría copiado\",\n  \"chrome.auditCodeTag.copy\": \"Copiar código de auditoría\",\n  \"chrome.auditTrail.actor.human\": \"Humano\",\n  \"chrome.auditTrail.actor.model\": \"Modelo de IA\",\n  \"chrome.auditTrail.actor.system\": \"Sistema\",\n  \"chrome.auditTrail.collapse\": \"Contraer\",\n  \"chrome.auditTrail.showMore\": \"Mostrar más ({count})\",\n  \"chrome.contributionMeter.decrease\": \"Factor que reduce el riesgo\",\n  \"chrome.contributionMeter.increase\": \"Factor que aumenta el riesgo\",\n  \"chrome.copy.done\": \"Copiado\",\n  \"chrome.copy.label\": \"Copiar\",\n  \"chrome.metricComparisonTable.deltaHeader\": \"Delta\",\n  \"chrome.metricComparisonTable.improved\": \"Mejorado\",\n  \"chrome.metricComparisonTable.metricHeader\": \"Métrica\",\n  \"chrome.metricComparisonTable.unchanged\": \"Sin cambios\",\n  \"chrome.metricComparisonTable.worsened\": \"Empeorado\"\n}\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:component"
+}

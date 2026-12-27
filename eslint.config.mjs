@@ -27,6 +27,15 @@ const eslintConfig = defineConfig([
       "doksam-ui/no-external-url": ["error", { allow: ["https://www.googletagmanager.com/"] }],
     },
   },
+  {
+    name: "doksam-ui/base-overlay-routes",
+    // registry/bases/*/app/** 은 정본 app/** 라우트의 베이스별 오버라이드 파일만 둔다.
+    // loading.tsx / error.tsx 경계는 정본 app/** 디렉터리에 이미 있으므로 중복 요구하지 않는다.
+    files: ["registry/bases/*/app/**"],
+    rules: {
+      "doksam-ui/require-route-boundaries": "off",
+    },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:
@@ -39,6 +48,7 @@ const eslintConfig = defineConfig([
     // 원본이며 우리가 고치지 않는다(AGENTS.md). 상류 포맷을 그대로 두므로 lint
     // 대상에서 제외한다. 설치본과의 대조는 pnpm check:shadcn (#62).
     "components/ui/**",
+    "registry/bases/*/components/ui/**",
     "hooks/use-mobile.ts",
     // 서브에이전트 git worktree가 레포 안(.claude/worktrees/)에 생김 — lint 제외.
     ".claude/**",

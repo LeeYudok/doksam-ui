@@ -127,10 +127,21 @@ function main() {
   );
   lines.push("");
   lines.push(
-    `AI 에이전트/사람 모두를 위한 발견용 문서입니다. 아래 각 항목은 ` +
-      `\`npx shadcn add ${HOMEPAGE}/r/<name>.json\` 명령으로 즉시 설치됩니다 — ` +
-      `components.json이 없는 새 프로젝트라면 \`npx shadcn@latest init -b base -p nova\`를 먼저 실행하세요. ` +
-      `이 카탈로그는 Base UI 기반(base-nova)이므로 같은 프리셋으로 맞춥니다.`,
+    `AI 에이전트/사람 모두를 위한 발견용 문서입니다. 이 카탈로그는 shadcn 3개 베이스(` +
+      `\`base-nova\` 기본 · \`radix-nova\` · \`aria-nova\`)를 모두 배포합니다. ` +
+      `components.json이 없는 새 프로젝트라면 먼저 원하는 베이스로 초기화하세요:`,
+  );
+  lines.push("");
+  lines.push("```bash");
+  lines.push("npx shadcn@latest init -b base -p nova    # Base UI (기본)");
+  lines.push("npx shadcn@latest init -b radix -p nova   # Radix UI");
+  lines.push("npx shadcn@latest init -b aria -p nova    # React Aria (menubar·navigation-menu 미지원)");
+  lines.push("```");
+  lines.push("");
+  lines.push(
+    `설치 경로: Base UI \`npx shadcn add ${HOMEPAGE}/r/<name>.json\` (또는 \`/r/base/<name>.json\`) · ` +
+      `Radix UI \`npx shadcn add ${HOMEPAGE}/r/radix/<name>.json\` · ` +
+      `React Aria \`npx shadcn add ${HOMEPAGE}/r/aria/<name>.json\`.`,
   );
   lines.push("");
   lines.push(`전체 사용 규칙(코딩 컨벤션·시맨틱 토큰·접근성 규칙)은 [${HOMEPAGE}/rules](${HOMEPAGE}/rules) 를 참고하세요 — AI 프롬프트에 그대로 붙여넣을 수 있는 markdown 원문을 [${HOMEPAGE}/rules.md](${HOMEPAGE}/rules.md) 에서 바로 받을 수 있습니다.`);

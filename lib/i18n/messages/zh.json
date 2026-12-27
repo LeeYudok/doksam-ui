@@ -111,6 +111,8 @@
   "chrome.contributionMeter.increase": "推高风险的因素",
   "chrome.copy.done": "已复制",
   "chrome.copy.label": "复制",
+  "chrome.detail.baseSelector": "选择 UI 底座",
+  "chrome.detail.baseUnsupported": "不支持 {base}",
   "chrome.detail.code": "代码",
   "chrome.detail.copyCode": "复制代码",
   "chrome.detail.copyInstall": "复制安装命令",

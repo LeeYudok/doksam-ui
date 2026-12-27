@@ -20,6 +20,7 @@ const SOURCE_EXTENSIONS = [".ts", ".tsx", ".css"] as const;
 
 /** shadcn 유래 프리미티브 — 상류 포맷을 따르므로 규칙 적용에서 제외한다(#48). */
 const SHADCN_ORIGINAL_DIR = `${path.join("components", "ui")}${path.sep}`;
+const MULTI_BASE_UI_RE = /^registry[\\/]bases[\\/][^\\/]+[\\/]components[\\/]ui[\\/]/;
 
 /**
  * 규칙 원문 자체는 제외한다 — 조항이 "transition-all 을 쓰지 않는다",
@@ -29,6 +30,7 @@ const RULES_SSOT = path.join("lib", "rules-markdown.ts");
 
 function isScanned(label: string): boolean {
   if (label.startsWith(SHADCN_ORIGINAL_DIR)) return false;
+  if (MULTI_BASE_UI_RE.test(label)) return false;
   if (label === RULES_SSOT) return false;
   // 테스트 파일은 위반 fixture 를 의도적으로 포함한다.
   return !/\.(test|spec)\.tsx?$/.test(label);

@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 
 import { buttonVariants } from "@/components/ui/button";
 import { generateProfileCode } from "@/lib/profile-css";
+import { REGISTRY_BASES, REGISTRY_BASE_META } from "@/lib/registry-bases";
 import { BRAND_PROFILES, getBrandProfile } from "@/profiles";
 
 describe("generateProfileCode", () => {
@@ -164,6 +165,41 @@ describe("generateProfileCode", () => {
         expect(globalsCss).toContain(token);
         expect(emitted).toContain(token);
       }
+    });
+
+    it("3개 베이스(base/radix/aria)의 button.tsx 가 밀도·표면 축 선택자 클래스를 모두 제공한다", () => {
+      const requiredClasses = [
+        "group/button",
+        "h-8",
+        "h-9",
+        "h-7",
+        "h-6",
+        "size-8",
+        "size-6",
+        "size-7",
+        "size-9",
+        "bg-primary",
+        "bg-secondary",
+        "bg-destructive/10",
+      ];
+      for (const base of REGISTRY_BASES) {
+        const meta = REGISTRY_BASE_META[base];
+        const btnPath =
+          base === "base"
+            ? join(process.cwd(), "components/ui/button.tsx")
+            : join(process.cwd(), meta.overrideDir!, "components/ui/button.tsx");
+        const src = readFileSync(btnPath, "utf-8");
+        for (const cls of requiredClasses) {
+          expect(src, `[${base}] button.tsx 에 ${cls} 클래스가 없다`).toContain(cls);
+        }
+      }
+    });
+
+    it("lib/profile-css.ts 의 pill 캘린더 규칙이 날짜 셀(:not([data-day]))을 제외한다", () => {
+      const pill = generateProfileCode(getBrandProfile("service")!);
+      expect(pill).toContain(":not([data-day])");
+      expect(pill).toContain(":is(.rdp-button_previous, .rdp-button_next)");
+      expect(pill).not.toContain('[data-slot="calendar"] button');
     });
   });
 });

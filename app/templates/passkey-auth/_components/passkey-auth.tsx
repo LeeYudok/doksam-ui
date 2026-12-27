@@ -1,6 +1,5 @@
 "use client"
 
-import { AlertDialog as AlertDialogPrimitive } from "@base-ui/react/alert-dialog"
 import * as React from "react"
 
 import {
@@ -507,6 +506,8 @@ function DevicesScreen({
   onRemove,
   onGo,
 }: Readonly<{ devices: RegisteredPasskey[]; onRemove: (id: string) => void; onGo: (s: PasskeyScreen) => void }>) {
+  const [removingId, setRemovingId] = React.useState<string | null>(null)
+
   return (
     <>
       <ScreenHeading
@@ -540,7 +541,10 @@ function DevicesScreen({
                   {device.authenticator} · 마지막 사용 {device.lastUsedAt}
                 </span>
               </div>
-              <AlertDialog>
+              <AlertDialog
+                open={removingId === device.id}
+                onOpenChange={(nextOpen) => setRemovingId(nextOpen ? device.id : null)}
+              >
                 <AlertDialogTrigger render={<Button size="icon-xs" variant="ghost" aria-label={`${device.label} 삭제`} />}>
                   <TrashIcon aria-hidden />
                 </AlertDialogTrigger>
@@ -555,7 +559,14 @@ function DevicesScreen({
                   </AlertDialogHeader>
                   <AlertDialogFooter>
                     <AlertDialogCancel>취소</AlertDialogCancel>
-                    <AlertDialogAction render={<AlertDialogPrimitive.Close />} onClick={() => onRemove(device.id)}>삭제</AlertDialogAction>
+                    <AlertDialogAction
+                      onClick={() => {
+                        onRemove(device.id)
+                        setRemovingId(null)
+                      }}
+                    >
+                      삭제
+                    </AlertDialogAction>
                   </AlertDialogFooter>
                 </AlertDialogContent>
               </AlertDialog>
