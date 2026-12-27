@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "inline-help-link",
+  "title": "Inline Help Link",
+  "description": "섹션 제목(h2) 옆에 붙는 인라인 사용법 링크. 화면 단위 ScreenHelpDialog 와 달리 섹션 하나만 가리키며, 같은 화면 도움말 다이얼로그를 특정 항목으로 열거나(onOpen) 별도 도움말 화면으로 이동한다(href).",
+  "dependencies": [
+    "@phosphor-icons/react@^2.1.10"
+  ],
+  "registryDependencies": [
+    "https://ui.doksam.com/r/aria/button.json",
+    "https://ui.doksam.com/r/aria/tooltip.json"
+  ],
+  "files": [
+    {
+      "path": "components/inline-help-link.tsx",
+      "content": "\"use client\"\n\nimport Link from \"next/link\"\nimport { InfoIcon } from \"@phosphor-icons/react/dist/ssr\"\n\nimport { Button, buttonVariants } from \"@/components/ui/button\"\nimport { Tooltip, TooltipTrigger } from \"@/components/ui/tooltip\"\nimport { cn } from \"@/lib/utils\"\n\ninterface InlineHelpLinkBaseProps {\n  label: string\n  className?: string\n}\n\ninterface InlineHelpLinkOpenProps extends InlineHelpLinkBaseProps {\n  onOpen: () => void\n  href?: never\n}\n\ninterface InlineHelpLinkNavigateProps extends InlineHelpLinkBaseProps {\n  href: string\n  onOpen?: never\n}\n\nexport type InlineHelpLinkProps = InlineHelpLinkOpenProps | InlineHelpLinkNavigateProps\n\nfunction InlineHelpLink({ label, className, ...props }: Readonly<InlineHelpLinkProps>) {\n  const icon = <InfoIcon className=\"size-3.5\" weight=\"bold\" aria-hidden />\n\n  const trigger = props.href ? (\n    <Link href={props.href} aria-label={label} title={label} className={cn(buttonVariants({ variant: \"ghost\", size: \"icon-xs\" }), className)}>\n      {icon}\n    </Link>\n  ) : (\n    <Button\n      type=\"button\"\n      variant=\"ghost\"\n      size=\"icon-xs\"\n      className={className}\n      aria-label={label}\n      onPress={props.onOpen}\n    >\n      {icon}\n    </Button>\n  )\n\n  return (\n    <TooltipTrigger>\n      {trigger}\n      <Tooltip>{label}</Tooltip>\n    </TooltipTrigger>\n  )\n}\n\nexport { InlineHelpLink }\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

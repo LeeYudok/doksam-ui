@@ -111,6 +111,8 @@
   "chrome.contributionMeter.increase": "Factor increasing risk",
   "chrome.copy.done": "Copied",
   "chrome.copy.label": "Copy",
+  "chrome.detail.baseSelector": "Select UI base",
+  "chrome.detail.baseUnsupported": "Not supported in {base}",
   "chrome.detail.code": "Code",
   "chrome.detail.copyCode": "Copy code",
   "chrome.detail.copyInstall": "Copy install command",

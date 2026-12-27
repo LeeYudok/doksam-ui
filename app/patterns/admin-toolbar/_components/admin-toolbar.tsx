@@ -1,6 +1,5 @@
 "use client"
 
-import { AlertDialog as AlertDialogPrimitive } from "@base-ui/react/alert-dialog"
 import * as React from "react"
 import { BroomIcon, FlaskIcon } from "@phosphor-icons/react/dist/ssr"
 
@@ -44,6 +43,8 @@ export function AdminToolbar({
   resetting = false,
   children,
 }: AdminToolbarProps) {
+  const [resetOpen, setResetOpen] = React.useState(false)
+
   return (
     <div className="flex flex-wrap items-center gap-2 rounded border bg-muted p-2">
       {onExport && onImport ? (
@@ -58,7 +59,7 @@ export function AdminToolbar({
       ) : null}
 
       {onReset ? (
-        <AlertDialog>
+        <AlertDialog open={resetOpen} onOpenChange={setResetOpen}>
           <AlertDialogTrigger render={<Button size="sm" variant="outline" disabled={resetting} />}>
             <BroomIcon aria-hidden />
             {resetting ? "삭제 중…" : "데이터삭제"}
@@ -72,7 +73,14 @@ export function AdminToolbar({
             </AlertDialogHeader>
             <AlertDialogFooter>
               <AlertDialogCancel>취소</AlertDialogCancel>
-              <AlertDialogAction render={<AlertDialogPrimitive.Close />} onClick={onReset}>삭제</AlertDialogAction>
+              <AlertDialogAction
+                onClick={() => {
+                  onReset()
+                  setResetOpen(false)
+                }}
+              >
+                삭제
+              </AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>
         </AlertDialog>

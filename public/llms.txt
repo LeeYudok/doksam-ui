@@ -2,7 +2,15 @@
 
 > doksam 프로젝트 공통 UI 표준 사이트. shadcn/ui 기반 디자인 토큰 + 전 컴포넌트 쇼케이스를 한곳에 모은 레퍼런스이며, 이 카탈로그의 항목은 self-host shadcn 커스텀 레지스트리로 직접 설치할 수 있습니다.
 
-AI 에이전트/사람 모두를 위한 발견용 문서입니다. 아래 각 항목은 `npx shadcn add https://ui.doksam.com/r/<name>.json` 명령으로 즉시 설치됩니다 — components.json이 없는 새 프로젝트라면 `npx shadcn@latest init -b base -p nova`를 먼저 실행하세요. 이 카탈로그는 Base UI 기반(base-nova)이므로 같은 프리셋으로 맞춥니다.
+AI 에이전트/사람 모두를 위한 발견용 문서입니다. 이 카탈로그는 shadcn 3개 베이스(`base-nova` 기본 · `radix-nova` · `aria-nova`)를 모두 배포합니다. components.json이 없는 새 프로젝트라면 먼저 원하는 베이스로 초기화하세요:
+
+```bash
+npx shadcn@latest init -b base -p nova    # Base UI (기본)
+npx shadcn@latest init -b radix -p nova   # Radix UI
+npx shadcn@latest init -b aria -p nova    # React Aria (menubar·navigation-menu 미지원)
+```
+
+설치 경로: Base UI `npx shadcn add https://ui.doksam.com/r/<name>.json` (또는 `/r/base/<name>.json`) · Radix UI `npx shadcn add https://ui.doksam.com/r/radix/<name>.json` · React Aria `npx shadcn add https://ui.doksam.com/r/aria/<name>.json`.
 
 전체 사용 규칙(코딩 컨벤션·시맨틱 토큰·접근성 규칙)은 [https://ui.doksam.com/rules](https://ui.doksam.com/rules) 를 참고하세요 — AI 프롬프트에 그대로 붙여넣을 수 있는 markdown 원문을 [https://ui.doksam.com/rules.md](https://ui.doksam.com/rules.md) 에서 바로 받을 수 있습니다.
 
@@ -82,11 +90,11 @@ AI 에이전트/사람 모두를 위한 발견용 문서입니다. 아래 각 �
 
 ## 컴포넌트 구현 규칙
 
-- UI 프리미티브는 shadcn/ui를 쓴다 — components/ui/ 는 components.json 의 style(base-nova, Base UI 기반)로 설치한 상류 원본이며, 그 스타일 자체가 컨트롤 높이·--radius 파생 토큰·has-data-[icon=...] 슬롯 규약을 담고 있다. 파일 단위 기록은 components/ui/upstream.manifest.json 에 있으며, 그 파일의 customized 는 CLI 가 설치 시 치환하는 자리까지 포함한 값이라 그대로 "하우스 포크" 로 읽지 않는다.
-- components/ui/ 를 손으로 고치지 않는다 — 프로필의 모서리·밀도 축은 base-nova 가 쓰는 --radius 파생 토큰과 컨트롤 스케일을 전제로 계산되므로, 파일을 임의로 고치거나 다른 스타일의 프리미티브로 갈아끼우면 축이 어긋난다. 상류를 재설치·업그레이드할 때는 node scripts/shadcn-upstream.mjs 로 components.json 의 style 기준 상류와 대조하고, 차이가 나면 upstream.manifest.json 에 기록한다.
-- 다른 요소로 그릴 때는 render 를 쓴다(asChild 는 없다): 트리거는 <DialogTrigger render={<Button />}>열기</DialogTrigger> 로 쓴다. 이동하는 버튼은 Button 의 render 로 링크를 넣지 않고 링크에 buttonVariants() 를 입힌다 — Button 으로 감싸면 링크의 role 이 button 으로 바뀐다.
-- 타입 검사로 드러나지 않는 Base UI 규약을 지킨다: Select 에는 items 를 넘긴다(없으면 SelectValue 가 라벨 대신 value 를 보인다). 메뉴 항목의 실행은 onSelect 가 아니라 onClick 이다. 메뉴의 Label 은 Group 안에 둔다. AlertDialogAction 은 스스로 닫히지 않는다. Button 의 기본 type 은 button 이므로 폼 제출 버튼에는 type=submit 을 적는다. Progress 의 막대 두께는 className 이 아니라 progress-track 슬롯에 주고, flex 행 안에서는 w-full 이나 flex-1 로 너비를 준다. CommandDialog 의 내용은 Command 로 감싼다.
-- 프리미티브도 상류가 아니라 이 카탈로그에서 설치한다 — npx shadcn add https://ui.doksam.com/r/badge.json 을 쓴다. bare 이름(npx shadcn add badge)으로 받으면 무엇이 깔릴지가 소비 프로젝트의 init 프리셋(style·base·아이콘 라이브러리)과 상류의 현재 버전에 달리게 되어, 카탈로그가 렌더한 것과 같다고 보장할 수 없다.
+- UI 프리미티브는 shadcn/ui를 쓴다 — 카탈로그 앱의 components/ui/ 는 기본 베이스인 base-nova(Base UI 기반)로 설치한 상류 원본이며, 멀티 베이스 배포용 radix-nova(Radix UI)·aria-nova(React Aria) 프리미티브와 API 분기 파일은 registry/bases/{radix,aria}/ 에 분리한다. nova 스타일 자체가 컨트롤 높이·--radius 파생 토큰·has-data-[icon=...] 슬롯 규약을 담고 있다. 파일 단위 기록은 각 베이스의 upstream.manifest.json 에 있다.
+- components/ui/ 를 손으로 고치지 않는다 — 프로필의 모서리·밀도 축은 nova 프리셋이 쓰는 --radius 파생 토큰과 컨트롤 스케일을 전제로 계산되므로, 파일을 임의로 고치거나 다른 스타일의 프리미티브로 갈아끼우면 축이 어긋난다. 상류를 재설치·업그레이드할 때는 node scripts/shadcn-upstream.mjs --base all 로 각 베이스 기준 상류와 대조하고, 차이가 나면 upstream.manifest.json 에 기록한다.
+- 선택한 베이스의 합성·이벤트 규약을 일관되게 지킨다 — 서로 다른 베이스의 프리미티브를 한 프로젝트에 섞지 않는다. Base UI(base-nova)는 render prop(asChild 없음), Radix UI(radix-nova)는 asChild, React Aria(aria-nova)는 Trigger 가 자식 Button 을 직접 감싸는 구조를 쓴다. 이동하는 버튼은 어떤 베이스든 Button 으로 감싸지 않고 링크에 buttonVariants() 를 입힌다.
+- 타입 검사로 드러나지 않는 베이스별 규약을 지킨다: Base UI 는 Select 에 items 를 넘기고(없으면 SelectValue 가 라벨 대신 value 를 보인다) 메뉴 항목 실행은 onClick, AlertDialogAction 은 스스로 닫히지 않으며 Progress 막대 두께는 progress-track 슬롯에 준다. Radix UI 는 Accordion type="single"|"multiple", 메뉴 항목 실행은 onSelect 다. React Aria 는 Button onPress·isDisabled, Switch/Checkbox isSelected·onChange, Tabs selectedKey·onSelectionChange, 메뉴 항목 onAction 을 쓴다(menubar·navigation-menu 는 상류 aria-nova 미지원).
+- 프리미티브도 상류가 아니라 이 카탈로그의 베이스별 레지스트리에서 설치한다 — Base UI 는 https://ui.doksam.com/r/badge.json (또는 /r/base/badge.json), Radix UI 는 /r/radix/badge.json, React Aria 는 /r/aria/badge.json 을 쓴다. bare 이름(npx shadcn add badge)으로 받으면 소비 프로젝트의 init 프리셋과 상류 버전에 따라 내용이 갈리므로 카탈로그와 동일함을 보장할 수 없다.
 - 커스텀 동작이 필요하면 components/ui/ 밖에 별도 컴포넌트를 만들어 shadcn 프리미티브를 조합한다 — components/ui/customs 같은 하위 폴더를 만들어 components/ui/ 안에 끼워 넣지 않는다. shadcn 유래 프리미티브와 커스텀 조합은 디렉터리 레벨에서 분리한다(예: components/<feature>/ 또는 components/patterns/).
 - UI 표현과 업무 로직의 책임을 분리한다 — 화면 구성·타이포·스타일·접근성을 바꾸는 작업이 업무 계산·검증·권한 판정·API 계약의 변경을 요구하지 않도록 경계를 둔다. 화면 전체의 JSX·데이터 조회·저장·업무 규칙을 하나의 React 파일에 몰아넣지 않는다.
 - UI 컴포넌트는 표시할 데이터와 사용자 행동 콜백을 받아 렌더링한다. 조회·저장·로딩·오류·상태 전이의 연결은 기능별 훅이나 서버 컴포넌트 등 조정 계층에 두고, API·외부 시스템 접근은 별도 모듈에 둔다. 서버 전용 코드와 비밀값이 UI나 클라이언트 훅으로 넘어가지 않게 한다.
@@ -1161,7 +1169,7 @@ npx shadcn add https://ui.doksam.com/r/template-passkey-auth.json
 
 registryDependencies: https://ui.doksam.com/r/alert-dialog.json, https://ui.doksam.com/r/alert.json, https://ui.doksam.com/r/badge.json, https://ui.doksam.com/r/button.json, https://ui.doksam.com/r/input-otp.json, https://ui.doksam.com/r/profile-scope.json, https://ui.doksam.com/r/route-error.json, https://ui.doksam.com/r/route-loading.json, https://ui.doksam.com/r/separator.json, https://ui.doksam.com/r/spinner.json
 
-npm dependencies: @base-ui/react@^1.6.0, @phosphor-icons/react@^2.1.10
+npm dependencies: @phosphor-icons/react@^2.1.10
 
 ### Portal Login 템플릿 (`template-portal-login`)
 

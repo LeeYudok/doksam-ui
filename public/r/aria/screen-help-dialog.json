@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "screen-help-dialog",
+  "title": "Screen Help Dialog",
+  "description": "화면 제목 옆 (?) 버튼을 누르면 뜨는 화면 매뉴얼 다이얼로그. shadcn Dialog + Button(render) 조합 커스텀 패턴.",
+  "dependencies": [
+    "@phosphor-icons/react@^2.1.10"
+  ],
+  "registryDependencies": [
+    "https://ui.doksam.com/r/aria/button.json",
+    "https://ui.doksam.com/r/aria/dialog.json"
+  ],
+  "files": [
+    {
+      "path": "components/screen-help-dialog.tsx",
+      "content": "\"use client\"\n\nimport { QuestionIcon } from \"@phosphor-icons/react/dist/ssr\"\n\nimport { Button } from \"@/components/ui/button\"\nimport {\n  Dialog,\n  DialogDescription,\n  DialogHeader,\n  DialogTitle,\n  DialogTrigger,\n} from \"@/components/ui/dialog\"\n\nexport interface ScreenHelpItem {\n  title: string\n  body: string\n}\n\ninterface ScreenHelpDialogProps {\n  title: string\n  description: string\n  items: ScreenHelpItem[]\n}\n\nexport function ScreenHelpDialog({ title, description, items }: Readonly<ScreenHelpDialogProps>) {\n  return (\n    <DialogTrigger>\n      <Button type=\"button\" variant=\"ghost\" size=\"icon-sm\" aria-label=\"화면 매뉴얼\">\n        <QuestionIcon className=\"size-5\" />\n      </Button>\n      <Dialog>\n        <DialogHeader>\n          <DialogTitle>{title}</DialogTitle>\n          <DialogDescription>{description}</DialogDescription>\n        </DialogHeader>\n        <dl className=\"flex flex-col gap-3\">\n          {items.map((item) => (\n            <div key={item.title}>\n              <dt className=\"text-sm font-medium\">{item.title}</dt>\n              <dd className=\"text-sm text-muted-foreground\">{item.body}</dd>\n            </div>\n          ))}\n        </dl>\n      </Dialog>\n    </DialogTrigger>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

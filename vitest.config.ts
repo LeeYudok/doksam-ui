@@ -21,7 +21,7 @@ export default defineConfig({
     // 기본 exclude에 추가하지 않으면 그쪽 테스트까지 이중 실행된다.
     // e2e/**(이슈 #42, playwright.config.ts testDir)는 Playwright 전용 — vitest가
     // *.spec.ts 패턴으로 함께 주워 `test() called here` 에러를 내므로 명시 제외한다.
-    exclude: ["**/node_modules/**", "**/.next/**", "**/.claude/**", "e2e/**"],
+    exclude: ["**/node_modules/**", "**/.next/**", "**/.claude/**", "e2e/**", "test/multi-base-smoke.*.test.tsx"],
     coverage: {
       provider: "v8",
       reporter: ["text", "lcov"],

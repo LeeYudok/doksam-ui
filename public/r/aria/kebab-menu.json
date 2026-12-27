@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kebab-menu",
+  "title": "Kebab Menu",
+  "description": "세로 점 3개(⋮) 아이콘 버튼을 누르면 액션 드롭다운이 열리는 케밥 메뉴. items 배열 하나로 메뉴를 선언하며, 아이콘 전용 트리거의 aria-label 누락을 label 필수 prop으로 강제한다.",
+  "dependencies": [
+    "@phosphor-icons/react@^2.1.10",
+    "class-variance-authority@^0.7.1"
+  ],
+  "registryDependencies": [
+    "https://ui.doksam.com/r/aria/button.json",
+    "https://ui.doksam.com/r/aria/dropdown-menu.json"
+  ],
+  "files": [
+    {
+      "path": "components/kebab-menu.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { DotsThreeVerticalIcon } from \"@phosphor-icons/react/dist/ssr\";\nimport type { VariantProps } from \"class-variance-authority\";\n\nimport { Button, buttonVariants } from \"@/components/ui/button\";\nimport {\n  DropdownMenu,\n  DropdownMenuItem,\n  DropdownMenuSeparator,\n  DropdownMenuTrigger,\n} from \"@/components/ui/dropdown-menu\";\n\ntype KebabMenuSize = Extract<\n  NonNullable<VariantProps<typeof buttonVariants>[\"size\"]>,\n  \"icon\" | \"icon-xs\" | \"icon-sm\"\n>;\n\nexport interface KebabMenuAction {\n  label: string;\n  icon?: React.ReactNode;\n  onSelect: () => void;\n  variant?: \"default\" | \"destructive\";\n  disabled?: boolean;\n}\n\nexport type KebabMenuItem = KebabMenuAction | \"separator\";\n\nexport interface KebabMenuProps {\n  label: string;\n  items: KebabMenuItem[];\n  align?: \"start\" | \"end\";\n  size?: KebabMenuSize;\n}\n\nfunction KebabMenu({ label, items, align = \"end\", size = \"icon\" }: Readonly<KebabMenuProps>) {\n  return (\n    <DropdownMenuTrigger>\n      <Button type=\"button\" variant=\"ghost\" size={size} aria-label={label}>\n        <DotsThreeVerticalIcon weight=\"bold\" />\n      </Button>\n      <DropdownMenu placement={align === \"start\" ? \"bottom start\" : \"bottom end\"}>\n        {items.map((item, index) =>\n          item === \"separator\" ? (\n            <DropdownMenuSeparator key={`separator-${index}`} />\n          ) : (\n            <DropdownMenuItem\n              key={item.label}\n              id={item.label}\n              variant={item.variant}\n              isDisabled={item.disabled}\n              onAction={() => item.onSelect()}\n              textValue={item.label}\n            >\n              {item.icon}\n              {item.label}\n            </DropdownMenuItem>\n          ),\n        )}\n      </DropdownMenu>\n    </DropdownMenuTrigger>\n  );\n}\n\nexport { KebabMenu };\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

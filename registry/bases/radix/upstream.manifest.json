@@ -1,0 +1,516 @@
+{
+  "style": "radix-nova",
+  "checkedAt": "2026-12-27",
+  "components": {
+    "accordion.tsx": {
+      "installed": "059670d39ed4b291",
+      "localHash": "9a3382555a891f94",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "alert-dialog.tsx": {
+      "installed": "8c9451694aec5f2c",
+      "localHash": "8cc80e1650d3b798",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "alert.tsx": {
+      "installed": "2cbc2b518605e3d2",
+      "localHash": "798218fddd9446e8",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "aspect-ratio.tsx": {
+      "installed": "a8f021357f956c26",
+      "localHash": "b1c157886236782c",
+      "customized": false,
+      "residual": "identical",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 바이트까지 동일."
+    },
+    "attachment.tsx": {
+      "installed": "510bae0d7fb05726",
+      "localHash": "2b21884b65f6ed32",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "avatar.tsx": {
+      "installed": "7226474024a2bdef",
+      "localHash": "24f797c56deef4d3",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "badge.tsx": {
+      "installed": "3cc896540e008631",
+      "localHash": "ac24435d9954a37f",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "breadcrumb.tsx": {
+      "installed": "6c8efd8ca59fb77d",
+      "localHash": "7771c223c59c9ace",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "bubble.tsx": {
+      "installed": "8cab9d8a509ddb8f",
+      "localHash": "64bcd36ae5bef0c9",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "button-group.tsx": {
+      "installed": "6365a8f150fca5a3",
+      "localHash": "3ceb1e76f3097f1e",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "button.tsx": {
+      "installed": "a425e993fdf48b67",
+      "localHash": "eff75f2b1fdf9b57",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "calendar.tsx": {
+      "installed": "0c657d3b1d9d1c50",
+      "localHash": "9b9929f3a10c3f3f",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "card.tsx": {
+      "installed": "166d53a26f4308bd",
+      "localHash": "931718ce4a38bd87",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "carousel.tsx": {
+      "installed": "615e2be5d8b0f233",
+      "localHash": "bb2fb1ec0e14eb2e",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "chart.tsx": {
+      "installed": "e74a3da1adcfcf35",
+      "localHash": "994e720a206e32c5",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "checkbox.tsx": {
+      "installed": "f0a187d20abff9cc",
+      "localHash": "ace9b6e8187a793c",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "collapsible.tsx": {
+      "installed": "a11c3175ebe3d4eb",
+      "localHash": "c6598e5584f4258b",
+      "customized": false,
+      "residual": "identical",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 바이트까지 동일."
+    },
+    "combobox.tsx": {
+      "installed": "f917a90243d44593",
+      "localHash": "500ea03c717096b2",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "command.tsx": {
+      "installed": "0b29e6bed378c6a1",
+      "localHash": "865c5b29d4aba005",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "context-menu.tsx": {
+      "installed": "f5cddb6a92721388",
+      "localHash": "8733fc88536f17cf",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "dialog.tsx": {
+      "installed": "0e6b5de858641668",
+      "localHash": "b607f29696463d2e",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "direction.tsx": {
+      "installed": "cc3505ac6d1c7c6a",
+      "localHash": "84ae2ad658207f0e",
+      "customized": false,
+      "residual": "identical",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 바이트까지 동일."
+    },
+    "drawer.tsx": {
+      "installed": "451949fa6cd6e7c2",
+      "localHash": "d8dce6a3d539c72f",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "dropdown-menu.tsx": {
+      "installed": "c211a9ffc75d71b3",
+      "localHash": "6736020468451cd9",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "empty.tsx": {
+      "installed": "c0f446d8016ae104",
+      "localHash": "40da189e8b626f64",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "field.tsx": {
+      "installed": "547982c3153aa2bc",
+      "localHash": "48c093a17462877a",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "hover-card.tsx": {
+      "installed": "757adb73cd2df9e8",
+      "localHash": "6b7654754e7748b5",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "input-group.tsx": {
+      "installed": "4eeea5da7c8dbeff",
+      "localHash": "b78c7434f591d6c2",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "input-otp.tsx": {
+      "installed": "f1df3015e310617f",
+      "localHash": "d8892c4d6d043da6",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "input.tsx": {
+      "installed": "237c5ea0bd10ceae",
+      "localHash": "a387752d3db4ac3f",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "item.tsx": {
+      "installed": "1c50a6de49227423",
+      "localHash": "7e00294cf0f586e8",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "kbd.tsx": {
+      "installed": "bf23c8b474ea5634",
+      "localHash": "1e477363fca474e2",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "label.tsx": {
+      "installed": "8809103124a76f2c",
+      "localHash": "db5dfcd98a78c5b7",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "marker.tsx": {
+      "installed": "c762fba2d26e55d3",
+      "localHash": "3496e9fb2b45c675",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "menubar.tsx": {
+      "installed": "ec742c293f853b08",
+      "localHash": "b0050bd898f6914c",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "message-scroller.tsx": {
+      "installed": "0af16d6fe50abf33",
+      "localHash": "98b182fa51bae882",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "message.tsx": {
+      "installed": "bea99c3676d68ef3",
+      "localHash": "4bd0da2b253cf1ed",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "native-select.tsx": {
+      "installed": "a7aaaf941ad29eb4",
+      "localHash": "68a2ef1adb99d266",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "navigation-menu.tsx": {
+      "installed": "48d1f2df29d4d7c5",
+      "localHash": "7771185017cbc78d",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "pagination.tsx": {
+      "installed": "d980c042c67ad8bc",
+      "localHash": "1cc797c07832122a",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "popover.tsx": {
+      "installed": "4f3b08d03aaf060d",
+      "localHash": "3f2341b39ffe5cb1",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "progress.tsx": {
+      "installed": "e4bfe3d315f23896",
+      "localHash": "1a7ef3d276dc2e57",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "radio-group.tsx": {
+      "installed": "649ae647b8db687f",
+      "localHash": "1d322232962043fb",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "resizable.tsx": {
+      "installed": "59e0e1bfb41d38d1",
+      "localHash": "890e091d9b6185ac",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "scroll-area.tsx": {
+      "installed": "2d3c831625e7fadc",
+      "localHash": "976f98295cb2e308",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "select.tsx": {
+      "installed": "ba43ea66f8a2b5d8",
+      "localHash": "e2f5271c590ac733",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "separator.tsx": {
+      "installed": "afaf07988180ca90",
+      "localHash": "81be5dc979069b45",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "sheet.tsx": {
+      "installed": "e96e3edad5cdc390",
+      "localHash": "9dad5d33e99d4f35",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "sidebar.tsx": {
+      "installed": "865a3f34054b6242",
+      "localHash": "43a63590820a52fb",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "skeleton.tsx": {
+      "installed": "04c41bf9dbc603d1",
+      "localHash": "8110bba70d0cb9fe",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "slider.tsx": {
+      "installed": "8032bb3e5ebcc1f4",
+      "localHash": "b21b703b5638323a",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "sonner.tsx": {
+      "installed": "48806b2fa1a50615",
+      "localHash": "2dd975ad2170ba25",
+      "customized": false,
+      "residual": "identical",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 바이트까지 동일."
+    },
+    "spinner.tsx": {
+      "installed": "220d0e4cd8649dd7",
+      "localHash": "900f722c961fa6e1",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "switch.tsx": {
+      "installed": "0fa86da576b6f743",
+      "localHash": "43072a00ef3108c1",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "table.tsx": {
+      "installed": "5e2026d548128ed7",
+      "localHash": "af2c73194ef5e018",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "tabs.tsx": {
+      "installed": "7266ea15aff35abc",
+      "localHash": "46069535413cb62f",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "textarea.tsx": {
+      "installed": "7d2f8214eaf7f889",
+      "localHash": "fa0ce5e86f2d8315",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "toggle-group.tsx": {
+      "installed": "f5410b4c6e83f707",
+      "localHash": "42e7c1d06bbfdd91",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "toggle.tsx": {
+      "installed": "2e24fb3d89ece13b",
+      "localHash": "b817b50bd40933df",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    },
+    "tooltip.tsx": {
+      "installed": "8cc018adcd99cbae",
+      "localHash": "c54cb0cba3c7c55a",
+      "customized": false,
+      "residual": "cnAlias",
+      "groups": [],
+      "note": "설치본과 내용 동일 — 설치본의 from \"cn\" 플레이스홀더만 다름 — 우리 쪽은 실제 별칭으로 해소돼 있다."
+    }
+  },
+  "houseStyle": {
+    "controlScale": {
+      "what": "컨트롤 높이·좌우 패딩이 한 단계 작다 (버튼·input default h-8, px-2.5). nova 프리셋 자체의 성격이다.",
+      "why": "#43 의 밀도(density) 축이 이 값을 기준으로 비례를 계산한다.",
+      "examples": [
+        "button.tsx",
+        "input.tsx",
+        "tabs.tsx",
+        "toggle.tsx",
+        "select.tsx"
+      ]
+    },
+    "radiusTokens": {
+      "what": "고정 rounded-md 대신 --radius 파생 토큰을 쓴다.",
+      "why": "#43 의 모서리(corner) 축이 프로필별로 반경을 바꾸려면 토큰을 참조해야 한다.",
+      "examples": [
+        "button.tsx",
+        "input.tsx",
+        "textarea.tsx",
+        "popover.tsx",
+        "hover-card.tsx"
+      ]
+    }
+  },
+  "installDiff": {
+    "measuredAt": "2026-12-27",
+    "how": ".shadcn-probe/radix 프로브에 style=radix-nova 프리셋으로 60종을 bare 이름으로 설치해 대조 (node scripts/shadcn-upstream.mjs --base radix --update).",
+    "meaning": "CLI 설치본과 실제로 다른 파일. 원문이 아니라 설치 결과와 비교하므로 CLI 치환(IconPlaceholder·cn-* 토큰·메뉴 옵션)은 여기에 섞이지 않는다 (#62).",
+    "files": {}
+  }
+}

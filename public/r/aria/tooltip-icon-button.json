@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tooltip-icon-button",
+  "title": "Tooltip Icon Button",
+  "description": "아이콘 전용 버튼 — Tooltip 래핑과 aria-label을 tip 하나로 강제해서 접근성 실수를 구조적으로 막는다. app/layout.tsx 최상단에 TooltipProvider가 이미 있어야 한다.",
+  "dependencies": [
+    "class-variance-authority@^0.7.1"
+  ],
+  "registryDependencies": [
+    "https://ui.doksam.com/r/aria/button.json",
+    "https://ui.doksam.com/r/aria/tooltip.json"
+  ],
+  "files": [
+    {
+      "path": "components/tooltip-icon-button.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport type { VariantProps } from \"class-variance-authority\"\n\nimport { Button, buttonVariants } from \"@/components/ui/button\"\nimport { Tooltip, TooltipTrigger } from \"@/components/ui/tooltip\"\n\ntype IconButtonSize = Extract<\n  NonNullable<VariantProps<typeof buttonVariants>[\"size\"]>,\n  \"icon\" | \"icon-xs\" | \"icon-sm\" | \"icon-lg\"\n>\n\nexport interface TooltipIconButtonProps\n  extends Omit<React.ComponentProps<typeof Button>, \"size\" | \"children\"> {\n  tip: string\n  icon: React.ReactNode\n  size?: IconButtonSize\n}\n\nfunction TooltipIconButton({\n  tip,\n  icon,\n  variant = \"ghost\",\n  size = \"icon\",\n  ...props\n}: Readonly<TooltipIconButtonProps>) {\n  return (\n    <TooltipTrigger>\n      <Button type=\"button\" variant={variant} size={size} aria-label={tip} {...props}>\n        {icon}\n      </Button>\n      <Tooltip>{tip}</Tooltip>\n    </TooltipTrigger>\n  )\n}\n\nexport { TooltipIconButton }\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

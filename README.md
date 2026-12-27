@@ -24,15 +24,21 @@ doksam 프로젝트 공통 UI 표준 — shadcn/ui 기반 컴포넌트·패턴·
 
 카탈로그의 컴포넌트·패턴은 shadcn CLI 로 바로 설치할 수 있습니다(현재 45개 항목 배포).
 
-`components.json` 이 없는 새 프로젝트라면 먼저 초기화합니다. 이 카탈로그는 Base UI 기반(`base-nova`)이므로 `-b base -p nova` 를 붙여 같은 프리셋으로 맞춥니다.
+`components.json` 이 없는 새 프로젝트라면 먼저 원하는 베이스로 초기화합니다. 카탈로그는 3개 베이스(`base-nova` 기본 · `radix-nova` · `aria-nova`)를 모두 배포합니다.
 
 ```bash
-npx shadcn@latest init -b base -p nova
+npx shadcn@latest init -b base -p nova    # Base UI (기본)
+npx shadcn@latest init -b radix -p nova   # Radix UI
+npx shadcn@latest init -b aria -p nova    # React Aria (menubar·navigation-menu 미지원)
 ```
 
 ```bash
+# Base UI (기본 alias /r/* 및 /r/base/*)
 npx shadcn@latest add https://ui.doksam.com/r/badge-extended.json
-npx shadcn@latest add https://ui.doksam.com/r/table-sortable.json
+# Radix UI
+npx shadcn@latest add https://ui.doksam.com/r/radix/table-sortable.json
+# React Aria
+npx shadcn@latest add https://ui.doksam.com/r/aria/table-sortable.json
 ```
 
 설치 가능한 항목은 [registry.json](./registry.json) 또는 각 컴포넌트 상세 페이지에서 확인합니다. 의존하는 `components/ui/*` 는 CLI 가 함께 설치합니다.

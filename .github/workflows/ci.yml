@@ -18,7 +18,10 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm typecheck
+      - run: pnpm typecheck:radix
+      - run: pnpm typecheck:aria
       - run: pnpm test
+      - run: pnpm test:bases
       # registry.json 수정 후 재생성을 깜빡한 드리프트를 잡는 게이트.
       # git diff 는 untracked 파일을 안 본다 — 항목이 늘어 public/r/<new>.json 이 새로
       # 생겼는데 git add 를 빠뜨리면 CI 는 통과하고 배포본에서만 404 가 난다(#54).

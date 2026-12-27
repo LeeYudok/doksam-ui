@@ -19,16 +19,19 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
+    "typecheck:radix": "node --experimental-strip-types scripts/registry/typecheck-base.ts radix",
+    "typecheck:aria": "node --experimental-strip-types scripts/registry/typecheck-base.ts aria",
     "test": "vitest run",
+    "test:bases": "vitest run --config vitest.radix.config.ts && vitest run --config vitest.aria.config.ts",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "node --experimental-strip-types scripts/e2e/generate-smoke-routes.mjs && playwright test",
     "test:vision": "node scripts/vision-gate/run.mjs",
-    "registry:sync": "node --experimental-strip-types scripts/registry/sync-ui-items.ts && node --experimental-strip-types scripts/registry/sync-profile-vars.ts",
+    "registry:sync": "node --experimental-strip-types scripts/registry/sync-ui-items.ts && node --experimental-strip-types scripts/registry/sync-profile-vars.ts && node --experimental-strip-types scripts/registry/multi-base.ts",
     "registry:sync:profiles": "node --experimental-strip-types scripts/registry/sync-profile-vars.ts",
-    "registry:build": "shadcn build && node --experimental-strip-types scripts/registry/i18n-trim.ts",
+    "registry:build": "node --experimental-strip-types scripts/registry/build-all.ts",
     "gen:llms": "node scripts/gen-llms.mjs",
     "gen:rules-mdx": "node scripts/gen-rules-mdx.mjs",
-    "check:shadcn": "node scripts/shadcn-upstream.mjs",
+    "check:shadcn": "node scripts/shadcn-upstream.mjs --base all",
     "check:gitlab-drift": "node scripts/check-gitlab-drift.mjs"
   },
   "dependencies": {
@@ -64,6 +67,7 @@
   },
   "devDependencies": {
     "@anthropic-ai/sdk": "^0.111.0",
+    "@internationalized/date": "^3.12.4",
     "@playwright/test": "^1.61.1",
     "@tailwindcss/postcss": "^4.3.3",
     "@testing-library/jest-dom": "^6.9.1",
@@ -76,9 +80,12 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "jsdom": "^29.1.1",
+    "radix-ui": "^1.10.0",
+    "react-aria-components": "^1.23.0",
     "shadcn": "^4.23.0",
     "tailwindcss": "^4.3.3",
     "typescript": "^5",
+    "vaul": "^1.1.2",
     "vitest": "^4.1.12"
   }
 }
