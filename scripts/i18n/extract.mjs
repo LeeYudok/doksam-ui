@@ -15,6 +15,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const SCAN_DIRS = ["app", "components", "lib"];
+const readUtf8 = (file) => readFileSync(file, "utf8").replaceAll("\r\n", "\n");
 
 /** 디렉터리 재귀 순회 — 테스트/스냅샷 제외. */
 function* walk(dir) {
@@ -36,7 +37,7 @@ const T_RE = /\bt\(\s*\n?\s*"((?:chrome|page|label)\.[^"]+)",\s*\n?\s*"([^"]+)"/
 const TT_RE = /<TranslatedText\s+k="((?:chrome|page|label)\.[^"]+)"\s+ko="([^"]+)"/g;
 for (const dir of SCAN_DIRS) {
   for (const file of walk(join(ROOT, dir))) {
-    const src = readFileSync(file, "utf8");
+    const src = readUtf8(file);
     for (const re of [T_RE, TT_RE]) {
       re.lastIndex = 0;
       let m;
@@ -47,7 +48,7 @@ for (const dir of SCAN_DIRS) {
 
 // 2) 레지스트리 — slug/title/description 을 소스에서 파싱
 function parseEntries(file) {
-  const src = readFileSync(join(ROOT, file), "utf8");
+  const src = readUtf8(join(ROOT, file));
   const entries = [];
   // 객체 리터럴 단위로 slug/href → title → description 을 추출
   const re = /\{[^{}]*?(?:slug|href):\s*"([^"]+)"[^{}]*?title:\s*"([^"]+)"[^{}]*?description:\s*\n?\s*"([^"]+)"/gs;
@@ -69,7 +70,7 @@ for (const e of parseEntries("lib/templates/registry.ts")) {
 
 // 3) 동적 키 — 라벨 상수와 topnav 내비 구조는 소스를 파싱해 키를 생성
 function parseLabelRecord(file, constName, ns) {
-  const src = readFileSync(join(ROOT, file), "utf8");
+  const src = readUtf8(join(ROOT, file));
   const block = src.match(new RegExp(`${constName}[^=]*=\\s*\\{([\\s\\S]*?)\\n\\}`));
   if (!block) return;
   const re = /(\w+):\s*"([^"]+)"/g;
@@ -81,7 +82,7 @@ parseLabelRecord("lib/showcase/types.ts", "COMPONENT_LAYER_LABEL", "label.layer"
 parseLabelRecord("lib/patterns/registry.ts", "PATTERN_SCOPE_LABEL", "label.scope");
 
 {
-  const src = readFileSync(join(ROOT, "components/site-topnav.tsx"), "utf8");
+  const src = readUtf8(join(ROOT, "components/site-topnav.tsx"));
   const groupRe = /key:\s*"(\w+)",\s*\n\s*label:\s*"([^"]+)",\s*\n\s*items:/g;
   let m;
   while ((m = groupRe.exec(src))) catalog[`chrome.nav.group.${m[1]}`] = m[2];
@@ -96,7 +97,7 @@ catalog["chrome.sidebar.index"] = "전체 보기";
 
 // 브랜드 프로필 설명 (profile.<name>.description — app/profiles TranslatedText 동적 키)
 {
-  const src = readFileSync(join(ROOT, "profiles/index.ts"), "utf8");
+  const src = readUtf8(join(ROOT, "profiles/index.ts"));
   const re = /name:\s*"(\w+)"[\s\S]*?description:\s*\n?\s*"([^"]+)"/g;
   let m;
   while ((m = re.exec(src))) catalog[`profile.${m[1]}.description`] = m[2];
@@ -104,7 +105,7 @@ catalog["chrome.sidebar.index"] = "전체 보기";
 
 // 레이아웃 원형 카드 문구 (archetype.<name>.* — /archetypes TranslatedText 동적 키)
 {
-  const src = readFileSync(join(ROOT, "archetypes/index.ts"), "utf8");
+  const src = readUtf8(join(ROOT, "archetypes/index.ts"));
   const chunks = src.split(/\n  \{\n    name: "/).slice(1);
   for (const chunk of chunks) {
     const name = chunk.slice(0, chunk.indexOf('"'));
@@ -126,7 +127,7 @@ catalog["chrome.sidebar.index"] = "전체 보기";
 
 // 시각 성격 프리셋 카드 문구 (personality.<name>.* — /personalities, /tokens TranslatedText 동적 키)
 {
-  const src = readFileSync(join(ROOT, "personalities/index.ts"), "utf8");
+  const src = readUtf8(join(ROOT, "personalities/index.ts"));
   const chunks = src.split(/\n  \{\n    name: "/).slice(1);
   for (const chunk of chunks) {
     const name = chunk.slice(0, chunk.indexOf('"'));
@@ -144,7 +145,7 @@ catalog["chrome.sidebar.index"] = "전체 보기";
 
 // 모서리 계열 카드 문구 (corner.<name>.* — /corners TranslatedText 동적 키, #43)
 {
-  const src = readFileSync(join(ROOT, "corners/index.ts"), "utf8");
+  const src = readUtf8(join(ROOT, "corners/index.ts"));
   const chunks = src.split(/\n  \{\n    name: "/).slice(1);
   for (const chunk of chunks) {
     const name = chunk.slice(0, chunk.indexOf('"'));
@@ -162,7 +163,7 @@ catalog["chrome.sidebar.index"] = "전체 보기";
 
 // 타입 대비 카드 문구 (type-contrast.<name>.* — /type-contrast TranslatedText 동적 키, #43)
 {
-  const src = readFileSync(join(ROOT, "type-contrast/index.ts"), "utf8");
+  const src = readUtf8(join(ROOT, "type-contrast/index.ts"));
   const chunks = src.split(/\n  \{\n    name: "/).slice(1);
   for (const chunk of chunks) {
     const name = chunk.slice(0, chunk.indexOf('"'));
@@ -180,7 +181,7 @@ catalog["chrome.sidebar.index"] = "전체 보기";
 
 // 디바이스 프리뷰 모드 라벨 (chrome.preview.mode.<id> — device-preview 동적 키)
 {
-  const src = readFileSync(join(ROOT, "components/device-preview.tsx"), "utf8");
+  const src = readUtf8(join(ROOT, "components/device-preview.tsx"));
   const re = /id:\s*"(\w+)",\s*label:\s*"([^"]+)"/g;
   let m;
   while ((m = re.exec(src))) catalog[`chrome.preview.mode.${m[1]}`] = m[2];
