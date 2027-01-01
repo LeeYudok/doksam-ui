@@ -16,6 +16,7 @@ import {
   TextAaIcon,
 } from "@phosphor-icons/react/dist/ssr";
 
+import { RegistryText } from "@/components/registry-text";
 import { useI18n } from "@/components/i18n-provider";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -174,7 +175,7 @@ export default function Home() {
           {t("page.home.install-description-2", "에서 AI가 그대로 읽을 수 있습니다.")}
         </p>
         <pre className="overflow-x-auto rounded-md bg-muted/60 p-3 font-mono text-xs text-foreground">
-          npx shadcn add https://ui.doksam.com/r/badge-extended.json
+          <RegistryText text="npx shadcn add https://ui.doksam.com/r/badge-extended.json" />
         </pre>
       </section>
     </div>

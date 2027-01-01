@@ -4,6 +4,7 @@ import * as React from "react";
 
 import { useI18n } from "@/components/i18n-provider";
 import { CopyButton } from "@/components/copy-button";
+import { useRegistryText } from "@/components/registry-text";
 import {
   DEFAULT_REGISTRY_BASE,
   REGISTRY_BASES,
@@ -85,7 +86,7 @@ export function UseBar({
   const names = installNames && installNames.length > 0 ? installNames : [slug];
   const unsupportedNames = names.filter((name) => !isItemSupportedInBase(name, selectedBase));
   const supportedInBase = unsupportedNames.length === 0;
-  const llm = buildLlmMarkdown({
+  const llm = useRegistryText(buildLlmMarkdown({
     slug,
     title,
     description,
@@ -95,7 +96,9 @@ export function UseBar({
     inRegistry,
     installNames: names,
     base: selectedBase,
-  });
+  }));
+  // 명령마다 훅을 부르지 않게 한 번에 바꾼 뒤 나눈다
+  const installCommands = useRegistryText(names.map((name) => shadcnAddCommand(name, selectedBase)).join("\n")).split("\n");
   const single = names.length === 1;
   const baseLabel = REGISTRY_BASE_META[selectedBase].label;
 
@@ -131,10 +134,10 @@ export function UseBar({
       <CopyButton value={code} label={t("chrome.detail.copyCode", "코드 복사")} />
       {inRegistry ? (
         supportedInBase ? (
-          names.map((name) => (
+          names.map((name, i) => (
             <CopyButton
               key={name}
-              value={shadcnAddCommand(name, selectedBase)}
+              value={installCommands[i]}
               label={
                 single
                   ? t("chrome.detail.copyInstall", "설치 커맨드 복사")

@@ -50,7 +50,7 @@ describe("UseBar", () => {
     fireEvent.click(screen.getByRole("button", { name: "설치 커맨드 복사" }));
 
     expect(writeText).toHaveBeenCalledWith(
-      "npx shadcn@latest add https://ui.doksam.com/r/radix/kebab-menu.json",
+      `npx shadcn@latest add ${window.location.origin}/r/radix/kebab-menu.json`,
     );
   });
 
