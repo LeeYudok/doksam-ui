@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { RegistryCopyButton, RegistryText } from "@/components/registry-text";
 import { CopyButton } from "@/components/copy-button";
 import { TranslatedText } from "@/components/showcase/translated-text";
 import { ProfilePreviewButton } from "@/components/profile-preview-button";
@@ -135,9 +136,9 @@ function ProfileCard({ profile }: Readonly<{ profile: (typeof BRAND_PROFILES)[nu
 
         <div className="flex items-center gap-2 rounded-md border border-border bg-muted/40 px-2 py-1.5">
           <code className="min-w-0 flex-1 truncate font-mono text-[11px] text-muted-foreground">
-            {installCommand}
+            <RegistryText text={installCommand} />
           </code>
-          <CopyButton value={installCommand} label="설치 명령 복사" />
+          <RegistryCopyButton value={installCommand} label="설치 명령 복사" />
         </div>
 
         <div className="mt-auto flex items-center gap-2">

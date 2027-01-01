@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
 
+import { RegistryText } from "@/components/registry-text";
 import { DevicePreview } from "@/components/device-preview";
 import { useI18n } from "@/components/i18n-provider";
 import { CatalogShell } from "@/components/showcase/catalog-shell";
@@ -95,7 +96,7 @@ export default function TemplatesPage() {
             <Link href="/llms.txt" className="underline underline-offset-2">
               llms.txt
             </Link>{" "}
-            와 shadcn 커스텀 레지스트리(<code className="break-all font-mono">npx shadcn add https://ui.doksam.com/r/&lt;name&gt;.json</code>)로
+            와 shadcn 커스텀 레지스트리(<code className="break-all font-mono"><RegistryText text="npx shadcn add https://ui.doksam.com/r/<name>.json" /></code>)로
             설치할 수 있습니다.
           </p>
         </section>

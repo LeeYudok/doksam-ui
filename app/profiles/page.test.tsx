@@ -40,7 +40,7 @@ describe("ProfilesPage", () => {
     render(<ProfilesPage />);
     for (const profile of BRAND_PROFILES) {
       expect(
-        screen.getByText(`npx shadcn@latest add https://ui.doksam.com/r/profile-${profile.name}.json`),
+        screen.getByText(`npx shadcn@latest add ${window.location.origin}/r/profile-${profile.name}.json`),
       ).toBeInTheDocument();
     }
   });

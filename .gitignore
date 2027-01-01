@@ -68,3 +68,6 @@ lastworks.resume
 # local scratch
 /.playwright-mcp/
 /_home.png
+
+# scripts/registry/gen-base-demos.ts 가 만드는 베이스별 데모
+/bases-gen/

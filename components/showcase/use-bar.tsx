@@ -1,19 +1,15 @@
 "use client";
 
-import * as React from "react";
-
 import { useI18n } from "@/components/i18n-provider";
 import { CopyButton } from "@/components/copy-button";
+import { useRegistryText } from "@/components/registry-text";
+import { useRegistryBase } from "@/components/showcase/use-registry-base";
 import {
-  DEFAULT_REGISTRY_BASE,
   REGISTRY_BASES,
   REGISTRY_BASE_META,
   isItemSupportedInBase,
-  isRegistryBase,
-  type RegistryBase,
 } from "@/lib/registry-bases";
 import { buildLlmMarkdown, shadcnAddCommand } from "@/lib/showcase/llm-markdown";
-import { REGISTRY_BASE_STORAGE_KEY } from "@/lib/theme-storage";
 import { cn } from "@/lib/utils";
 
 interface UseBarProps {
@@ -32,29 +28,6 @@ interface UseBarProps {
   installNames?: string[];
 }
 
-const baseListeners = new Set<() => void>();
-
-function subscribeBase(listener: () => void) {
-  baseListeners.add(listener);
-  const onStorage = (event: StorageEvent) => {
-    if (event.key === null || event.key === REGISTRY_BASE_STORAGE_KEY) listener();
-  };
-  window.addEventListener("storage", onStorage);
-  return () => {
-    baseListeners.delete(listener);
-    window.removeEventListener("storage", onStorage);
-  };
-}
-
-function readStoredBase(): RegistryBase {
-  try {
-    const stored = window.localStorage.getItem(REGISTRY_BASE_STORAGE_KEY);
-    return isRegistryBase(stored) ? stored : DEFAULT_REGISTRY_BASE;
-  } catch {
-    return DEFAULT_REGISTRY_BASE;
-  }
-}
-
 /** 상세 페이지 상단 "가져다 쓰기" 바 — 베이스 선택 + 코드·설치 커맨드·LLM용 마크다운 복사. */
 export function UseBar({
   slug,
@@ -67,25 +40,12 @@ export function UseBar({
   installNames,
 }: Readonly<UseBarProps>) {
   const { t } = useI18n();
-  const selectedBase = React.useSyncExternalStore(
-    subscribeBase,
-    readStoredBase,
-    () => DEFAULT_REGISTRY_BASE,
-  );
-
-  const handleSelectBase = (next: RegistryBase) => {
-    try {
-      window.localStorage.setItem(REGISTRY_BASE_STORAGE_KEY, next);
-    } catch {
-      // 저장 실패는 무시하고 현재 구독자만 갱신하지 않음
-    }
-    for (const listener of baseListeners) listener();
-  };
+  const [selectedBase, handleSelectBase] = useRegistryBase();
 
   const names = installNames && installNames.length > 0 ? installNames : [slug];
   const unsupportedNames = names.filter((name) => !isItemSupportedInBase(name, selectedBase));
   const supportedInBase = unsupportedNames.length === 0;
-  const llm = buildLlmMarkdown({
+  const llm = useRegistryText(buildLlmMarkdown({
     slug,
     title,
     description,
@@ -95,7 +55,9 @@ export function UseBar({
     inRegistry,
     installNames: names,
     base: selectedBase,
-  });
+  }));
+  // 명령마다 훅을 부르지 않게 한 번에 바꾼 뒤 나눈다
+  const installCommands = useRegistryText(names.map((name) => shadcnAddCommand(name, selectedBase)).join("\n")).split("\n");
   const single = names.length === 1;
   const baseLabel = REGISTRY_BASE_META[selectedBase].label;
 
@@ -131,10 +93,10 @@ export function UseBar({
       <CopyButton value={code} label={t("chrome.detail.copyCode", "코드 복사")} />
       {inRegistry ? (
         supportedInBase ? (
-          names.map((name) => (
+          names.map((name, i) => (
             <CopyButton
               key={name}
-              value={shadcnAddCommand(name, selectedBase)}
+              value={installCommands[i]}
               label={
                 single
                   ? t("chrome.detail.copyInstall", "설치 커맨드 복사")
@@ -153,6 +115,11 @@ export function UseBar({
         </span>
       )}
       <CopyButton value={llm} label={t("chrome.detail.copyLlm", "LLM용 복사")} />
+      {inRegistry && supportedInBase ? (
+        <pre className="w-full overflow-x-auto rounded-md bg-muted p-3 font-mono text-xs text-foreground">
+          {installCommands.join("\n")}
+        </pre>
+      ) : null}
     </div>
   );
 }
