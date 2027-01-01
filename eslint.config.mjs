@@ -43,6 +43,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "coverage/**",
+    // 생성물 — scripts/registry/gen-base-demos.ts
+    "bases-gen/**",
     "next-env.d.ts",
     // shadcn 프리미티브 — components.json 의 style(base-nova)로 설치한 상류
     // 원본이며 우리가 고치지 않는다(AGENTS.md). 상류 포맷을 그대로 두므로 lint

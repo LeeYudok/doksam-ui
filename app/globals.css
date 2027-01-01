@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+/* .gitignore 에 있어 자동으로 훑지 않는다 */
+@source "../bases-gen";
 
 @custom-variant dark (&:is(.dark *));
 
