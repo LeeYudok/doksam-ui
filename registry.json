@@ -1644,9 +1644,11 @@
         "@phosphor-icons/react@^2.1.10"
       ],
       "registryDependencies": [
+        "https://ui.doksam.com/r/badge.json",
         "https://ui.doksam.com/r/button.json",
         "https://ui.doksam.com/r/input.json",
-        "https://ui.doksam.com/r/native-select.json"
+        "https://ui.doksam.com/r/native-select.json",
+        "https://ui.doksam.com/r/table.json"
       ],
       "files": [
         {
