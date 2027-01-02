@@ -1,7 +1,13 @@
 import { fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
 
-import { LedgerWorkbench } from "@/components/patterns/ledger-workbench/ledger-workbench"
+import {
+  LedgerHeader,
+  LedgerNameCell,
+  LedgerStatusBadge,
+  LedgerTable,
+  LedgerWorkbench,
+} from "@/components/patterns/ledger-workbench/ledger-workbench"
 
 describe("LedgerWorkbench", () => {
   it("renders compact pill tabs, marks active tab, and fires onTabChange", () => {
@@ -129,5 +135,63 @@ describe("LedgerWorkbench", () => {
     expect(fullRadio).toHaveAttribute("aria-checked", "false")
     fireEvent.click(fullRadio)
     expect(onPresetChange).toHaveBeenCalledWith("full")
+  })
+
+  it("renders LedgerHeader, LedgerNameCell, and LedgerStatusBadge", () => {
+    render(
+      <div>
+        <LedgerHeader title="소프트웨어 장부" version="2.4" actions={<button type="button">추가</button>} />
+        <LedgerNameCell label="Qdrant" tag="DB" licenseNote="라이선스 확인" />
+        <LedgerStatusBadge status="latest" text="최신" />
+      </div>,
+    )
+
+    expect(screen.getByRole("heading", { name: "소프트웨어 장부" })).toBeInTheDocument()
+    expect(screen.getByText("v2.4")).toBeInTheDocument()
+    expect(screen.getByText("Qdrant")).toBeInTheDocument()
+    expect(screen.getByText("DB")).toBeInTheDocument()
+    expect(screen.getByLabelText("라이선스 확인 필요: 라이선스 확인")).toBeInTheDocument()
+    expect(screen.getByText("최신")).toBeInTheDocument()
+  })
+
+  it("supports LedgerTable collapsible groups, No. column, sorting, edit action, and empty state", () => {
+    const onSort = vi.fn()
+    const onEdit = vi.fn()
+    const rows = [{ id: "pg", name: "PostgreSQL" }]
+    const { rerender } = render(
+      <LedgerTable
+        columns={[{ key: "name", label: "소프트웨어명", cell: (r) => r.name }]}
+        rows={rows}
+        groups={[{ id: "db", label: "DB", rows }]}
+        getRowKey={(r) => r.id}
+        sort={null}
+        onSort={onSort}
+        onEdit={onEdit}
+      />,
+    )
+
+    expect(screen.getByText("No.")).toBeInTheDocument()
+    expect(screen.getByText("PostgreSQL")).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole("button", { name: "소프트웨어명" }))
+    expect(onSort).toHaveBeenCalledWith("name")
+
+    fireEvent.click(screen.getByRole("button", { name: "편집" }))
+    expect(onEdit).toHaveBeenCalledWith(rows[0])
+
+    const groupBtn = screen.getByRole("button", { name: /DB/ })
+    expect(groupBtn).toHaveAttribute("aria-expanded", "true")
+    fireEvent.click(groupBtn)
+    expect(groupBtn).toHaveAttribute("aria-expanded", "false")
+    expect(screen.queryByText("PostgreSQL")).not.toBeInTheDocument()
+
+    rerender(
+      <LedgerTable
+        columns={[{ key: "name", label: "소프트웨어명", cell: (r: { id: string; name: string }) => r.name }]}
+        rows={[]}
+        getRowKey={(r) => r.id}
+      />,
+    )
+    expect(screen.getByText("조건에 맞는 항목이 없습니다")).toBeInTheDocument()
   })
 })

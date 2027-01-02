@@ -7,57 +7,66 @@ import type { PatternSampleData } from "@/components/showcase/pattern-sample"
 export const LEDGER_WORKBENCH_SAMPLES: PatternSampleData[] = [
   {
     num: 1,
-    title: "3단 통합 소프트웨어 장부 (인터랙티브)",
+    title: "3단 통합 소프트웨어 장부 (원본 1:1)",
     description:
-      "단일 보더 패널 안에 ① 컴팩트 배경 강조 탭(bg-accent) + 인라인 KPI · 확인일 메타, ② 핀 고정 아이콘 칩 + 2열 계층 검색 팝오버, ③ ⌘K 검색 · 패싯 셀렉트 · 건수 · 열 프리셋을 압축하고 고밀도 표로 잇습니다.",
+      "한 줄 컴팩트 헤더(LedgerHeader), 3단 통합 워크벤치(LedgerWorkbench), 접기/펼치기 영역 그룹 표(LedgerTable · No. 열 · 정렬 · 편집 버튼 · 빈 상태), 이름 셀(LedgerNameCell), 테두리 없는 틴트 상태 배지(LedgerStatusBadge)를 시맨틱 토큰만으로 조립합니다.",
     demo: <SoftwareLedgerDemo />,
-    code: `<LedgerWorkbench
-  tabs={[
-    { id: "matrix", label: "전체 비교", count: rows.length },
-    { id: "windows", label: "Windows", count: winCount },
-    { id: "macos", label: "macOS", count: macCount },
-    { id: "linux", label: "Linux", count: linuxCount },
-  ]}
-  activeTabId={tab}
-  onTabChange={setTab}
-  kpis={[
-    { id: "latest", label: "최신", value: latestCount, tone: "success", pressed: status === "latest", onToggle: toggleLatest },
-    { id: "update", label: "업데이트", value: updateCount, tone: "warning", pressed: status === "update", onToggle: toggleUpdate },
-    { id: "staged", label: "반입 준비", value: stagedCount, tone: "chart", pressed: status === "staged", onToggle: toggleStaged },
-  ]}
-  meta={{ label: "확인", value: "09-22" }}
-  domains={domains}
-  domainGroups={domainGroups}
-  activeDomainId={domain}
-  totalDomainCount={byTab.length}
-  onDomainChange={setDomain}
-  search={{ value: query, onChange: setQuery }}
-  facets={facets}
-  hasActiveFilter={hasActiveFilter}
-  onReset={resetFilters}
-  shownCount={filtered.length}
-  totalCount={byTab.length}
-  presets={[
-    { id: "simple", label: "간단" },
-    { id: "basic", label: "기본" },
-    { id: "full", label: "전체" },
-  ]}
-  activePresetId={preset}
-  onPresetChange={setPreset}
->
-  <Table>...</Table>
-</LedgerWorkbench>`,
+    code: `<div className="flex flex-col gap-3">
+  <LedgerHeader
+    title="소프트웨어 반입·설치 장부"
+    version="2.4"
+    actions={
+      <>
+        <Button size="sm"><PlusIcon className="size-3.5" /> 소프트웨어 추가</Button>
+        <Button size="sm" variant="outline"><PlusIcon className="size-3.5" /> 설치 기록 추가</Button>
+        <Button size="sm" variant="ghost"><DownloadSimpleIcon className="size-3.5" /> CSV</Button>
+        <Button size="icon-sm" variant="ghost" aria-label="다시 읽기"><ArrowClockwiseIcon className="size-3.5" /></Button>
+      </>
+    }
+  />
+  <LedgerWorkbench
+    tabs={tabs}
+    activeTabId={tab}
+    onTabChange={setTab}
+    kpis={kpis}
+    meta={{ label: "확인", value: "09-22" }}
+    domains={domains}
+    domainGroups={domainGroups}
+    activeDomainId={domain}
+    totalDomainCount={byTab.length}
+    onDomainChange={setDomain}
+    search={{ value: query, onChange: setQuery }}
+    facets={facets}
+    hasActiveFilter={hasActiveFilter}
+    onReset={resetFilters}
+    shownCount={filtered.length}
+    totalCount={byTab.length}
+    presets={presets}
+    activePresetId={preset}
+    onPresetChange={setPreset}
+  >
+    <LedgerTable
+      columns={columns}
+      rows={filtered}
+      groups={groups}
+      getRowKey={(row) => row.id}
+      sort={sort}
+      onSort={handleSort}
+      onEdit={handleEdit}
+    />
+  </LedgerWorkbench>
+</div>`,
     notes: [
-      "1단 탭은 언더라인 대신 h-7 rounded-sm 배경 강조(bg-accent)로 세로 높이를 줄여 표 위 여백을 압축합니다.",
-      "영역이 많아져도 핀 고정 칩만 가로로 노출하고, 나머지는 '전체 영역' 2열 계층 검색 팝오버(ESC·바깥 클릭 닫기)에서 고릅니다.",
-      "⌘K(Ctrl+K) 단축키로 검색 입력에 바로 이동하며, 열 프리셋(간단/기본/전체)으로 OS별 열 밀도를 전환합니다.",
-      "모든 상태 점·배경·테두리는 시맨틱 토큰(bg-success, bg-warning, bg-chart-1, bg-muted/30, border-border)만 사용합니다.",
+      "LedgerTable 은 기본으로 No. 순번 열과 접기/펼치기 영역 그룹 행, 정렬 화살표, 편집 연필 아이콘 버튼을 제공합니다.",
+      "LedgerNameCell 은 14px 아이콘, hover 밑줄 링크, 직각(rounded-none) 태그 배지, 라이선스 확인 주의 아이콘을 한 줄로 정렬합니다.",
+      "LedgerStatusBadge 는 테두리 없는 틴트 배지(bg-success/10, bg-warning/15, bg-primary/10, bg-secondary)를 써서 어떤 테마에서도 대비를 유지합니다.",
+      "모든 요소가 시맨틱 토큰만 사용하므로 라이트/다크 모드 및 다른 브랜드 프로필에서도 그대로 동작합니다.",
     ],
   },
   {
     num: 2,
     title: "2단 경량형 (영역 바 생략 + 툴바 슬롯)",
-    description: "domains 를 생략하면 2단 영역 스트립 없이 탭·요약 + 검색·toolbar 슬롯으로 가볍게 조합됩니다.",
+    description: "domains 와 groups 를 생략하면 2단 영역 스트립 없이 탭·요약 + 검색·toolbar 슬롯 + 단순 표로 가볍게 조합됩니다.",
     demo: <ToolbarLedgerDemo />,
     code: `<LedgerWorkbench
   tabs={[{ id: "inventory", label: "설치 목록", count: rows.length }]}
@@ -69,7 +78,7 @@ export const LEDGER_WORKBENCH_SAMPLES: PatternSampleData[] = [
   shownCount={rows.length}
   totalCount={allRows.length}
 >
-  <Table>...</Table>
+  <LedgerTable columns={columns} rows={rows} getRowKey={(row) => row.id} />
 </LedgerWorkbench>`,
     notes: [
       "단축키가 여러 인스턴스에서 충돌하지 않도록 보조 인스턴스는 shortcut: false 로 둡니다.",

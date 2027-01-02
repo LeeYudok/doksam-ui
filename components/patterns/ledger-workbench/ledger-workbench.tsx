@@ -3,14 +3,28 @@
 import * as React from "react"
 import {
   CaretDownIcon,
+  CaretRightIcon,
+  CaretUpIcon,
   CheckIcon,
   MagnifyingGlassIcon,
+  PencilSimpleIcon,
+  QuestionIcon,
+  ScalesIcon,
   SquaresFourIcon,
 } from "@phosphor-icons/react/dist/ssr"
 
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table"
 import { cn } from "@/lib/utils"
 
 /** 시맨틱 상태 점 색상 — 하드코딩 hex 없이 테마 토큰만 쓴다. */
@@ -23,6 +37,335 @@ const DOT_TONE_CLASS: Record<LedgerTone, string> = {
   warning: "bg-warning",
   destructive: "bg-destructive",
   chart: "bg-chart-1",
+}
+
+export type LedgerStatus = "latest" | "update" | "staged" | "custom"
+
+const STATUS_TONE_CLASS: Record<LedgerStatus, string> = {
+  latest: "bg-success/10 text-success",
+  update: "bg-warning/15 text-foreground",
+  staged: "bg-primary/10 text-primary",
+  custom: "bg-secondary text-secondary-foreground",
+}
+
+export interface LedgerHeaderProps {
+  title: React.ReactNode
+  version?: string
+  meta?: React.ReactNode
+  actions?: React.ReactNode
+  className?: string
+}
+
+/** 한 줄 컴팩트 장부 헤더 — 제목 · 모노 버전 · 우측 액션 버튼 줄. */
+export function LedgerHeader({ title, version, meta, actions, className }: Readonly<LedgerHeaderProps>) {
+  return (
+    <header className={cn("flex flex-wrap items-center justify-between gap-2", className)}>
+      <div className="flex flex-wrap items-baseline gap-2">
+        <h2 className="text-base font-semibold tracking-tight text-foreground">{title}</h2>
+        {version ? (
+          <span className="font-mono text-xs text-muted-foreground tabular-nums">v{version}</span>
+        ) : null}
+        {meta ? <span className="text-xs text-muted-foreground">{meta}</span> : null}
+      </div>
+      {actions ? <div className="flex flex-wrap items-center gap-1.5">{actions}</div> : null}
+    </header>
+  )
+}
+
+export interface LedgerStatusBadgeProps {
+  status: LedgerStatus
+  text?: string
+  title?: string
+  className?: string
+}
+
+/** 테두리 없는 틴트 상태 배지 — 색만으로 구분하지 않도록 글자를 항상 함께 보인다. */
+export function LedgerStatusBadge({ status, text, title, className }: Readonly<LedgerStatusBadgeProps>) {
+  return (
+    <Badge
+      variant="outline"
+      title={title}
+      className={cn("border-transparent font-mono tabular-nums", STATUS_TONE_CLASS[status], className)}
+    >
+      {text ?? status}
+    </Badge>
+  )
+}
+
+export interface LedgerNameCellProps {
+  icon?: React.ReactNode
+  label: string
+  href?: string
+  tag?: string
+  tagTitle?: string
+  suffix?: string
+  danger?: boolean
+  licenseNote?: string
+  className?: string
+}
+
+/** 소프트웨어명 셀 — 14px 아이콘 · hover 밑줄 링크 · 직각(rounded-none) 태그 배지 · 라이선스 확인 아이콘. */
+export function LedgerNameCell({
+  icon,
+  label,
+  href,
+  tag,
+  tagTitle,
+  suffix,
+  danger,
+  licenseNote,
+  className,
+}: Readonly<LedgerNameCellProps>) {
+  const nameEl = href ? (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer noopener"
+      className="font-medium text-foreground underline-offset-4 hover:underline"
+    >
+      {label}
+    </a>
+  ) : (
+    <span className="font-medium text-foreground">{label}</span>
+  )
+
+  return (
+    <span className={cn("inline-flex items-center gap-2 whitespace-nowrap", className)}>
+      {icon ? (
+        <span
+          className={cn(
+            "inline-flex shrink-0 [&>svg]:size-3.5",
+            danger ? "text-destructive" : "text-muted-foreground",
+          )}
+        >
+          {icon}
+        </span>
+      ) : null}
+      {nameEl}
+      {tag ? (
+        <Badge
+          variant="secondary"
+          className="rounded-none font-normal text-muted-foreground"
+          title={tagTitle}
+        >
+          {tag}
+        </Badge>
+      ) : null}
+      {suffix ? <span className="text-xs text-muted-foreground">{suffix}</span> : null}
+      {licenseNote ? (
+        <span
+          className="inline-flex items-center gap-0.5 rounded-sm border border-warning/40 bg-warning/10 px-1 py-0.5 text-[11px] font-medium text-warning"
+          title={licenseNote}
+          aria-label={`라이선스 확인 필요: ${licenseNote}`}
+        >
+          <ScalesIcon className="size-3 shrink-0" aria-hidden />
+          <QuestionIcon weight="bold" className="size-3 shrink-0" aria-hidden />
+        </span>
+      ) : null}
+    </span>
+  )
+}
+
+export interface LedgerSortState {
+  key: string
+  dir: "asc" | "desc"
+}
+
+export interface LedgerTableColumn<Row> {
+  key: string
+  label: React.ReactNode
+  cell: (row: Row, index: number) => React.ReactNode
+  align?: "left" | "right" | "center"
+  mono?: boolean
+  sortable?: boolean
+  className?: string
+}
+
+export interface LedgerTableGroup<Row> {
+  id: string
+  label: React.ReactNode
+  icon?: React.ReactNode
+  rows: ReadonlyArray<Row>
+}
+
+export interface LedgerTableProps<Row> {
+  columns: ReadonlyArray<LedgerTableColumn<Row>>
+  rows: ReadonlyArray<Row>
+  groups?: ReadonlyArray<LedgerTableGroup<Row>>
+  getRowKey: (row: Row) => string
+  showIndex?: boolean
+  sort?: LedgerSortState | null
+  onSort?: (key: string) => void
+  onEdit?: (row: Row) => void
+  renderRowActions?: (row: Row) => React.ReactNode
+  emptyTitle?: string
+  emptyDescription?: string
+}
+
+/**
+ * 장부 테이블 — No. 순번 열 · 정렬 화살표 · 접기/펼치기 영역 그룹 행 ·
+ * 행 편집 연필 아이콘 버튼 · 빈 상태를 한 덩어리로 제공한다.
+ */
+export function LedgerTable<Row>({
+  columns,
+  rows,
+  groups,
+  getRowKey,
+  showIndex = true,
+  sort,
+  onSort,
+  onEdit,
+  renderRowActions,
+  emptyTitle = "조건에 맞는 항목이 없습니다",
+  emptyDescription = "검색어나 필터를 바꾸거나 초기화하세요.",
+}: Readonly<LedgerTableProps<Row>>) {
+  const [collapsed, setCollapsed] = React.useState<Record<string, boolean>>({})
+  const hasActions = Boolean(onEdit || renderRowActions)
+  const totalCols = columns.length + (showIndex ? 1 : 0) + (hasActions ? 1 : 0)
+
+  const toggleGroup = (id: string) => setCollapsed((prev) => ({ ...prev, [id]: !prev[id] }))
+
+  const renderDataRow = (row: Row, index: number) => (
+    <TableRow key={getRowKey(row)}>
+      {showIndex ? (
+        <TableCell className="w-12 text-right font-mono text-xs text-muted-foreground tabular-nums">
+          {index + 1}
+        </TableCell>
+      ) : null}
+      {columns.map((col) => (
+        <TableCell
+          key={col.key}
+          className={cn(
+            col.align === "right" && "text-right",
+            col.align === "center" && "text-center",
+            col.mono && "font-mono text-xs tabular-nums",
+            col.className,
+          )}
+        >
+          {col.cell(row, index)}
+        </TableCell>
+      ))}
+      {hasActions ? (
+        <TableCell className="py-1 text-right whitespace-nowrap">
+          <div className="inline-flex items-center gap-1">
+            {renderRowActions ? renderRowActions(row) : null}
+            {onEdit ? (
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon-sm"
+                aria-label="편집"
+                onClick={() => onEdit(row)}
+              >
+                <PencilSimpleIcon className="size-3.5" aria-hidden />
+              </Button>
+            ) : null}
+          </div>
+        </TableCell>
+      ) : null}
+    </TableRow>
+  )
+
+  return (
+    <Table>
+      <TableHeader className="sticky top-0 z-10 bg-muted/60 backdrop-blur">
+        <TableRow>
+          {showIndex ? <TableHead className="w-12 text-right">No.</TableHead> : null}
+          {columns.map((col) => {
+            const active = sort?.key === col.key
+            const dir = active ? sort.dir : null
+            const canSort = Boolean(onSort && col.sortable !== false)
+            return (
+              <TableHead
+                key={col.key}
+                aria-sort={dir === "asc" ? "ascending" : dir === "desc" ? "descending" : "none"}
+                className={cn(
+                  col.align === "right" && "text-right",
+                  col.align === "center" && "text-center",
+                )}
+              >
+                {canSort ? (
+                  <button
+                    type="button"
+                    onClick={() => onSort?.(col.key)}
+                    className={cn(
+                      "inline-flex items-center gap-1 rounded-sm outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50",
+                      col.align === "right" && "ml-auto",
+                    )}
+                  >
+                    <span>{col.label}</span>
+                    {dir === "asc" ? (
+                      <CaretUpIcon className="size-3" aria-hidden />
+                    ) : dir === "desc" ? (
+                      <CaretDownIcon className="size-3" aria-hidden />
+                    ) : null}
+                  </button>
+                ) : (
+                  col.label
+                )}
+              </TableHead>
+            )
+          })}
+          {hasActions ? (
+            <TableHead className="w-10">
+              <span className="sr-only">편집</span>
+            </TableHead>
+          ) : null}
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {rows.length === 0 ? (
+          <TableRow className="hover:bg-transparent">
+            <TableCell colSpan={totalCols}>
+              <div className="flex flex-col items-center justify-center gap-1.5 py-10 text-center">
+                <span className="mb-1 inline-flex size-10 items-center justify-center rounded-lg bg-muted text-foreground">
+                  <MagnifyingGlassIcon className="size-5" aria-hidden />
+                </span>
+                <p className="text-sm font-semibold text-foreground">{emptyTitle}</p>
+                <p className="text-xs text-muted-foreground">{emptyDescription}</p>
+              </div>
+            </TableCell>
+          </TableRow>
+        ) : groups ? (
+          groups.map((group) => {
+            const isCollapsed = Boolean(collapsed[group.id])
+            return (
+              <React.Fragment key={group.id}>
+                <TableRow className="bg-muted/40 hover:bg-muted/60">
+                  <TableCell colSpan={totalCols} className="p-0">
+                    <button
+                      type="button"
+                      aria-expanded={!isCollapsed}
+                      onClick={() => toggleGroup(group.id)}
+                      className="flex w-full items-center gap-2 px-3 py-2 text-left text-sm font-semibold text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                    >
+                      {isCollapsed ? (
+                        <CaretRightIcon className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
+                      ) : (
+                        <CaretDownIcon className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
+                      )}
+                      {group.icon ? (
+                        <span className="inline-flex shrink-0 text-muted-foreground [&>svg]:size-4">
+                          {group.icon}
+                        </span>
+                      ) : null}
+                      <span>{group.label}</span>
+                      <span className="font-mono text-xs font-normal text-muted-foreground tabular-nums">
+                        {group.rows.length}건
+                      </span>
+                    </button>
+                  </TableCell>
+                </TableRow>
+                {!isCollapsed && group.rows.map((row, idx) => renderDataRow(row, idx))}
+              </React.Fragment>
+            )
+          })
+        ) : (
+          rows.map((row, idx) => renderDataRow(row, idx))
+        )}
+      </TableBody>
+    </Table>
+  )
 }
 
 export interface LedgerTab {
@@ -123,7 +466,7 @@ const DOMAIN_CHIP_BASE =
  * 1) 컴팩트 배경 강조 탭(bg-accent) + 우측 인라인 상태 KPI & 확인일 메타
  * 2) 연한 틴트 영역 스트립(rounded-sm 아이콘 칩 + 2열 계층 검색 팝오버)
  * 3) ⌘K 검색 + 패싯 셀렉트 + 초기화 + 우측 건수·열 프리셋 토글
- * 4) 내부 가로 스크롤 데이터 테이블
+ * 4) 내부 가로 스크롤 데이터 테이블(LedgerTable)
  */
 export function LedgerWorkbench({
   tabs,
