@@ -1628,6 +1628,46 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "ledger-workbench",
+      "type": "registry:component",
+      "title": "Ledger Workbench",
+      "description": "단일 보더 패널 안에 3단 헤더(배경 강조 탭+인라인 KPI·메타, 핀 아이콘 칩+2열 계층 검색 팝오버, ⌘K 검색·패싯·열 프리셋)를 압축해 고밀도 표로 잇는 장부 화면 패턴.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/base/button.json",
+        "https://ui.doksam.com/r/base/input.json",
+        "https://ui.doksam.com/r/base/native-select.json"
+      ],
+      "files": [
+        {
+          "path": "components/patterns/ledger-workbench/ledger-workbench.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "month-schedule",
+      "type": "registry:component",
+      "title": "Month Schedule",
+      "description": "상단 강선과 내부 약선의 7열 월간 격자, 좌측 2px 컬러바 일정 칩, 오늘 날짜 반전 배지, 우측 sticky 일간 상세 패널을 조합한 에디토리얼 캘린더 패턴.",
+      "dependencies": [
+        "@phosphor-icons/react@^2.1.10"
+      ],
+      "registryDependencies": [
+        "https://ui.doksam.com/r/base/button.json"
+      ],
+      "files": [
+        {
+          "path": "components/patterns/month-schedule/month-schedule.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "risk-table",
       "type": "registry:component",
       "title": "Risk Table",
