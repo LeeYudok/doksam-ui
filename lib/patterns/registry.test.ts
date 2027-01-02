@@ -14,7 +14,7 @@ const REGISTRY_ITEM_NAMES = new Set((registryJson as { items: { name: string }[]
 const COMPONENT_SLUGS = new Set(COMPONENT_REGISTRY.map((entry) => entry.slug))
 
 /** registryNames 를 가진 패턴 수 — 패턴을 새로 편입하면 이 수가 올라간다. */
-const INSTALLABLE_PATTERN_COUNT = 21
+const INSTALLABLE_PATTERN_COUNT = 23
 /** 아직 코드 복사만 가능한 패턴 수. */
 const PENDING_PATTERN_COUNT = 15
 
@@ -24,9 +24,9 @@ describe("PATTERN_REGISTRY", () => {
     expect(new Set(slugs).size).toBe(slugs.length)
   })
 
-  it("registers all 36 patterns (26 common + 10 finance)", () => {
-    expect(PATTERN_REGISTRY.length).toBe(36)
-    expect(PATTERN_REGISTRY.filter((entry) => entry.scope === "common").length).toBe(26)
+  it("registers all 38 patterns (28 common + 10 finance)", () => {
+    expect(PATTERN_REGISTRY.length).toBe(38)
+    expect(PATTERN_REGISTRY.filter((entry) => entry.scope === "common").length).toBe(28)
     expect(PATTERN_REGISTRY.filter((entry) => entry.scope === "finance").length).toBe(10)
   })
 
@@ -54,6 +54,8 @@ describe("PATTERN_REGISTRY", () => {
         "section-panel-header",
         "sticky-actionbar",
         "draft-review-panel",
+        "ledger-workbench",
+        "month-schedule",
       ]),
     )
   })

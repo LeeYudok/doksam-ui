@@ -28,7 +28,7 @@ import {
   TrayArrowUpIcon,
   WalletIcon,
 } from "@phosphor-icons/react/dist/ssr"
-import { AnchorIcon, GavelIcon, RowsIcon, WarningDiamondIcon } from "@phosphor-icons/react/dist/ssr"
+import { AnchorIcon, CalendarIcon, GavelIcon, RowsIcon, StackIcon, WarningDiamondIcon } from "@phosphor-icons/react/dist/ssr"
 import type { Icon } from "@phosphor-icons/react"
 
 /**
@@ -367,6 +367,24 @@ export const PATTERN_REGISTRY: PatternEntry[] = [
     scope: "finance",
     registryNames: ["risk-table"],
     composedOf: ["audit-code-tag", "button", "contribution-meter", "due-countdown-badge", "party-identity-cell", "risk-grade-badge", "table"],
+  },
+  {
+    slug: "ledger-workbench",
+    title: "장부 워크벤치",
+    description: "단일 보더 패널 안에 3단 헤더(배경 강조 탭+인라인 KPI·메타, 핀 아이콘 칩+2열 계층 검색 팝오버, ⌘K 검색·패싯·열 프리셋)를 압축해 고밀도 표로 잇는 장부 패턴입니다.",
+    icon: StackIcon,
+    scope: "common",
+    registryNames: ["ledger-workbench"],
+    composedOf: ["badge", "button", "input", "native-select", "table"],
+  },
+  {
+    slug: "month-schedule",
+    title: "월간 일정 · 우측 상세",
+    description: "상단 강선과 내부 약선으로 구분한 7열 월간 격자, 좌측 2px 컬러바 일정 칩, 오늘 날짜 반전 배지, 우측 sticky 일간 상세 패널을 조합한 에디토리얼 캘린더 패턴입니다.",
+    icon: CalendarIcon,
+    scope: "common",
+    registryNames: ["month-schedule"],
+    composedOf: ["button"],
   },
 ]
 

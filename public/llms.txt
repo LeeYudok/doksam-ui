@@ -553,6 +553,30 @@ npx shadcn add https://ui.doksam.com/r/risk-grade-badge.json
 
 registryDependencies: https://ui.doksam.com/r/badge.json, https://ui.doksam.com/r/risk-tokens.json
 
+### Ledger Workbench (`ledger-workbench`)
+
+단일 보더 패널 안에 3단 헤더(배경 강조 탭+인라인 KPI·메타, 핀 아이콘 칩+2열 계층 검색 팝오버, ⌘K 검색·패싯·열 프리셋)를 압축해 고밀도 표로 잇는 장부 화면 패턴.
+
+```
+npx shadcn add https://ui.doksam.com/r/ledger-workbench.json
+```
+
+registryDependencies: https://ui.doksam.com/r/button.json, https://ui.doksam.com/r/input.json, https://ui.doksam.com/r/native-select.json
+
+npm dependencies: @phosphor-icons/react@^2.1.10
+
+### Month Schedule (`month-schedule`)
+
+상단 강선과 내부 약선의 7열 월간 격자, 좌측 2px 컬러바 일정 칩, 오늘 날짜 반전 배지, 우측 sticky 일간 상세 패널을 조합한 에디토리얼 캘린더 패턴.
+
+```
+npx shadcn add https://ui.doksam.com/r/month-schedule.json
+```
+
+registryDependencies: https://ui.doksam.com/r/button.json
+
+npm dependencies: @phosphor-icons/react@^2.1.10
+
 ### Risk Table (`risk-table`)
 
 심각도에 따라 행 배경 tint 와 좌측 accent bar 가 붙는 업무 테이블. 금액·줄바꿈·행 액션 셀 규약을 고정하고, 색은 --risk-* 토큰만 인라인 style 로 쓴다. 밀도는 프로필의 data-density 층이 소유한다.
